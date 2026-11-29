@@ -1,2 +1,2 @@
-import BoothLogin from "@/app/booths/components/booth-login";
-export default function RegistrationAdminLoginPage() { return <BoothLogin redirectTo="/register/admin" />; }
+import LegacyAdminRedirect from "@/app/admin/legacy-redirect";
+export default function Page(){return <LegacyAdminRedirect to="/admin/login?next=/admin/attendees"/>;}

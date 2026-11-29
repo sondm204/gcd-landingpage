@@ -1,2 +1,2 @@
-import RegistrationAdmin from "@/app/components/registration-admin";
-export default function RegistrationAdminPage() { return <RegistrationAdmin />; }
+import LegacyAdminRedirect from "@/app/admin/legacy-redirect";
+export default function Page(){return <LegacyAdminRedirect to="/admin/attendees"/>;}

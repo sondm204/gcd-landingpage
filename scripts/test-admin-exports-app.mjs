@@ -56,10 +56,9 @@ try{
   let ready=false;for(let i=0;i<100;i++){try{if((await fetch(origin+'/register/admin')).ok){ready=true;break;}}catch{}await new Promise(done=>setTimeout(done,200));}assert(ready,logs);
   browser=await chromium.launch({channel:'chrome',headless:true});const page=await browser.newPage({viewport:{width:1440,height:1000}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
   for(const path of ['/api/registrations/admin','/api/registrations/admin/export','/api/booths/admin/proposals/export'])assert.equal((await page.request.get(origin+path)).status(),401);
-  await page.goto(origin+'/en/register/admin');await expect(page.getByRole('heading',{name:'Admin access required'})).toBeVisible();
+  await page.goto(origin+'/en/admin/attendees');await expect(page).toHaveURL(/\/en\/admin\/login\?next=/);
   assert.match(await page.locator('meta[name=robots]').getAttribute('content'),/noindex/);
-  await page.locator('.registration-admin-login').getByRole('link',{name:'Admin sign-in'}).click();await expect(page).toHaveURL(origin+'/en/register/admin/login');
-  await page.locator('[name=email]').fill('admin@example.test');await page.locator('[name=password]').fill('test-password-123');await page.locator('.booth-login button[type=submit]').click();await expect(page).toHaveURL(origin+'/en/register/admin');
+  await page.locator('[name=email]').fill('admin@example.test');await page.locator('[name=password]').fill('test-password-123');await page.locator('.admin-login button').click();await expect(page).toHaveURL(origin+'/en/admin/attendees');
   await expect(page.locator('.registration-results-toolbar strong')).toHaveText('1105 registrations');await expect(page.locator('.registration-table tbody tr')).toHaveCount(20);
   const firstReference=await page.locator('.registration-table tbody tr').first().locator('code').textContent();
   await page.getByRole('button',{name:'Next →',exact:true}).click();await expect(page.locator('.registration-pagination')).toContainText('Page 2 / 56');await expect(page.locator('.registration-table tbody tr').first().locator('code')).not.toHaveText(firstReference);
@@ -85,9 +84,9 @@ try{
   await page.getByRole('button',{name:'Clear filters',exact:true}).click();await expect(page.locator('.registration-results-toolbar strong')).toHaveText('1105 registrations');
   mkdirSync('test-results',{recursive:true});await page.locator('.registration-admin').screenshot({path:'test-results/registration-admin-desktop.png'});
   await page.setViewportSize({width:390,height:844});await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));await page.screenshot({path:'test-results/registration-admin-mobile.png',fullPage:true});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Only the table, not the entire page, should scroll horizontally.');
-  await page.setViewportSize({width:1440,height:1000});await page.goto(origin+'/en/booths');await expect(page.getByRole('button',{name:'Export booth Excel',exact:true})).toBeVisible();
-  const [boothDownload]=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:'Export booth Excel',exact:true}).click()]);assert.match(boothDownload.suggestedFilename(),/booths.*\.xlsx$/);
-  await page.locator('.booth-admin-toolbar').getByRole('link',{name:'Attendees'}).click();await expect(page).toHaveURL(origin+'/en/register/admin');await expect(page.locator('.registration-results-toolbar strong')).toHaveText('1105 registrations');
+  await page.setViewportSize({width:1440,height:1000});await page.goto(origin+'/en/admin/booths');await expect(page.getByRole('button',{name:'Export Excel',exact:true})).toBeVisible();
+  const [boothDownload]=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:'Export Excel',exact:true}).click()]);assert.match(boothDownload.suggestedFilename(),/booths.*\.xlsx$/);
+  await page.locator('.admin-sidebar nav').getByRole('link',{name:'Attendees'}).click();await expect(page).toHaveURL(origin+'/en/admin/attendees');await expect(page.locator('.registration-results-toolbar strong')).toHaveText('1105 registrations');
   activeAdmin=false;for(const path of ['/api/registrations/admin','/api/registrations/admin/export','/api/booths/admin/proposals/export'])assert.equal((await page.request.get(origin+path)).status(),403);
   await page.getByRole('button',{name:'Reload',exact:true}).click();await expect(page.getByRole('heading',{name:'Admin access required'})).toBeVisible();assert(!await page.locator('.registration-admin').textContent().then(text=>text.includes('@example.test')));
   assert(requests.some(url=>url.searchParams.get('offset')==='1000'),'Exports must fetch beyond the Supabase 1000-row default');assert.deepEqual(errors,[]);

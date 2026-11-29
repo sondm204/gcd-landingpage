@@ -4,7 +4,7 @@ Landing page sự kiện với thông điệp **Vietnam Roots – Global Minds**
 
 ## Chạy dự án
 
-Khu vực đặt vị trí gian hàng: **`/booths`**, quản trị **`/booths/admin`**. Xem [hướng dẫn Supabase, Flyway và tạo admin](docs/booths.md). Các file mẫu cấu hình: `.env.example`, `.env.flyway.example`.
+Khu vực đặt vị trí gian hàng cho khách: **`/booths`**. Khu quản trị riêng: **`/admin`**, đăng nhập tại **`/admin/login`** bằng tài khoản admin hiện có. Sidebar gồm Tổng quan, Gian hàng (`/admin/booths`), Người tham dự (`/admin/attendees`), Hộ chiếu di sản (`/admin/passport`) và Game online (`/admin/games`). Các URL quản trị cũ tự chuyển sang khu mới, giữ mã hộ chiếu trong fragment QR. Xem [hướng dẫn Supabase, Flyway và tạo admin](docs/booths.md). Các file mẫu cấu hình: `.env.example`, `.env.flyway.example`.
 
 ```bash
 pnpm install
@@ -71,7 +71,7 @@ Form nằm trên trang riêng (`/register`, tiếng Anh `/en/register`); nút tr
 
 Chạy `pnpm db:migrate` đến V18 trước khi deploy. Dùng cùng cấu hình Supabase và `BOOTH_RATE_LIMIT_SECRET` hiện có. Bảng `event_registrations` lưu riêng thông tin người tham dự, bật RLS và không cho anon/authenticated đọc trực tiếp.
 
-BTC xem danh sách tại `/register/admin` (tiếng Anh: `/en/register/admin`), đăng nhập bằng tài khoản quản trị gian hàng hiện có. Có liên kết **Người tham dự** trong thanh công cụ quản trị `/booths` và menu tài khoản. Danh sách hỗ trợ tìm tên/SĐT/email/chapter/mã đăng ký, lọc hoạt động JCI, khoảng ngày đăng ký theo giờ Việt Nam, sắp xếp và phân trang 20/50/100 hồ sơ.
+BTC xem danh sách tại `/admin/attendees` (tiếng Anh: `/en/admin/attendees`), đăng nhập bằng tài khoản quản trị gian hàng hiện có. Danh sách hỗ trợ tìm tên/SĐT/email/chapter/mã đăng ký, lọc hoạt động JCI, khoảng ngày đăng ký theo giờ Việt Nam, sắp xếp và phân trang 20/50/100 hồ sơ. Quản trị gian hàng và xuất hồ sơ tại `/admin/booths`; trang `/booths` chỉ phục vụ khách đăng ký.
 
 **Xuất Excel theo bộ lọc** xuất toàn bộ kết quả phù hợp, không chỉ trang hiện tại. Tại `/booths`, **Xuất Excel gian hàng** xuất tất cả hồ sơ (bao gồm chờ duyệt, đã xác nhận và từ chối); **Xuất Excel vị trí này** theo vị trí và trạng thái đang chọn. File `.xlsx` giữ SĐT dạng chuỗi và phí dạng số, gồm thông tin liên hệ, xét duyệt, phí cần chuyển; không bao gồm ảnh đính kèm hay liên kết riêng tư tới ảnh. Mỗi lượt xuất tối đa 20.000 hồ sơ; nếu vượt, thu hẹp khoảng ngày ở danh sách người tham dự hoặc sử dụng bộ lọc vị trí/trạng thái cho gian hàng. API xuất gian hàng cũng hỗ trợ `from`, `to`, `q`, `status`, `position` và `locale`.
 

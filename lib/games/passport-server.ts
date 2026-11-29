@@ -12,7 +12,7 @@ export function passportDbError(error: { code?: string; message: string }): neve
   dbGameError(error);
 }
 export function passportUrl(request: Request, code: string, kind: "station" | "card") {
-  const url = new URL(kind === "station" ? "/game/check-in" : "/game/admin", process.env.SITE_URL || new URL(request.url).origin);
+  const url = new URL(kind === "station" ? "/game/check-in" : "/admin/passport", process.env.SITE_URL || new URL(request.url).origin);
   url.hash = new URLSearchParams({ [kind === "station" ? "code" : "card"]: code }).toString();
   return url.href;
 }

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import SiteHeader from "../components/site-header";
 import "../fonts.css";
 import "../globals.css";
+import "../loading-feedback.css";
 import "../keyvisual.css";
 import "../program-logos.css";
 import "../ui-system.css";

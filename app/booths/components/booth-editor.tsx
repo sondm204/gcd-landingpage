@@ -59,7 +59,7 @@ export default function BoothEditor({ proposal, positions, onSaved, onCancel }: 
       {(imageError || retained.length + imageCount > 3) && <p className="booth-inline-error" role="alert">{imageError || t("Tổng ảnh giữ lại và thêm mới không được quá 3.")}</p>}
       <label className="booth-field">{t("Ghi chú thay đổi")}<textarea name="note" rows={2} maxLength={1000} placeholder={t("Lý do đổi tên, ảnh hoặc vị trí…")} /></label>
       {error && <div className="booth-alert error" role="alert">{t(error)}</div>}
-      <div className="booth-admin-actions"><button type="button" className="booth-button secondary" onClick={onCancel}>{t("Huỷ chỉnh sửa")}</button><button type="submit" className="booth-button" disabled={Boolean(imageError) || retained.length + imageCount > 3}>{busy ? t("Đang lưu…") : t("Lưu thay đổi")}</button></div>
+      <div className="booth-admin-actions"><button type="button" className="booth-button secondary" onClick={onCancel}>{t("Huỷ chỉnh sửa")}</button><button type="submit" className="booth-button" disabled={Boolean(imageError) || retained.length + imageCount > 3} aria-busy={busy}>{busy ? t("Đang lưu…") : t("Lưu thay đổi")}</button></div>
     </fieldset>
   </form>;
 }
