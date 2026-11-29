@@ -1,4 +1,6 @@
 "use client";
+import PassportSeal from "../components/passport-seal";
+
 import { Link } from "@/i18n/navigation";
 import { useEffect, useState } from "react";
 import { extractPassportCode, type Passport } from "@/lib/games/passport-types";
@@ -20,5 +22,5 @@ export default function CheckIn() {
     };
     void run(); return () => { alive = false; };
   }, [retry]);
-  return <main className="passport-checkin"><section><p className="game-kicker">THE HERITAGE ODYSSEY · PASSPORT</p><div className="passport-seal" data-success={Boolean(result)} aria-hidden="true">✦</div>{result ? <><h1>{result.reused ? "Dấu hẹn đã có trong hộ chiếu!" : "Một dấu hẹn mới!"}</h1><p className="passport-checkin-name">{result.code} · {result.name}</p><p>{result.reused ? "Mỗi gian chỉ nhận một dấu. Hãy khám phá thêm những điểm hẹn khác nhé." : "Cảm ơn bạn đã ghé thăm. Con dấu đã được lưu vào hộ chiếu."}</p><strong>{result.count} con dấu đã nhận</strong></> : error ? <><h1>Chưa thể nhận dấu</h1><p role="alert">{error}</p><button onClick={() => { setError(""); setRetry(n => n + 1); }}>Thử nhận lại</button></> : <><h1>Đang đóng dấu hành trình…</h1><p role="status"><span className="loading-spinner" aria-hidden="true" /> Chờ một chút để lưu điểm hẹn của bạn.</p></>}<Link className="passport-primary" href="/game?tab=event#chon-chang">Mở hộ chiếu của tôi →</Link></section></main>;
+  return <main className="passport-checkin"><section><p className="game-kicker">THE HERITAGE ODYSSEY · PASSPORT</p><PassportSeal state={result ? "visited" : error ? "unvisited" : "pending"} code={result?.code} celebrate={Boolean(result && !result.reused)} />{result ? <><h1>{result.reused ? "Dấu hẹn đã có trong hộ chiếu!" : "Một dấu hẹn mới!"}</h1><p className="passport-checkin-name">{result.code} · {result.name}</p><p>{result.reused ? "Mỗi gian chỉ nhận một dấu. Hãy khám phá thêm những điểm hẹn khác nhé." : "Cảm ơn bạn đã ghé thăm. Con dấu đã được lưu vào hộ chiếu."}</p><strong>{result.count} con dấu đã nhận</strong></> : error ? <><h1>Chưa thể nhận dấu</h1><p role="alert">{error}</p><button onClick={() => { setError(""); setRetry(n => n + 1); }}>Thử nhận lại</button></> : <><h1>Đang đóng dấu hành trình…</h1><p role="status"><span className="loading-spinner" aria-hidden="true" /> Chờ một chút để lưu điểm hẹn của bạn.</p></>}<Link className="passport-primary" href="/game?tab=event#chon-chang">Mở hộ chiếu của tôi →</Link></section></main>;
 }

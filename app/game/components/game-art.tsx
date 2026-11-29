@@ -1,3 +1,4 @@
+import PassportSeal from "./passport-seal";
 import type { StageId } from "./stages";
 
 export function StageIcon({ id }: { id: StageId }) {
@@ -65,6 +66,6 @@ export function PassportArt() {
       <span className="game-passport-title">HỘ CHIẾU<br />DI SẢN</span><span className="game-passport-subtitle">HERITAGE PASSPORT</span>
       <span className="game-passport-flower">✧</span>
     </div></div>
-    <div className="game-passport-seal">HÀNH TRÌNH VIỆT<span>✦</span>CHẠM VÀO DI SẢN</div>
+    <div className="game-passport-seal"><PassportSeal state="brand" /></div>
   </div>;
 }
