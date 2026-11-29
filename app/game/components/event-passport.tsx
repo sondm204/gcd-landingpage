@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import PassportScanner from "./passport-scanner";
 import { Link } from "@/i18n/navigation";
 import { useRouter } from "@/i18n/navigation";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
@@ -26,6 +27,7 @@ export default function EventPassport() {
   const stations = passport.stations.filter(s => filter === "all" || (filter === "visited" ? Boolean(s.received_at) : !s.received_at));
   return <section className="event-passport" aria-label="Hộ chiếu tại sự kiện">
     <div className="event-passport-top"><div><p className="game-kicker">NHỮNG ĐIỂM HẸN ĐÃ ĐI QUA</p><h3>Xin chào, {player?.display_name}.</h3><p>Ghé gian hàng, dùng camera điện thoại quét QR đang đặt tại gian. Con dấu sẽ được lưu vào hộ chiếu của bạn.</p></div><div><button onClick={() => void load()} aria-label="Cập nhật hộ chiếu">↻ Cập nhật</button><button onClick={() => void logout().catch(e => setError(e.message))}>Đăng xuất</button></div></div>
+    <PassportScanner />
     {error && <p className="passport-alert" role="alert">{error}</p>}
     <div className="passport-summary"><div className="passport-stamp-total"><span aria-hidden="true">✧</span><strong>{passport.count}</strong><span>CON DẤU ĐÃ NHẬN</span><small>{passport.stations.filter(s => s.active).length} điểm hẹn đang tham gia</small></div><div className="passport-progress-copy"><p className="game-kicker">MỖI ĐIỂM DỪNG, MỘT KÝ ỨC</p><h3>{passport.redemption ? "Món quà đã được trao." : eligible ? "Bạn đã đủ dấu cho món quà!" : "Đi thêm một gian. Gom thêm một dấu."}</h3><p>{minimum === null ? "Ban tổ chức sẽ công bố mốc đổi quà tại đây." : `Mốc đổi quà: ${minimum} dấu · ${passport.settings.reward_label}`}</p>{minimum !== null && <progress value={Math.min(passport.count, minimum)} max={minimum} aria-label="Tiến độ nhận dấu đổi quà" />}<p className="passport-status">{passport.redemption ? `Đã đổi ${passport.redemption.reward_label} · ${when(passport.redemption.redeemed_at)}` : !passport.settings.collecting_open ? "Nhận dấu hiện chưa mở hoặc đã kết thúc." : "Đang mở nhận dấu tại các gian."}</p><small>Mỗi gian một dấu. Số dấu tại sự kiện độc lập với điểm game online.</small></div></div>
     <div className="passport-reward-card"><div><p className="game-kicker">XUẤT TRÌNH TẠI QUẦY ĐỔI QUÀ</p><h3>Hộ chiếu của {player?.display_name}</h3><p><b>{passport.count} dấu đã nhận</b> · Mã hộ chiếu {player?.id.slice(0,8).toUpperCase()}</p><p>{passport.redemption ? "Hộ chiếu này đã được xác nhận trao quà." : passport.settings.redeeming_open && eligible ? "Đưa QR cá nhân này cho ban tổ chức để kiểm tra và nhận quà." : "Khi mở đổi quà và đủ dấu, đưa QR này cho ban tổ chức. Không cần chụp ảnh màn hình."}</p></div><Image src="/api/game/passport/card-qr" alt="QR hộ chiếu cá nhân để ban tổ chức kiểm tra đổi quà" width={176} height={176} unoptimized /></div>

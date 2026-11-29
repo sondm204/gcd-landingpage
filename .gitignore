@@ -23,6 +23,7 @@
 # production
 /build
 /.tools/
+/.agents/
 
 # misc
 .DS_Store
