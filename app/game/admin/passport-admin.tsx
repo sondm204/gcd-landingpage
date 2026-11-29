@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import PassportScanner from "../components/passport-scanner";
 import LoadingSkeleton from "@/app/components/loading-skeleton";
 import { Link } from "@/i18n/navigation";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
@@ -38,13 +39,18 @@ export default function PassportAdmin() {
     event.preventDefault(); const form = new FormData(event.currentTarget);
     void mutate({ action: "settings", collecting_open: form.has("collecting"), redeeming_open: form.has("redeeming"), minimum_stamps: String(form.get("minimum")).trim() ? Number(form.get("minimum")) : null, reward_label: String(form.get("reward")) }, "Đã lưu cấu hình passport.");
   }
-  async function inspect(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault(); const code = extractPassportCode(card, "card"); setLookup(null); setNotice("");
-    if (!code) { setError("Dán QR hộ chiếu cá nhân hoặc mã hộ chiếu hợp lệ."); return; }
-    setBusy(true); try { setLookup(await gameRequest<PassportLookup>(endpoint, { method: "POST", body: JSON.stringify({ action: "lookup", card: code }) })); setError(""); } catch (e) { setError(e instanceof Error ? e.message : "Không tìm thấy hộ chiếu."); } finally { setBusy(false); }
-  }
+  const [lookupMode,setLookupMode] = useState<"scan"|"manual">("manual");
+  const inspectCode = useCallback(async (raw:string) => {
+    const code=extractPassportCode(raw,"card") || (/^(?:[a-f0-9]{8}|[a-f0-9]{64}|[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})$/i.test(raw.trim())?raw.trim().toLowerCase():null);
+    setLookup(null);setNotice("");
+    if(!code){setError("Nhập mã hộ chiếu 8 ký tự hoặc quét QR cá nhân hợp lệ.");return;}
+    setBusy(true);setCard(raw);setError("");
+    window.history.replaceState(null,"",window.location.pathname+window.location.search);
+    try{setLookup(await gameRequest<PassportLookup>(endpoint,{method:"POST",body:JSON.stringify({action:"lookup",card:code})}));}catch(e){setError(e instanceof Error?e.message:"Không tìm thấy hộ chiếu.");}finally{setBusy(false);}
+  },[]);
+  function inspect(event:FormEvent<HTMLFormElement>){event.preventDefault();if(!busy)void inspectCode(card);}
   async function redeem() {
-    const code = extractPassportCode(card, "card"); if (!code || busy) return;
+    const code = lookup?.passport.card_code; if (!code || busy) return;
     setBusy(true); setError("");
     try { const result = await gameRequest<{ reused: boolean }>(endpoint, { method: "POST", body: JSON.stringify({ action: "redeem", card: code }) }); setNotice(result.reused ? "Hộ chiếu này đã đổi quà trước đó. Không trao thêm quà." : "Đã xác nhận trao quà. Hộ chiếu được đánh dấu đã đổi."); setLookup(await gameRequest<PassportLookup>(endpoint, { method: "POST", body: JSON.stringify({ action: "lookup", card: code }) })); await load(); confirmRef.current?.close(); } catch (e) { setError(e instanceof Error ? e.message : "Chưa xác nhận được đổi quà."); confirmRef.current?.close(); } finally { setBusy(false); }
   }
@@ -69,7 +75,7 @@ export default function PassportAdmin() {
 
       <div className="passport-admin-stats"><span><b>{data.total_players}</b>người đã nhận dấu</span><span><b>{data.total_stamps}</b>con dấu đã trao</span><span><b>{data.total_redemptions}</b>hộ chiếu đã đổi quà</span></div>
       <section><h2>Điều phối sự kiện</h2><form onSubmit={settings} key={JSON.stringify(data.settings)}><div className="passport-form-grid"><label><input type="checkbox" name="collecting" defaultChecked={data.settings.collecting_open} /> Mở nhận dấu</label><label><input type="checkbox" name="redeeming" defaultChecked={data.settings.redeeming_open} /> Mở đổi quà</label><label>Số dấu tối thiểu<input type="number" name="minimum" min={1} max={1000} defaultValue={data.settings.minimum_stamps ?? ""} placeholder="Chưa chốt" /></label><label>Tên quà tặng<input name="reward" required maxLength={120} defaultValue={data.settings.reward_label} /></label></div><p>Để trống mốc dấu khi chưa chốt quy chế. Phải có mốc trước khi mở đổi quà.</p><button disabled={busy} className="passport-primary">Lưu cấu hình</button></form></section>
-      <section id="doi-qua"><p className="game-kicker">QUẦY ĐỔI QUÀ</p><h2>Kiểm tra hộ chiếu</h2><p>Dùng camera điện thoại quét QR cá nhân mà người chơi xuất trình; hoặc dán liên kết/mã vào đây.</p><form onSubmit={inspect} className="passport-inspect"><label>QR hoặc mã hộ chiếu<input value={card} onChange={e => { setCard(e.target.value); setLookup(null); }} maxLength={500} required placeholder="Dán QR hộ chiếu cá nhân" /></label><button disabled={busy} className="passport-primary">Kiểm tra hộ chiếu</button></form>
+      <section id="doi-qua"><p className="game-kicker">QUẦY ĐỔI QUÀ</p><h2>Kiểm tra hộ chiếu</h2><p>Dùng camera điện thoại quét QR cá nhân mà người chơi xuất trình; hoặc dán liên kết/mã vào đây.</p><div className="passport-lookup-options" role="group" aria-label="Cách kiểm tra hộ chiếu"><button type="button" disabled={busy} aria-pressed={lookupMode==="scan"} onClick={()=>setLookupMode("scan")}>Quét QR người chơi</button><button type="button" disabled={busy} aria-pressed={lookupMode==="manual"} onClick={()=>setLookupMode("manual")}>Nhập mã hộ chiếu</button></div>{lookupMode==="scan"?<div className="passport-admin-scan"><PassportScanner kind="card" onScan={inspectCode} disabled={busy}/><p>Mở camera và quét QR cá nhân trên hộ chiếu của người chơi.</p></div>:<form onSubmit={inspect} className="passport-inspect"><label>Mã hộ chiếu hoặc liên kết QR<input value={card} onChange={e=>{setCard(e.target.value);setLookup(null);}} disabled={busy} maxLength={500} required placeholder="Ví dụ: A1B2C3D4" autoComplete="off" spellCheck={false}/></label><button disabled={busy} aria-busy={busy} className="passport-primary">Kiểm tra hộ chiếu</button></form>}
         {lookup && <div className="passport-lookup"><h3>{lookup.player.display_name}</h3><p>Mã {lookup.player.id.slice(0,8).toUpperCase()} · <b>{lookup.passport.count} dấu</b> · Mốc {minimum ?? "chưa chốt"}</p>{lookup.passport.redemption ? <p className="passport-alert">Đã đổi {lookup.passport.redemption.reward_label} lúc {time(lookup.passport.redemption.redeemed_at)}.</p> : <p>{canRedeem ? "Đủ điều kiện nhận quà." : "Chưa đủ dấu hoặc chưa mở đổi quà."}</p>}<ul>{lookup.passport.stations.filter(s => s.received_at).map(s => <li key={s.id}>{s.code} · {s.name} <small>{time(s.received_at!)}</small></li>)}</ul><button disabled={busy || !canRedeem} className="passport-primary" onClick={() => confirmRef.current?.showModal()}>Xác nhận trao quà</button></div>}
       </section>
       <section><div className="passport-list-heading"><div><h2>QR theo gian hàng</h2><p>In hoặc tải QR để đặt đúng tại gian tương ứng.</p></div><div><button disabled={busy} onClick={() => void mutate({ action: "sync" }, "Đã đồng bộ các vị trí gian hàng mới.")}>Đồng bộ gian hàng</button><button disabled={busy} onClick={() => void print()}>In toàn bộ QR đang bật</button></div></div><div className="passport-admin-stations">{data.stations.map(station => <Station key={`${station.id}:${station.qr_token}:${station.enabled}:${station.title}`} station={station} busy={busy} onSave={mutate} />)}</div></section>

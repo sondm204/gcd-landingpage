@@ -8,6 +8,8 @@ const key='workspace-test-key',id='11111111-1111-4111-8111-111111111111';let act
 const user={id,email:'admin@example.test',aud:'authenticated',role:'authenticated',app_metadata:{},user_metadata:{},created_at:new Date().toISOString()};
 const jwt=()=>`${Buffer.from('{"alg":"HS256","typ":"JWT"}').toString('base64url')}.${Buffer.from(JSON.stringify({sub:id,aud:'authenticated',exp:Math.floor(Date.now()/1000)+3600})).toString('base64url')}.test`;
 const games=['craft','print','rhythm','place','postcard'].map(game=>({game,is_open:true}));
+let redeemed=false;
+const passport=()=>({card_code:'a'.repeat(64),settings:{collecting_open:true,redeeming_open:true,minimum_stamps:1,reward_label:'Gift'},count:2,redemption:redeemed?{redeemed_at:'2026-11-29T12:00:00Z',reward_label:'Gift'}:null,stations:[]});
 const json=(res,status,data,headers={})=>{res.writeHead(status,{'Content-Type':'application/json',...headers});res.end(JSON.stringify(data));};
 const backend=createServer(async(req,res)=>{const url=new URL(req.url,'http://localhost'),chunks=[];for await(const c of req)chunks.push(c);const body=chunks.length?JSON.parse(Buffer.concat(chunks)):{};
  if(url.pathname==='/auth/v1/token')return json(res,200,{access_token:jwt(),refresh_token:'test',token_type:'bearer',expires_in:3600,expires_at:Math.floor(Date.now()/1000)+3600,user});
@@ -15,6 +17,9 @@ const backend=createServer(async(req,res)=>{const url=new URL(req.url,'http://lo
  if(url.pathname==='/auth/v1/logout'){res.writeHead(204);return res.end();}
  if(req.headers.apikey!==key)return json(res,403,{message:'Service role required'});
  if(url.pathname.endsWith('/booth_admins'))return json(res,200,active?[{user_id:id}]:[]);
+ if(url.pathname.endsWith('/game_players')){assert.equal(url.searchParams.get('select'),'passport_code');const prefix=url.searchParams.get('id')||'';const rows=prefix.includes('ffffffff')?[{passport_code:'a'.repeat(64)},{passport_code:'b'.repeat(64)}]:prefix.includes('abcd1234')?[{passport_code:'a'.repeat(64)}]:[];return json(res,200,rows);}
+ if(url.pathname.endsWith('/event_passport_lookup')){assert.equal(body.p_card,'a'.repeat(64));return json(res,200,{player:{id:'abcd1234-1111-4111-8111-111111111111',display_name:'Test Player'},passport:passport()});}
+ if(url.pathname.endsWith('/event_passport_redeem')){assert.equal(body.p_card,'a'.repeat(64));redeemed=true;return json(res,200,{reused:false});}
  if(url.pathname.endsWith('/booth_consume_rate_limit'))return json(res,200,true);
  if(url.pathname.endsWith('/booth_public_map'))return json(res,200,conceptPositions().map(p=>({...p,is_locked:p.id===1&&locked})));
  if(url.pathname.endsWith('/set_booth_position_lock')){locked=body.p_locked;return json(res,200,{id:body.p_position_id,is_locked:locked});}
@@ -34,6 +39,11 @@ try{let ready=false;for(let i=0;i<80;i++){try{if((await fetch(origin+'/admin/log
  await page.locator('.admin-sidebar nav').getByRole('link',{name:'Attendees',exact:true}).click();await expect(page.locator('.loading-skeleton-table')).toBeVisible();mkdirSync('test-results',{recursive:true});await page.locator('.registration-admin').screenshot({path:'test-results/loading-attendees.png'});await expect(page.locator('.registration-results-toolbar strong')).toHaveText('0 registrations');
  await page.locator('.admin-sidebar nav').getByRole('link',{name:'Online games',exact:true}).click();await expect(page.locator('.passport-admin section button')).toHaveCount(6);await page.locator('.passport-admin section button').first().click();await expect.poll(()=>games[0].is_open).toBe(false);
  await page.locator('.admin-sidebar nav').getByRole('link',{name:'Heritage passport',exact:true}).click();await expect(page.locator('.passport-admin-stats')).toBeVisible();
+ await page.locator('.passport-inspect input').fill('ABCD1234');await page.locator('.passport-inspect button').click();await expect(page.locator('.passport-lookup h3')).toHaveText('Test Player');
+ await page.locator('.passport-lookup>button').click();await page.locator('.passport-confirm button').first().click();await expect.poll(()=>redeemed).toBe(true);
+ assert.equal((await page.request.post(origin+'/api/game/passport/admin',{headers:{Origin:origin},data:{action:'lookup',card:'ffffffff'}})).status(),409);
+ assert.equal((await page.request.post(origin+'/api/game/passport/admin',{headers:{Origin:origin},data:{action:'lookup',card:'99999999'}})).status(),404);
+ await page.locator('.passport-lookup-options button').first().click();await page.locator('.passport-admin-scan .passport-scanner-toggle').click();await expect(page.locator('.passport-scanner-dialog')).toBeVisible();await page.keyboard.press('Escape');await expect(page.locator('.passport-scanner-dialog')).not.toBeVisible();
  await page.goto(origin+'/en/game/admin#card='+'a'.repeat(64));await expect(page).toHaveURL(origin+'/en/admin/passport#card='+'a'.repeat(64));
  await page.goto(origin+'/en/admin');await expect(page.locator('.admin-overview-list>a')).toHaveCount(4);mkdirSync('test-results',{recursive:true});await page.screenshot({path:'test-results/admin-workspace-desktop.png'});
  await page.setViewportSize({width:390,height:844});await page.locator('.admin-menu').click();await expect(page.locator('.admin-sidebar')).toHaveClass(/is-open/);await page.locator('.admin-sidebar nav').getByRole('link',{name:'Booths',exact:true}).click();await expect(page.locator('.booth-admin-panel')).toBeVisible();await expect(page.locator('.admin-sidebar')).toBeHidden();await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:'test-results/admin-workspace-mobile.png'});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
