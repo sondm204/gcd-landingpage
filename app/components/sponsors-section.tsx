@@ -29,7 +29,7 @@ const sponsorsSource: Sponsor[] = [
   { name: "Ezgift", logo: "/images/sponsors/ezgift-logo.jpg", logoSize: [1400, 580],  mark: "Ezgift", kind: "Nhà tài trợ Bạc" },
   { name: "Gobranding", website: "https://gobranding.com.vn/", logo: "/images/sponsors/gobranding-logo.png", logoSize: [250, 52], mark: "Gobranding", kind: "Nhà tài trợ Đồng hành" },
   { name: "MIRA", website: "https://mira.com.vn/", logo: "/images/sponsors/mira-logo.png", logoSize: [200, 80], mark: "MIRA", kind: "Nhà tài trợ Đồng hành" },
-  { name: "Ogadin", website: "https://www.facebook.com/ogadin.store/", logo: "/images/sponsors/ogadin-logo.jfif", logoSize: [200, 80], mark: "Ogadin", kind: "Nhà tài trợ Đồng hành" },
+  { name: "Ogadin", website: "https://www.facebook.com/ogadin.store/", logo: "/images/sponsors/ogadin-logo.jpg", logoSize: [200, 80], mark: "Ogadin", kind: "Nhà tài trợ Đồng hành" },
   { name: "VPE Đàm Tính", mark: "VPE Đàm Tính", kind: "Nhà tài trợ Đồng hành" },
   { name: "LDir Mừng", logo: "/images/sponsors/veogo-logo.jpg", mark: "LDir Mừng", kind: "Nhà tài trợ Đồng hành" },
 ];
@@ -70,7 +70,7 @@ const slidesSource: SponsorSlide[] = [
     title: "Ogadin",
     description: "Nhà tài trợ Đồng hành cùng Global Citizens Day 2026.",
     label: "NHÀ TÀI TRỢ ĐỒNG HÀNH",
-    media: { type: "image", src: "/images/sponsors/ogadin_image.jfif", alt: "Ogadin" },
+    media: { type: "image", src: "/images/sponsors/ogadin_image.jpg", alt: "Ogadin" },
   },
   {
     title: "VPE Đàm Tính",
