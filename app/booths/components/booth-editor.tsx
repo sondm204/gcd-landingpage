@@ -1,4 +1,5 @@
 "use client";
+import { useToastFeedback } from "@/app/components/toast-provider";
 import { useCopy } from "@/i18n/copy";
 
 
@@ -18,6 +19,7 @@ export default function BoothEditor({ proposal, positions, onSaved, onCancel }: 
   const [imageError, setImageError] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  useToastFeedback(error || imageError);
   useEffect(() => () => newImages.forEach(URL.revokeObjectURL), [newImages]);
   const moving = target !== proposal.position_id;
   const targetPosition = positions.find((item) => item.id === target);

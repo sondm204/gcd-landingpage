@@ -1,0 +1,14 @@
+.site-toasts { position:fixed; z-index:10000; top:calc(env(safe-area-inset-top, 0px) + 20px); right:20px; width:min(400px, calc(100vw - 32px)); display:grid; gap:10px; pointer-events:none; }
+.site-toast { pointer-events:auto; display:flex; align-items:flex-start; gap:12px; padding:17px; border:1px solid #c9a458; border-left:4px solid #bb8b2b; border-radius:12px; background:#fffef9; color:#08224d; box-shadow:0 12px 40px #071c4930; animation:toast-enter .24s ease-out; font-family:var(--font-body),sans-serif; }
+.site-toast-icon { display:grid; place-items:center; flex:none; width:25px; height:25px; border-radius:50%; background:#e9f3ed; color:#236345; font-weight:700; }
+.site-toast[data-tone=error] { border-left-color:#ad3030; }
+.site-toast[data-tone=error] .site-toast-icon { background:#fbecec; color:#ad3030; }
+.site-toast > div { flex:1; min-width:0; }
+.site-toast strong { display:block; font-size:14px; line-height:1.5; }
+.site-toast p { margin:4px 0 0; font-size:13px; line-height:1.6; overflow-wrap:anywhere; }
+.site-toast button { flex:none; border:0; background:transparent; color:#53637b; width:28px; height:28px; cursor:pointer; font-size:22px; }
+.site-toast button:focus-visible { outline:2px solid #194d9b; outline-offset:2px; }
+@keyframes toast-enter { from { opacity:0; transform:translateY(-10px); } to { opacity:1; transform:translateY(0); } }
+@media(max-width:600px) { .site-toasts { top:calc(env(safe-area-inset-top, 0px) + 12px); right:16px; } }
+@media(prefers-reduced-motion:reduce) { .site-toast { animation:none; } }
+@media print { .site-toasts { display:none; } }

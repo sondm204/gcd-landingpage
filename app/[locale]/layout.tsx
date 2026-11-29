@@ -1,3 +1,4 @@
+import ToastProvider from "../components/toast-provider";
 import type { Metadata } from "next";
 import SiteHeader from "../components/site-header";
 import "../fonts.css";
@@ -20,5 +21,5 @@ export default async function RootLayout({ children, params }: { children: React
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   const messages = await getMessages();
-  return <html lang={locale}><body><NextIntlClientProvider locale={locale} messages={messages}><SiteHeader />{children}</NextIntlClientProvider></body></html>;
+  return <html lang={locale}><body><NextIntlClientProvider locale={locale} messages={messages}><ToastProvider><SiteHeader />{children}</ToastProvider></NextIntlClientProvider></body></html>;
 }

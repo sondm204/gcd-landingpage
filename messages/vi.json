@@ -878,5 +878,11 @@
   "boothMapNote": "TT06: Gian đổi quà. TT07: Back check in văn hoá. TT08: Camera 360°. Backdrop GCD nằm giữa Cửa 1 và Cửa 2; gian Checkin ở lối vào. VH01–VH05 đã được bố trí. Sơ đồ dự kiến, không theo tỷ lệ; mặt bằng và lối đi được ban tổ chức xác nhận với địa điểm.",
   "boothGuideServiceNote": "Gian đổi quà nằm tại TT06; gian Checkin ở lối vào.",
   "boothGuideGroups": "3 nhóm vị trí",
-  "boothFaqServices": "Gian văn hoá, đổi quà và Checkin nằm ở đâu?"
+  "boothFaqServices": "Gian văn hoá, đổi quà và Checkin nằm ở đâu?",
+  "toast.signedIn": "Đăng nhập thành công.",
+  "toast.signedOut": "Đã đăng xuất.",
+  "toast.boothSubmitted": "Đã nhận đề xuất đăng ký gian hàng.",
+  "toast.scoreSaved": "Đã lưu kết quả lượt chơi.",
+  "toast.stampSaved": "Con dấu đã được lưu vào hộ chiếu.",
+  "toast.stampExists": "Dấu hẹn đã có trong hộ chiếu!"
 }

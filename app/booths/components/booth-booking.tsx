@@ -1,4 +1,5 @@
 "use client";
+import { useToastFeedback } from "@/app/components/toast-provider";
 import LoadingSkeleton from "@/app/components/loading-skeleton";
 import { useCopy } from "@/i18n/copy";
 
@@ -32,6 +33,7 @@ export default function BoothBooking() {
   const [paymentKey, setPaymentKey] = useState("");
   const [brand, setBrand] = useState("");
   const [discountCode, setDiscountCode] = useState("");
+  useToastFeedback(submitError || imageError, success ? t("Đã nhận đề xuất đăng ký gian hàng.") : "");
   const messageRef = useRef<HTMLDivElement>(null);
   const registrationForm = useRef<HTMLFormElement>(null);
   useEffect(() => {

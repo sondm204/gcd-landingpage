@@ -1,14 +1,16 @@
 "use client";
+import { useToast, useToastFeedback } from "@/app/components/toast-provider";
 import Image from "next/image";
 import { useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import { Link, useRouter } from "@/i18n/navigation";
 import { useLocale } from "next-intl";
 import { useCopy } from "@/i18n/copy";
-export default function AdminLogin() { const en = useLocale() === 'en', t = useCopy(), router = useRouter(), params = useSearchParams(); const [busy, setBusy] = useState(false), [error, setError] = useState(''); async function submit(e: FormEvent<HTMLFormElement>) { e.preventDefault(); setBusy(true); setError(''); const f = new FormData(e.currentTarget); try {
+export default function AdminLogin() { const en = useLocale() === 'en', t = useCopy(), router = useRouter(), params = useSearchParams(); const [busy, setBusy] = useState(false), [error, setError] = useState(''); const toast = useToast(); useToastFeedback(error); async function submit(e: FormEvent<HTMLFormElement>) { e.preventDefault(); setBusy(true); setError(''); const f = new FormData(e.currentTarget); try {
     const r = await fetch('/api/booths/admin/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: f.get('email'), password: f.get('password') }) }), d = await r.json();
     if (!r.ok)
         throw Error(t(d.error_code || d.error));
+    toast(en ? 'Signed in successfully.' : t('toast.signedIn'));
     const next = params.get('next');
     const dest = ['/admin', '/admin/booths', '/admin/attendees', '/admin/passport', '/admin/games'].includes(next || '') ? next! : '/admin';
     window.dispatchEvent(new Event('booth-auth-changed'));

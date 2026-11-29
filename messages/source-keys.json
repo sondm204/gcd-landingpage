@@ -864,5 +864,11 @@
   "Nhà tài trợ Đồng hành cùng Global Citizens Day 2026.": "sponsorSupportingDescription",
   "NHÀ TÀI TRỢ ĐỒNG HÀNH": "sponsorSupportingLabel",
   "NHÀ TÀI TRỢ BẠC": "sponsorSilverLabel",
-  "Nhà tài trợ Bạc đồng hành cùng Global Citizens Day 2026.": "sponsorSilverDescription"
+  "Nhà tài trợ Bạc đồng hành cùng Global Citizens Day 2026.": "sponsorSilverDescription",
+  "Đăng nhập thành công.": "toast.signedIn",
+  "Đã đăng xuất.": "toast.signedOut",
+  "Đã nhận đề xuất đăng ký gian hàng.": "toast.boothSubmitted",
+  "Đã lưu kết quả lượt chơi.": "toast.scoreSaved",
+  "Con dấu đã được lưu vào hộ chiếu.": "toast.stampSaved",
+  "Dấu hẹn đã có trong hộ chiếu!": "toast.stampExists"
 }

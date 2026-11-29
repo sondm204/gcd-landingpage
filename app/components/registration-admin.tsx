@@ -1,4 +1,5 @@
 "use client";
+import { useToastFeedback } from "@/app/components/toast-provider";
 import LoadingSkeleton from "@/app/components/loading-skeleton";
 
 import { useEffect, useState, type FormEvent } from "react";
@@ -22,6 +23,7 @@ export default function RegistrationAdmin() {
   const [page, setPage] = useState(1), [revision, setRevision] = useState(0);
   const [result, setResult] = useState<{ registrations: Attendee[]; total: number } | null>(null);
   const [loading, setLoading] = useState(true), [error, setError] = useState(""), [unauthorized, setUnauthorized] = useState(false);
+  useToastFeedback(error);
   const query = params(filters, page), size = Number(filters.page_size), pages = Math.max(1, Math.ceil((result?.total || 0) / size));
   useEffect(() => {
     const controller = new AbortController();

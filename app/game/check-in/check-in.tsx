@@ -1,5 +1,6 @@
 "use client";
 import PassportSeal from "../components/passport-seal";
+import { useToastFeedback } from "@/app/components/toast-provider";
 
 import { Link } from "@/i18n/navigation";
 import { useEffect, useState } from "react";
@@ -8,6 +9,7 @@ import { gameRequest } from "../components/game-account";
 export default function CheckIn() {
   const [result, setResult] = useState<{ name: string; code: string; reused: boolean; count: number } | null>(null);
   const [error, setError] = useState(""), [retry, setRetry] = useState(0);
+  useToastFeedback(error, result ? (result.reused ? "Dấu hẹn đã có trong hộ chiếu!" : "Con dấu đã được lưu vào hộ chiếu.") : "");
   useEffect(() => { const changed = () => { setResult(null); setError(""); setRetry(n => n + 1); }; window.addEventListener("hashchange", changed); return () => window.removeEventListener("hashchange", changed); }, []);
   useEffect(() => {
     let alive = true;

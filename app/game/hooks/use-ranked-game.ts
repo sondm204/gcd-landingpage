@@ -1,4 +1,5 @@
 "use client";
+import { useToastFeedback } from "@/app/components/toast-provider";
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { ATTEMPT_LIMIT, type Attempt, type GameId } from "@/lib/games/types";
 import { GameRequestError, gameRequest, useGameAccount } from "../components/game-account";
@@ -11,6 +12,7 @@ export function useRankedGame<S extends { phase: string }, A extends { type: str
   const [saveStatus, setSaveStatus] = useState<"idle" | "saving" | "saved" | "error">("idle");
   const [savedScore, setSavedScore] = useState<number | null>(null);
   const [canRetry, setCanRetry] = useState(false);
+  useToastFeedback(error, saveStatus === "saved" ? "toast.scoreSaved" : "");
   const attempt = useRef<Attempt | null>(null), pending = useRef<Pending | null>(null);
   const log = useRef<Record<string, unknown>[]>([]), origin = useRef<number | undefined>(undefined), lastTick = useRef(-Infinity);
   const starting = useRef(false), saving = useRef(false), submitted = useRef(false), requestKey = useRef("");

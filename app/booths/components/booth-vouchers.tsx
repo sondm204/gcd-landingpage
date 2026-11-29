@@ -1,4 +1,5 @@
 "use client";
+import { useToastFeedback } from "@/app/components/toast-provider";
 import { useLocale } from "next-intl";
 import { useCopy } from "@/i18n/copy";
 
@@ -63,6 +64,7 @@ function VoucherContent() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  useToastFeedback(error, notice);
   const refresh = useCallback(async (signal?: AbortSignal) => {
     try {
       const response = await fetch("/api/booths/admin/vouchers", {

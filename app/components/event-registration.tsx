@@ -1,4 +1,5 @@
 "use client";
+import { useToastFeedback } from "@/app/components/toast-provider";
 import { chapters } from "@/lib/registrations/chapters";
 import { useRef, useState, type FormEvent } from "react";
 import { useCopy } from "@/i18n/copy";
@@ -12,6 +13,7 @@ export default function EventRegistration() {
   const [jci, setJci] = useState("");
   const [busy, setBusy] = useState(false), [reference, setReference] = useState("");
   const [error, setError] = useState(""), [errors, setErrors] = useState<Record<string,string>>({});
+  useToastFeedback(error, reference ? t("Đã ghi nhận đăng ký của bạn!") : "");
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); if (busy) return;
     const form = new FormData(event.currentTarget);

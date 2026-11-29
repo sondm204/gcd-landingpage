@@ -3,7 +3,7 @@ import { z } from "zod";
 import { gameBody, gameDb, gameError, gameJson, gameOrigin, GameError } from "@/lib/games/server";
 import { passportAdmin, passportDbError } from "@/lib/games/passport-server";
 const schema = z.discriminatedUnion("action", [
-  z.object({ action: z.literal("settings"), collecting_open: z.boolean(), redeeming_open: z.boolean(), minimum_stamps: z.number().int().min(1).max(1000).nullable(), reward_label: z.string().trim().min(1).max(120) }).strict(),
+  z.object({ action: z.literal("settings"), collecting_open: z.boolean(), redeeming_open: z.boolean(), minimum_stamps: z.number().int().min(1).max(1000).nullable(), minimum_per_group: z.object({ commercial: z.number().int().min(0).max(24).optional(), cultural: z.number().int().min(0).max(5).optional(), sponsor: z.number().int().min(0).max(8).optional() }).strict().default({}), reward_label: z.string().trim().min(1).max(120) }).strict(),
   z.object({ action: z.literal("station"), id: z.number().int().positive().max(32767), enabled: z.boolean(), title: z.string().trim().max(120), rotate: z.boolean() }).strict(),
   z.object({ action: z.literal("sync") }).strict(),
   z.object({ action: z.literal("lookup"), card: z.string().trim().toLowerCase().regex(/^(?:[a-f0-9]{8}|[a-f0-9]{64}|[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})$/) }).strict(),
@@ -27,8 +27,8 @@ export async function POST(request: Request) {
       if(matches.length>1)throw new GameError(409,"Mã ngắn trùng nhiều hộ chiếu. Hãy quét QR cá nhân để xác định đúng người chơi.");
       value.card = matches[0].passport_code;
     }
-    if (value.action === "settings" && value.redeeming_open && value.minimum_stamps === null) throw new GameError(400, "Cần đặt số dấu tối thiểu trước khi mở đổi quà.");
-    const response = value.action === "settings" ? await db.rpc("event_passport_configure", { p_admin: admin.id, p_collecting: value.collecting_open, p_redeeming: value.redeeming_open, p_minimum: value.minimum_stamps, p_reward: value.reward_label })
+    if (value.action === "settings" && value.redeeming_open && value.minimum_stamps === null && !Object.values(value.minimum_per_group).some(count => count > 0)) throw new GameError(400, "Cần đặt số dấu tối thiểu trước khi mở đổi quà.");
+    const response = value.action === "settings" ? await db.rpc("event_passport_configure_groups", { p_admin: admin.id, p_collecting: value.collecting_open, p_redeeming: value.redeeming_open, p_minimum: value.minimum_stamps, p_reward: value.reward_label, p_groups: Object.fromEntries(Object.entries(value.minimum_per_group).filter(([,count]) => count > 0)) })
       : value.action === "station" ? await db.rpc("event_passport_station_update", { p_admin: admin.id, p_id: value.id, p_enabled: value.enabled, p_title: value.title, p_rotate: value.rotate })
       : value.action === "sync" ? await db.rpc("event_passport_sync", { p_admin: admin.id })
       : await db.rpc(value.action === "lookup" ? "event_passport_lookup" : "event_passport_redeem", { p_admin: admin.id, p_card: value.card });

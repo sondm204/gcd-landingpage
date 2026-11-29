@@ -1,4 +1,5 @@
 "use client";
+import { useToast, useToastFeedback } from "@/app/components/toast-provider";
 import LoadingSkeleton from "@/app/components/loading-skeleton";
 import { Link } from "@/i18n/navigation";
 import { usePathname } from "@/i18n/navigation";
@@ -19,6 +20,8 @@ export function GameSessionProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<GameSession>({ player: null, usage: [] });
   const [loading, setLoading] = useState(true), [error, setError] = useState("");
   const pathname = usePathname();
+  const toast = useToast();
+  useToastFeedback(error);
   const refresh = useCallback(async () => {
     try { const data = await gameRequest<GameSession>("/api/game/session"); setSession(data); setError(""); }
     catch (e) { setError(e instanceof Error ? e.message : "Chưa thể tải tài khoản."); }
@@ -28,9 +31,9 @@ export function GameSessionProvider({ children }: { children: ReactNode }) {
   async function login(phone: string, name?: string) {
     const data = await gameRequest<{ needs_name?: boolean }>("/api/game/session", { method: "POST", body: JSON.stringify({ phone, ...(name ? { display_name: name } : {}) }) });
     if (data.needs_name) return false;
-    await refresh(); return true;
+    await refresh(); toast("toast.signedIn"); return true;
   }
-  async function logout() { await gameRequest("/api/game/session", { method: "DELETE" }); setSession({ player: null, usage: [] }); }
+  async function logout() { await gameRequest("/api/game/session", { method: "DELETE" }); setSession({ player: null, usage: [] }); toast("toast.signedOut"); }
   const gated = pathname !== "/game/leaderboard" && !pathname.startsWith("/game/admin");
   return <Context value={{ ...session, loading, error, refresh, login, logout }}>{gated && (loading || !session.player) ? <main className="game-account-gate"><Link href="/game">← Hộ chiếu Di sản</Link>{loading ? <LoadingSkeleton variant="panel" /> : <GameAccountPanel />}</main> : children}</Context>;
 }
@@ -39,6 +42,7 @@ export function GameAccountPanel() {
   const [busy, setBusy] = useState(false), [error, setError] = useState("");
   const [step, setStep] = useState<"phone" | "name">("phone");
   const [phone, setPhone] = useState("");
+  useToastFeedback(error);
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); if (busy) return; setBusy(true); setError("");
     const form = new FormData(event.currentTarget);

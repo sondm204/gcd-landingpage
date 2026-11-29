@@ -1,4 +1,5 @@
 "use client";
+import { useToastFeedback } from "@/app/components/toast-provider";
 import { useLocale } from "next-intl";
 import { useCopy, useLocalizedData } from "@/i18n/copy";
 
@@ -32,6 +33,7 @@ export default function BoothAdminPanel({ position, positions, onSelect, onChang
   const [note,setNote] = useState("");
   const [busy,setBusy] = useState(false);
   const [editing,setEditing] = useState(false);
+  useToastFeedback(error || actionError, notice);
   const dialog = useRef<HTMLDialogElement>(null);
   const item = items.find((entry) => entry.id === selected) || items[0];
   const load = useCallback(async (signal?: AbortSignal) => {

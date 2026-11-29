@@ -1,4 +1,5 @@
 "use client";
+import { useToast, useToastFeedback } from "@/app/components/toast-provider";
 import LoadingSkeleton from "@/app/components/loading-skeleton";
 import Image from "next/image";
 import { useEffect, useState } from "react";
@@ -11,6 +12,8 @@ export default function AdminShell({ children }: {
 }) {
     const path = usePathname(), router = useRouter(), en = useLocale() === 'en';
     const [email, setEmail] = useState(''), [error, setError] = useState(''), [menu, setMenu] = useState(false), [busy, setBusy] = useState(false);
+    const toast = useToast();
+    useToastFeedback(error);
     const login = path === '/admin/login';
     useEffect(() => { if (login)
         return; const controller = new AbortController(); async function check() { try {
@@ -37,6 +40,7 @@ export default function AdminShell({ children }: {
         const r = await fetch('/api/booths/admin/logout', { method: 'POST' });
         if (!r.ok)
             throw Error('Chưa thể đăng xuất.');
+        toast('toast.signedOut');
         setEmail('');
         window.dispatchEvent(new Event('booth-auth-changed'));
         router.replace('/admin/login');

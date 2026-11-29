@@ -1,4 +1,4 @@
-export type PassportSettings = { collecting_open: boolean; redeeming_open: boolean; minimum_stamps: number | null; reward_label: string };
+export type PassportSettings = { collecting_open: boolean; redeeming_open: boolean; minimum_stamps: number | null; minimum_per_group?: Partial<Record<"commercial" | "cultural" | "sponsor", number>>; reward_label: string };
 export type PassportStation = { id: number; code: string; name: string; zone: string; active: boolean; received_at: string | null };
 export type Redemption = { redeemed_at: string; stamp_count: number; reward_label: string };
 export type Passport = { card_code: string; settings: PassportSettings; count: number; redemption: Redemption | null; stations: PassportStation[] };
