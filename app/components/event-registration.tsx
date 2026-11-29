@@ -1,4 +1,5 @@
 "use client";
+import { chapters } from "@/lib/registrations/chapters";
 import { useRef, useState, type FormEvent } from "react";
 import { useCopy } from "@/i18n/copy";
 import { registrationSchema } from "@/lib/registrations/validation";
@@ -40,7 +41,7 @@ export default function EventRegistration() {
         <label>{t("Gmail / Email *")}<input name="email" type="email" autoComplete="email" required maxLength={254} placeholder="example@gmail.com" {...invalid("email")} />{hint("email")}</label>
         <label className="registration-wide">{t("Link Facebook cá nhân *")}<input name="facebook_url" inputMode="url" autoComplete="url" required maxLength={500} placeholder="https://www.facebook.com/..." {...invalid("facebook_url")} />{hint("facebook_url")}</label>
         <label className="registration-wide">{t("Bạn có đang hoạt động trong JCI không? *")}<select name="is_jci" required value={jci} onChange={e => setJci(e.target.value)}><option value="" disabled>{t("Chọn câu trả lời")}</option><option value="yes">{t("Có, tôi đang hoạt động trong JCI")}</option><option value="no">{t("Không")}</option></select></label>
-        {jci === "yes" && <label className="registration-wide">{t("Bạn đang hoạt động trong chapter nào? *")}<input name="chapter" required minLength={2} maxLength={120} placeholder={t("Tên chapter JCI của bạn")} {...invalid("chapter")} />{hint("chapter")}</label>}
+        {jci === "yes" && <label className="registration-wide">{t("Bạn đang hoạt động trong chapter nào? *")}<select name="chapter" required defaultValue="" {...invalid("chapter")}><option value="" disabled>{t("Tên chapter JCI của bạn")}</option>{chapters.map(chapter=><option key={chapter} value={chapter}>{chapter}</option>)}</select>{hint("chapter")}</label>}
       </div>
       <label className="registration-consent"><input name="consent" type="checkbox" required />{t("Tôi đồng ý để ban tổ chức sử dụng thông tin trên nhằm ghi nhận đăng ký và liên hệ về sự kiện.")}</label>{hint("consent")}
       <label className="registration-trap" aria-hidden="true">Website<input name="website_confirm" tabIndex={-1} autoComplete="off" /></label>
