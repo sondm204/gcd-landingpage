@@ -8,41 +8,81 @@ import { Lotus } from "./ornaments";
 
 type Sponsor = {
   name: string;
-  website: string;
+  website?: string;
   logo?: string;
+  logoSize?: [number, number];
   mark: string;
   kind: string;
-  demo?: boolean;
 };
 
 type SponsorSlide = {
   title: string;
   description: string;
   label: string;
-  media: { type: "image" | "video"; src: string; alt?: string };
+  media: { type: "image" | "video"; src: string; alt?: string; fit?: "cover" | "contain" };
 };
 
-// Các vị trí sau PNJ là dữ liệu minh họa, sẵn sàng thay bằng nhà tài trợ tiếp theo.
+// Bổ sung logo/website đã xác minh tại đây cho các thương hiệu còn thiếu.
 const sponsorsSource: Sponsor[] = [
-  { name: "PNJ", website: "https://www.pnj.com.vn/", logo: "/images/sponsors/pnj-logo.jpg", mark: "PNJ", kind: "Nhà tài trợ" },
-  { name: "Thương hiệu 02", website: "https://example.com", mark: "02", kind: "Vị trí minh họa", demo: true },
-  { name: "Thương hiệu 03", website: "https://example.com", mark: "03", kind: "Vị trí minh họa", demo: true },
-  { name: "Thương hiệu 04", website: "https://example.com", mark: "04", kind: "Vị trí minh họa", demo: true },
+  { name: "Phòng khám Đa Khoa Quốc Tế An Phú", website: "https://pkanphu.com/", logo: "/images/sponsors/anphu-logo.png", logoSize: [300, 127], mark: "AN PHÚ", kind: "Nhà tài trợ Kim Cương" },
+  { name: "UNIQUE OOH", website: "https://uniquevietnam.vn/", logo: "/images/sponsors/unique-logo.png", logoSize: [1400, 580], mark: "UNIQUE OOH", kind: "Nhà tài trợ Vàng" },
+  { name: "Ezgift", logo: "/images/sponsors/ezgift-logo.jpg", logoSize: [1400, 580],  mark: "Ezgift", kind: "Nhà tài trợ Bạc" },
+  { name: "Gobranding", website: "https://gobranding.com.vn/", logo: "/images/sponsors/gobranding-logo.png", logoSize: [250, 52], mark: "Gobranding", kind: "Nhà tài trợ Đồng hành" },
+  { name: "MIRA", website: "https://mira.com.vn/", logo: "/images/sponsors/mira-logo.png", logoSize: [200, 80], mark: "MIRA", kind: "Nhà tài trợ Đồng hành" },
+  { name: "Ogadin", website: "https://www.facebook.com/ogadin.store/", logo: "/images/sponsors/ogadin-logo.jfif", logoSize: [200, 80], mark: "Ogadin", kind: "Nhà tài trợ Đồng hành" },
+  { name: "VPE Đàm Tính", mark: "VPE Đàm Tính", kind: "Nhà tài trợ Đồng hành" },
+  { name: "LDir Mừng", logo: "/images/sponsors/veogo-logo.jpg", mark: "LDir Mừng", kind: "Nhà tài trợ Đồng hành" },
 ];
 
 // Có thể thêm { type: "video", src: "/sponsors/ten-video.mp4" } vào media.
 const slidesSource: SponsorSlide[] = [
   {
-    title: "Dấu ấn PNJ trên hành trình.",
-    description: "Một khung hình từ PNJ — nơi vẻ đẹp của từng chi tiết được trân trọng.",
-    label: "HÌNH ẢNH PNJ",
-    media: { type: "image", src: "/images/sponsors/pnj-image.jpg", alt: "Hình ảnh trang sức kim cương do người dùng cung cấp cho PNJ" },
+    title: "Phòng khám Đa Khoa Quốc Tế An Phú",
+    description: "Nhà tài trợ Kim Cương đồng hành cùng Global Citizens Day 2026.",
+    label: "NHÀ TÀI TRỢ KIM CƯƠNG",
+    media: { type: "image", src: "/images/sponsors/anphu.jpg", alt: "Đội ngũ Phòng khám Đa Khoa Quốc Tế An Phú" },
   },
   {
-    title: "Một điểm chạm, nhiều kết nối.",
-    description: "Hình ảnh, chiến dịch hoặc video từ nhà tài trợ sẽ xuất hiện tại đây.",
-    label: "KHUNG TRUYỀN THÔNG / MINH HỌA",
-    media: { type: "image", src: "/images/heritage-collage.webp", alt: "Bức tranh ghép về văn hóa Việt Nam dùng làm hình minh họa" },
+    title: "UNIQUE OOH",
+    description: "Nhà tài trợ Vàng đồng hành cùng Global Citizens Day 2026.",
+    label: "NHÀ TÀI TRỢ VÀNG",
+    media: { type: "image", src: "/images/sponsors/unique-banner.jpg", alt: "Hình ảnh giới thiệu UNIQUE OOH từ website chính thức" },
+  },
+  {
+    title: "Ezgift",
+    description: "Nhà tài trợ Bạc đồng hành cùng Global Citizens Day 2026.",
+    label: "NHÀ TÀI TRỢ BẠC",
+    media: { type: "image", src: "/images/sponsors/ezgift-logo.jpg", alt: "Logo Ezgift", fit: "contain" },
+  },
+  {
+    title: "Gobranding",
+    description: "Nhà tài trợ Đồng hành cùng Global Citizens Day 2026.",
+    label: "NHÀ TÀI TRỢ ĐỒNG HÀNH",
+    media: { type: "image", src: "/images/sponsors/gobranding_image.jpg", alt: "Gobranding" },
+  },
+  {
+    title: "MIRA",
+    description: "Nhà tài trợ Đồng hành cùng Global Citizens Day 2026.",
+    label: "NHÀ TÀI TRỢ ĐỒNG HÀNH",
+    media: { type: "image", src: "/images/sponsors/mira_image.webp", alt: "MIRA" },
+  },
+  {
+    title: "Ogadin",
+    description: "Nhà tài trợ Đồng hành cùng Global Citizens Day 2026.",
+    label: "NHÀ TÀI TRỢ ĐỒNG HÀNH",
+    media: { type: "image", src: "/images/sponsors/ogadin_image.jfif", alt: "Ogadin" },
+  },
+  {
+    title: "VPE Đàm Tính",
+    description: "Nhà tài trợ Đồng hành cùng Global Citizens Day 2026.",
+    label: "NHÀ TÀI TRỢ ĐỒNG HÀNH",
+    media: { type: "image", src: "/images/sponsors/VPETinh.png", alt: "VPE Đàm Tính", fit: "contain" },
+  },
+  {
+    title: "LDir Mừng",
+    description: "Nhà tài trợ Đồng hành cùng Global Citizens Day 2026.",
+    label: "NHÀ TÀI TRỢ ĐỒNG HÀNH",
+    media: { type: "image", src: "/images/sponsors/veogo-image.png", alt: "Logo LDir Mừng", fit: "contain" },
   },
 ];
 
@@ -95,39 +135,38 @@ export default function SponsorsSection() {
 
       <div className="sponsors-rule" aria-hidden="true"><span>✳</span><span>{t("ĐỒNG HÀNH CÙNG HÀNH TRÌNH")}</span><span>✳</span></div>
 
-      <div className="sponsor-grid" aria-label={t("Danh sách nhà tài trợ và vị trí minh họa")}>
-        {sponsors.map((sponsor, index) => (
-          <a
+      <div className="sponsor-grid" aria-label={t("Danh sách nhà tài trợ")}>
+        {sponsors.map((sponsor, index) => { const Card = sponsor.website ? "a" : "article"; return (
+          <Card
             className="sponsor-card"
             key={sponsor.name}
             href={sponsor.website}
-            target="_blank"
+            target={sponsor.website ? "_blank" : undefined}
             rel="noopener noreferrer"
-            aria-label={t("{v0} — mở website trong tab mới{v1}", { v0: sponsor.name, v1: sponsor.demo ? " (dữ liệu minh họa)" : "" })}
+            aria-label={sponsor.website ? t("{v0} — mở website trong tab mới{v1}", { v0: sponsor.name, v1: "" }) : sponsor.name}
             data-reveal
             data-reveal-delay={String(index * 65)}
           >
             <span className="sponsor-card-index">0{index + 1} / 0{sponsors.length}</span>
             <span className="sponsor-logo-wrap">
-              {sponsor.logo ? <Image className="sponsor-logo" src={sponsor.logo} alt={`Logo ${sponsor.name}`} width={750} height={500} /> : <span className="sponsor-placeholder-logo" aria-hidden="true"><span>{sponsor.mark}</span><i>✳</i></span>}
+              {sponsor.logo ? <Image className="sponsor-logo" src={sponsor.logo} alt={`Logo ${sponsor.name}`} width={sponsor.logoSize?.[0] || 750} height={sponsor.logoSize?.[1] || 500} sizes="(max-width: 600px) 40vw, 240px" /> : <span className="sponsor-text-mark" aria-hidden="true">{sponsor.mark}</span>}
             </span>
-            <span className="sponsor-card-bottom"><span><strong>{sponsor.name}</strong><small>{sponsor.kind}</small></span><span className="sponsor-card-arrow" aria-hidden="true">↗</span></span>
-          </a>
-        ))}
+            <span className="sponsor-card-bottom"><span><strong>{sponsor.name}</strong><small>{sponsor.kind}</small></span>{sponsor.website && <span className="sponsor-card-arrow" aria-hidden="true">↗</span>}</span>
+          </Card>
+        ); })}
       </div>
-      <p className="sponsors-demo-note"></p>
 
       <div className="sponsor-feature" data-reveal onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocusCapture={() => setPaused(true)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setPaused(false); }}>
-        <div className="sponsor-feature-media">
+        <div className="sponsor-feature-media" data-fit={slide.media.fit || "cover"}>
           {slide.media.type === "image" ? (
-            <Image key={slide.media.src} src={slide.media.src} alt={slide.media.alt || slide.title} fill sizes="(max-width: 800px) 100vw, 58vw" />
+            <Image key={slide.media.src} src={slide.media.src} alt={slide.media.alt || slide.title} fill sizes="(max-width: 800px) 100vw, 58vw" style={{ objectFit: slide.media.fit || "cover" }} />
           ) : (
             <video key={slide.media.src} src={slide.media.src} controls muted playsInline preload="metadata" aria-label={slide.title} onPlay={() => setPaused(true)} onEnded={() => setPaused(false)} />
           )}
           <span className="sponsor-media-label">{slide.label}</span>
         </div>
         <div className="sponsor-feature-copy">
-          <div><span className="eyebrow">{t("CÂU CHUYỆN ĐỒNG HÀNH")}</span><Lotus /><h3>{slide.title}</h3><p>{slide.description}</p></div>
+          <div><span className="eyebrow">{t("CÂU CHUYỆN ĐỒNG HÀNH")}</span><Lotus /><div className="sponsor-feature-copy-content">{slides.map((item, index) => <div key={item.title} className="sponsor-slide-copy" aria-hidden={index !== current}><h3>{item.title}</h3><p>{item.description}</p></div>)}</div></div>
           <div className="sponsor-slider-controls">
             <span className="sponsor-slide-count">0{current + 1} <span>/</span> 0{slides.length}</span>
             <div className="sponsor-slider-buttons">
@@ -135,9 +174,6 @@ export default function SponsorsSection() {
               <button type="button" onClick={() => show(current + 1)} aria-label={t("Slide tiếp theo")}>→</button>
             </div>
           </div>
-        </div>
-        <div className="sponsor-slider-dots" aria-label={t("Chọn slide")}>
-          {slides.map((item, index) => <button key={item.title} type="button" className={index === current ? "active" : ""} onClick={() => show(index)} aria-label={t("Đến slide {v0}", { v0: index + 1 })} aria-current={index === current ? "true" : undefined} />)}
         </div>
       </div>
       <div className="sponsors-tail" aria-hidden="true"><span>{t("DI SẢN ĐƯỢC TIẾP NỐI")}</span><span>✳</span><span>{t("BỞI CHÚNG TA")}</span></div>

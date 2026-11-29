@@ -14,6 +14,7 @@
     "test:games:app": "node scripts/test-games-app.mjs",
     "test:registrations:app": "node scripts/test-registrations-app.mjs",
     "test:admin:app": "node scripts/test-admin-exports-app.mjs",
+    "test:admin:workspace": "node scripts/test-admin-workspace.mjs",
     "test:registrations": "node --test scripts/registration.test.mjs",
     "test:flyway": "node --test scripts/flyway.test.mjs",
     "test:booths:flyway": "node scripts/test-booths-db.mjs --flyway",

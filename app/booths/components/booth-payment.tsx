@@ -14,7 +14,7 @@ type PaymentProps = {
   onApply: (code: string) => void;
 };
 
-export default function BoothPayment({ onPrepare, onComplete, disabled, submitError, ...props }: PaymentProps & { onPrepare: () => boolean; onComplete: () => void; disabled: boolean; submitError: string }) {
+export default function BoothPayment({ onPrepare, onComplete, disabled, processing = false, submitError, ...props }: PaymentProps & { onPrepare: () => boolean; onComplete: () => void; disabled: boolean; processing?: boolean; submitError: string }) {
   const t = useCopy();
 
   const [open, setOpen] = useState(false);
@@ -34,7 +34,7 @@ export default function BoothPayment({ onPrepare, onComplete, disabled, submitEr
       {open && <PaymentContent {...props} />}
       <label className="booth-field">{t("Ảnh chuyển khoản")}<input form="booth-registration" name="payment_receipt" type="file" accept="image/jpeg,image/png,image/webp" disabled={disabled} /><small>{t("Một ảnh JPEG, PNG hoặc WebP, tối đa 1 MB.")}</small></label>
       {submitError && <p role="alert" className="booth-payment-error">{t(submitError)}</p>}
-      <button type="button" className="booth-button" disabled={disabled} onClick={onComplete}>{disabled ? t("Đang gửi…") : t("Hoàn thành")}</button>
+      <button type="button" className="booth-button" disabled={disabled} aria-busy={processing} onClick={onComplete}>{processing ? t("Đang gửi…") : t("Hoàn thành")}</button>
     </dialog>, document.body)}
   </div>;
 }
@@ -146,6 +146,7 @@ function PaymentContent({
           type="submit"
           className="booth-button secondary"
           disabled={busy || brand.trim().length < 2}
+          aria-busy={busy}
         >
           {busy ? t("Đang xác nhận…") : t("Xác nhận")}
         </button>

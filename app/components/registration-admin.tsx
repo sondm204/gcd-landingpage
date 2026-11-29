@@ -1,4 +1,5 @@
 "use client";
+import LoadingSkeleton from "@/app/components/loading-skeleton";
 
 import { useEffect, useState, type FormEvent } from "react";
 import { useLocale } from "next-intl";
@@ -25,7 +26,7 @@ export default function RegistrationAdmin() {
   useEffect(() => {
     const controller = new AbortController();
     async function load() {
-      setLoading(true); setError(""); setResult(null); setUnauthorized(false);
+      setLoading(true); setError(""); setUnauthorized(false);
       try {
         const response = await fetch(`/api/registrations/admin?${query}`, { cache: "no-store", signal: controller.signal }), data = await response.json();
         if (controller.signal.aborted) return;
@@ -34,7 +35,7 @@ export default function RegistrationAdmin() {
         const last = Math.max(1, Math.ceil(data.total / size));
         if (page > last) { setPage(last); return; }
         setResult(data);
-      } catch (err) { if (!controller.signal.aborted) setError(err instanceof Error ? err.message : t("Mất kết nối. Vui lòng thử lại.")); }
+      } catch (err) { if (!controller.signal.aborted) { setResult(null); setError(err instanceof Error ? err.message : t("Mất kết nối. Vui lòng thử lại.")); } }
       finally { if (!controller.signal.aborted) setLoading(false); }
     }
     // The API response synchronizes the selected filters and page.
@@ -50,8 +51,8 @@ export default function RegistrationAdmin() {
   const change = (key: keyof Filters, value: string) => setDraft(current => ({ ...current, [key]: value }));
   const date = (value: string) => new Date(value).toLocaleString(locale, { timeZone: "Asia/Ho_Chi_Minh", dateStyle: "short", timeStyle: "short" });
   return <main className="registration-admin">
-    <div className="registration-admin-heading"><div><span className="booth-kicker">{t("KHÔNG GIAN BAN TỔ CHỨC")}</span><h1>{t("Người tham dự")}</h1><p>{t("Tra cứu và quản lý danh sách đăng ký sự kiện.")}</p></div><Link className="booth-button secondary compact" href="/booths">{t("Quản trị gian hàng")} ↗</Link></div>
-    {unauthorized ? <section className="registration-admin-login"><h2>{t("Cần quyền quản trị")}</h2><p>{t("Đăng nhập bằng tài khoản ban tổ chức để xem danh sách và xuất dữ liệu.")}</p><Link className="booth-button" href="/register/admin/login">{t("Đăng nhập quản trị")} ↗</Link></section> : <>
+    <div className="registration-admin-heading"><div><span className="booth-kicker">{t("KHÔNG GIAN BAN TỔ CHỨC")}</span><h1>{t("Người tham dự")}</h1><p>{t("Tra cứu và quản lý danh sách đăng ký sự kiện.")}</p></div><Link className="booth-button secondary compact" href="/admin/booths">{t("Quản trị gian hàng")} ↗</Link></div>
+    {unauthorized ? <section className="registration-admin-login"><h2>{t("Cần quyền quản trị")}</h2><p>{t("Đăng nhập bằng tài khoản ban tổ chức để xem danh sách và xuất dữ liệu.")}</p><Link className="booth-button" href="/admin/login?next=/admin/attendees">{t("Đăng nhập quản trị")} ↗</Link></section> : <>
       <form className="registration-filters" onSubmit={apply} aria-label={t("Bộ lọc người tham dự")}>
         <label className="booth-field registration-search">{t("Tìm kiếm người đăng ký")}<input type="search" value={draft.q} maxLength={120} placeholder={t("Tên, SĐT, email, chapter hoặc mã đăng ký")} onChange={e => change("q", e.target.value)} /></label>
         <label className="booth-field">{t("Hoạt động JCI")}<select value={draft.jci} onChange={e => change("jci", e.target.value)}><option value="all">{t("Tất cả")}</option><option value="yes">{t("Có hoạt động JCI")}</option><option value="no">{t("Không hoạt động JCI")}</option></select></label>
@@ -66,7 +67,7 @@ export default function RegistrationAdmin() {
       <div className="registration-table-scroll" role="region" aria-label={t("Danh sách người tham dự")} tabIndex={0} aria-busy={loading}>
         <table className="registration-table"><caption className="sr-only">{t("Danh sách người tham dự")}</caption><thead><tr>{["Mã đăng ký", "Họ và tên", "Ngày sinh", "Số điện thoại", "Email", "Facebook", "Hoạt động JCI", "Chapter", "Ngày đăng ký"].map(label => <th key={label} scope="col">{t(label)}</th>)}</tr></thead><tbody>
           {result?.registrations.map(item => <tr key={item.id}><td><code>{item.reference}</code></td><th scope="row">{item.full_name}</th><td>{item.birth_date.split("-").reverse().join("/")}</td><td><a href={`tel:${item.phone.replace(/[^+\d]/g, "")}`}>{item.phone}</a></td><td><a href={`mailto:${item.email}`}>{item.email}</a></td><td><a href={item.facebook_url} target="_blank" rel="noopener noreferrer">{t("Trang cá nhân")} ↗</a></td><td><span className={`registration-jci ${item.is_jci ? "yes" : ""}`}>{item.is_jci ? t("Có") : t("Không")}</span></td><td>{item.chapter || "—"}</td><td>{date(item.created_at)}</td></tr>)}
-          {!result?.registrations.length && <tr><td colSpan={9} className="registration-empty">{loading ? t("Đang tải danh sách…") : error ? t("Hãy tải lại để thử kết nối.") : t("Chưa có người đăng ký phù hợp với bộ lọc.")}</td></tr>}
+          {!result?.registrations.length && <tr><td colSpan={9} className="registration-empty">{loading ? <LoadingSkeleton variant="table" /> : error ? t("Hãy tải lại để thử kết nối.") : t("Chưa có người đăng ký phù hợp với bộ lọc.")}</td></tr>}
         </tbody></table>
       </div>
       <nav className="registration-pagination" aria-label={t("Phân trang người tham dự")}><span>{t("Trang {v0} / {v1}", { v0: page, v1: pages })}{result && result.total > 0 && ` · ${(page - 1) * size + 1}–${Math.min(page * size, result.total)} / ${result.total}`}</span><div><button type="button" disabled={loading || page <= 1} onClick={() => setPage(1)}>{t("Đầu")}</button><button type="button" disabled={loading || page <= 1} onClick={() => setPage(value => value - 1)}>{t("← Trước")}</button><button type="button" disabled={loading || page >= pages} onClick={() => setPage(value => value + 1)}>{t("Sau →")}</button><button type="button" disabled={loading || page >= pages} onClick={() => setPage(pages)}>{t("Cuối")}</button></div></nav>

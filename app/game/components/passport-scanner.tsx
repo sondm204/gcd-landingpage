@@ -1,9 +1,12 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
+import { useLocale } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { extractPassportCode } from "@/lib/games/passport-types";
 export default function PassportScanner() {
- const [open,setOpen]=useState(false),[error,setError]=useState("");const video=useRef<HTMLVideoElement>(null);const router=useRouter();
+ const [open,setOpen]=useState(false),[error,setError]=useState(""),[ready,setReady]=useState(false);const video=useRef<HTMLVideoElement>(null);const router=useRouter();
+ const dialog=useRef<HTMLDialogElement>(null),trigger=useRef<HTMLButtonElement>(null),titleId=useId(),en=useLocale()==='en';
+ useEffect(()=>{if(!open)return;const node=dialog.current,button=trigger.current;if(!node)return;node.showModal();const previous=document.body.style.overflow;document.body.style.overflow='hidden';return()=>{node.close();document.body.style.overflow=previous;if(button?.isConnected)button.focus();};},[open]);
  useEffect(()=>{
   if(!open)return;
   let disposed=false,found=false,controls:{stop:()=>void}|undefined;
@@ -19,5 +22,5 @@ export default function PassportScanner() {
   }catch{if(!disposed)setError('Chưa mở được camera. Hãy cấp quyền camera hoặc nhập liên kết QR bên dưới.');}}
   void start();return ()=>{disposed=true;controls?.stop();const stream=node?.srcObject;if(stream instanceof MediaStream)stream.getTracks().forEach(track=>track.stop());};
  },[open,router]);
- return <div className="passport-scanner"><button type="button" onClick={()=>{setError('');setOpen(!open);}}>{open?'Tắt camera':'Quét QR bằng camera'}</button>{open&&<video ref={video} muted playsInline style={{width:'100%',maxWidth:480,borderRadius:12,display:'block',marginTop:16}} aria-label="Camera quét QR gian hàng" />}{error&&<p role="alert">{error}</p>}</div>;
+ return <div className="passport-scanner"><button ref={trigger} className="passport-scanner-toggle" type="button" aria-label={en?'Scan booth QR code':'Quét mã QR gian hàng'} title={en?'Scan booth QR code':'Quét mã QR gian hàng'} aria-haspopup="dialog" aria-expanded={open} onClick={()=>{setError('');setReady(false);setOpen(true);}}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M8 3H4a1 1 0 0 0-1 1v4m13-5h4a1 1 0 0 1 1 1v4M3 16v4a1 1 0 0 0 1 1h4m8 0h4a1 1 0 0 0 1-1v-4"/><rect x="7" y="7" width="3" height="3"/><rect x="14" y="7" width="3" height="3"/><rect x="7" y="14" width="3" height="3"/><path d="M14 14h3v3h-3zm-2-2h.01"/></svg></button><dialog ref={dialog} className="passport-scanner-dialog" aria-labelledby={titleId} onCancel={()=>setOpen(false)} onClose={()=>setOpen(false)} onClick={event=>{if(event.target===event.currentTarget)setOpen(false);}}><div className="passport-scanner-surface"><header><h3 id={titleId}>{en?'Scan a booth QR code':'Quét mã nhận dấu'}</h3><button type="button" className="passport-scanner-close" aria-label={en?'Close camera':'Đóng camera'} onClick={()=>setOpen(false)}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header><p>{en?'Point your camera at the QR code at the booth.':'Hướng camera vào mã QR đặt tại gian hàng để nhận dấu.'}</p><div className="passport-scanner-preview">{open&&<video ref={video} muted playsInline onCanPlay={()=>setReady(true)} aria-label={en?'Booth QR camera':'Camera quét QR gian hàng'}/>}<div className="passport-scanner-frame" aria-hidden="true"/>{!ready&&!error&&<p className="passport-scanner-starting" role="status"><span className="loading-spinner" aria-hidden="true"/>{en?'Opening camera…':'Đang mở camera…'}</p>}</div>{error&&<p className="passport-alert" role="alert">{error}</p>}</div></dialog></div>;
 }

@@ -21,7 +21,7 @@ test("literal copy calls have a registered English translation", () => {
       function visit(node) {
         if (ts.isCallExpression(node) && node.expression.getText(source) === "t" && ts.isStringLiteral(node.arguments[0])) {
           const text = node.arguments[0].text.replace(/\s+/g, " ").trim();
-          assert(keys[text], `${file}: ${text}`);
+          assert(keys[text] || Object.hasOwn(en, text), `${file}: ${text}`);
         }
         ts.forEachChild(node, visit);
       }

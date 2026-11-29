@@ -123,12 +123,15 @@
 }
 
 .sponsor-logo,
+.sponsor-text-mark,
 .sponsor-placeholder-logo {
   filter: grayscale(1) opacity(.65);
   transition: filter .35s, transform .35s;
 }
 
 .sponsor-card:hover .sponsor-logo,
+.sponsor-card:hover .sponsor-text-mark,
+.sponsor-card:focus-visible .sponsor-text-mark,
 .sponsor-card:hover .sponsor-placeholder-logo,
 .sponsor-card:focus-visible .sponsor-logo,
 .sponsor-card:focus-visible .sponsor-placeholder-logo {
@@ -143,6 +146,19 @@
   height: auto;
   object-fit: contain;
 }
+
+.sponsor-text-mark {
+  max-width: 100%;
+  padding: 14px 0;
+  color: var(--ink);
+  font: 600 clamp(20px, 2.4vw, 32px)/1.25 var(--font-display), Georgia, serif;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.sponsor-card-bottom > span:first-child { min-width: 0; }
+.sponsor-card-bottom strong { overflow-wrap: anywhere; line-height: 1.45; }
+.sponsor-feature { margin-top: 42px; }
 
 .sponsor-placeholder-logo {
   position: relative;
@@ -203,7 +219,7 @@
 .sponsor-feature {
   position: relative;
   display: grid;
-  grid-template-columns: 58% 42%;
+  grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
   min-height: 420px;
   background: #08275c;
   color: var(--paper);
@@ -211,7 +227,9 @@
 
 .sponsor-feature-media {
   position: relative;
-  min-height: 420px;
+  height: auto;
+  min-height: 480px;
+  align-self: stretch;
   overflow: hidden;
   background: #baae91;
 }
@@ -222,6 +240,17 @@
   height: 100%;
   object-fit: cover;
 }
+
+.sponsor-feature-media video { position: absolute; inset: 0; }
+.sponsor-feature-media[data-fit="contain"] { background: #fff; }
+.sponsor-feature-media[data-fit="contain"]::after { background: none; }
+
+/* Stack the copy in one grid cell so the longest title reserves space on every slide. */
+.sponsor-feature-copy-content { display: grid; }
+.sponsor-slide-copy { grid-area: 1 / 1; min-width: 0; }
+.sponsor-slide-copy[aria-hidden="true"] { visibility: hidden; pointer-events: none; }
+
+.sponsor-feature-copy { min-width: 0; }
 
 .sponsor-feature-media img {
   animation: sponsor-image-enter .6s ease both;

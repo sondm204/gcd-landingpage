@@ -7,11 +7,11 @@ import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { usePathname } from "@/i18n/navigation";
 import { useEffect, useRef, useState } from "react";
-import BoothAccount from "../booths/components/booth-account";
 import HomeLink from "./home-link";
 
 export default function SiteHeader() {
   const pathname = usePathname();
+  if (pathname === "/admin" || pathname.startsWith("/admin/")) return null;
   if (["/game/craft-shop", "/game/dong-ho", "/game/rhythm", "/game/place", "/game/postcard"].some(path => pathname === path || pathname.startsWith(`${path}/`))) return null;
   return <HeaderContent key={pathname} pathname={pathname} />;
 }
@@ -46,7 +46,6 @@ function HeaderContent({ pathname }: { pathname: string }) {
         <HomeLink className={home ? "active" : undefined} aria-current={home ? "page" : undefined}>{t("Trang chủ")}</HomeLink>
         <Link href="/booths" className={booths ? "active" : undefined} aria-current={pathname === "/booths" ? "page" : undefined}>{t("Gian hàng")}</Link>
         <Link href="/game" className={game ? "active" : undefined} aria-current={pathname === "/game" ? "page" : undefined}>{t("Hộ chiếu Di sản")}</Link>
-        {(booths || game || pathname.startsWith("/register/admin")) && <BoothAccount />}
         <Link href="/register" className="nav-cta" aria-current={pathname === "/register" ? "page" : undefined}>{t("Đăng ký tham gia sự kiện")}</Link>
       </nav>
       <LanguageSwitch />

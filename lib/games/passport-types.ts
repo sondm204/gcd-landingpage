@@ -8,5 +8,5 @@ export type PassportLookup = { player: { id: string; display_name: string }; pas
 export function extractPassportCode(value: string, kind: "station" | "card") {
   const text = value.trim();
   if (/^[a-f0-9]{64}$/.test(text)) return text;
-  try { const url = new URL(text); const pathname = url.pathname.replace(/^\/(?:vi|en)(?=\/)/, ""); if (!["http:","https:"].includes(url.protocol) || pathname !== (kind === "station" ? "/game/check-in" : "/game/admin")) return null; const code = new URLSearchParams(url.hash.slice(1)).get(kind === "station" ? "code" : "card"); return code && /^[a-f0-9]{64}$/.test(code) ? code : null; } catch { return null; }
+  try { const url = new URL(text); const pathname = url.pathname.replace(/^\/(?:vi|en)(?=\/)/, ""); if (!["http:","https:"].includes(url.protocol) || !(kind === "station" ? ["/game/check-in"] : ["/game/admin", "/admin/passport"]).includes(pathname)) return null; const code = new URLSearchParams(url.hash.slice(1)).get(kind === "station" ? "code" : "card"); return code && /^[a-f0-9]{64}$/.test(code) ? code : null; } catch { return null; }
 }

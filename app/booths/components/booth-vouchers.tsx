@@ -173,7 +173,7 @@ function VoucherContent() {
             />
             <small>{t("Mỗi hồ sơ gửi thành công tính một lượt; xem QR không trừ lượt.")}</small>
           </label>
-          <button className="booth-button" type="submit">
+          <button className="booth-button" type="submit" aria-busy={busy}>
             {busy ? t("Đang lưu…") : t("Thêm voucher")}
           </button>
         </fieldset>
@@ -241,7 +241,7 @@ function VoucherContent() {
                 type="submit"
                 className="booth-button secondary compact booth-voucher-save"
                 disabled={busy}
-              >{t("Lưu lượt")}</button>
+               aria-busy={busy}>{t("Lưu lượt")}</button>
             </form>
             <button
               className={`booth-button compact booth-voucher-toggle ${item.active ? "is-disable" : "is-enable"}`}

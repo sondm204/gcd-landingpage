@@ -46,7 +46,7 @@ export default function EventRegistration() {
       <label className="registration-consent"><input name="consent" type="checkbox" required />{t("Tôi đồng ý để ban tổ chức sử dụng thông tin trên nhằm ghi nhận đăng ký và liên hệ về sự kiện.")}</label>{hint("consent")}
       <label className="registration-trap" aria-hidden="true">Website<input name="website_confirm" tabIndex={-1} autoComplete="off" /></label>
       {error && <p className="registration-alert" role="alert">{t(error)}</p>}
-      <button className="button button-red" type="submit" disabled={busy}>{busy ? t("Đang gửi đăng ký…") : t("Gửi đăng ký tham gia")}</button>
+      <button className="button button-red" type="submit" disabled={busy} aria-busy={busy}>{busy ? t("Đang gửi đăng ký…") : t("Gửi đăng ký tham gia")}</button>
       </fieldset>
     </form>}
   </div>;
