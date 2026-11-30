@@ -26,3 +26,8 @@
 .passport-qr-download { display:inline-block; margin-top:14px; padding:10px 14px; border:1px solid #b6c7dd; border-radius:8px; background:#fff; color:#08275c; font-size:13px; text-decoration:none; }
 .passport-qr-download:hover { background:#edf3fc; }
 .passport-qr-download:focus-visible { outline:2px solid #245b9a; outline-offset:3px; }
+.passport-lookup .passport-visited-cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr)); gap:12px; list-style:none; padding:0; margin:18px 0; max-height:none; overflow:visible; }
+.passport-visited-cards > li { min-width:0; padding:14px 16px; background:#fff; color:#143d5b; border:1px solid #cbd7e4; border-radius:10px; font-size:14px; line-height:1.6; overflow-wrap:anywhere; }
+.passport-lookup .passport-visited-cards > li > small { margin-top:8px; color:#61758a; font-size:12px; font-variant-numeric:tabular-nums; }
+.passport-visited-cards > li > .heritage-seal { float:right; display:block; width:48px; height:48px; margin:0 0 8px 10px; }
+.passport-visited-cards > li { display:flow-root; }

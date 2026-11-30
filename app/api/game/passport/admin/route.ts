@@ -4,7 +4,7 @@ import { z } from "zod";
 import { gameBody, gameDb, gameError, gameJson, gameOrigin, GameError } from "@/lib/games/server";
 import { passportAdmin, passportDbError } from "@/lib/games/passport-server";
 const schema = z.discriminatedUnion("action", [
-  z.object({ action: z.literal("settings"), collecting_open: z.boolean(), redeeming_open: z.boolean(), minimum_stamps: z.number().int().min(1).max(1000).nullable(), minimum_per_group: z.object({ commercial: z.number().int().min(0).max(24).optional(), cultural: z.number().int().min(0).max(5).optional(), sponsor: z.number().int().min(0).max(8).optional() }).strict().default({}), reward_label: z.string().trim().min(1).max(120) }).strict(),
+  z.object({ action: z.literal("settings"), collecting_open: z.boolean(), redeeming_open: z.boolean(), minimum_stamps: z.number().int().min(1).max(1000).nullable(), minimum_per_group: z.object({ commercial: z.number().int().min(0).max(24).optional(), cultural: z.number().int().min(0).max(5).optional(), sponsor: z.number().int().min(0).max(8).optional(), cultural_or_sponsor: z.number().int().min(0).max(13).optional(), minigame: z.number().int().min(0).max(5).optional() }).strict().default({}), reward_label: z.string().trim().min(1).max(120) }).strict(),
   z.object({ action: z.literal("station"), id: z.number().int().positive().max(32767), enabled: z.boolean(), title: z.string().trim().max(120), rotate: z.boolean() }).strict(),
   z.object({ action: z.literal("sync") }).strict(),
   z.object({ action: z.literal("lookup"), card: z.string().trim().toLowerCase().regex(/^(?:[a-f0-9]{8}|[a-f0-9]{64}|[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})$/) }).strict(),
