@@ -1,0 +1,49 @@
+import {createServer} from 'node:http';
+import {spawn} from 'node:child_process';
+import {mkdirSync} from 'node:fs';
+import assert from 'node:assert/strict';
+import {chromium,expect} from '@playwright/test';
+import {conceptPositions} from '../lib/booths/types.ts';
+const key='workspace-test-key',id='11111111-1111-4111-8111-111111111111';let active=true,locked=false;
+const user={id,email:'admin@example.test',aud:'authenticated',role:'authenticated',app_metadata:{},user_metadata:{},created_at:new Date().toISOString()};
+const jwt=()=>`${Buffer.from('{"alg":"HS256","typ":"JWT"}').toString('base64url')}.${Buffer.from(JSON.stringify({sub:id,aud:'authenticated',exp:Math.floor(Date.now()/1000)+3600})).toString('base64url')}.test`;
+const games=['craft','print','rhythm','place','postcard'].map(game=>({game,is_open:true}));
+let redeemed=false;
+const passport=()=>({card_code:'a'.repeat(64),settings:{collecting_open:true,redeeming_open:true,minimum_stamps:1,reward_label:'Gift'},count:2,redemption:redeemed?{redeemed_at:'2026-11-29T12:00:00Z',reward_label:'Gift'}:null,stations:[]});
+const json=(res,status,data,headers={})=>{res.writeHead(status,{'Content-Type':'application/json',...headers});res.end(JSON.stringify(data));};
+const backend=createServer(async(req,res)=>{const url=new URL(req.url,'http://localhost'),chunks=[];for await(const c of req)chunks.push(c);const body=chunks.length?JSON.parse(Buffer.concat(chunks)):{};
+ if(url.pathname==='/auth/v1/token')return json(res,200,{access_token:jwt(),refresh_token:'test',token_type:'bearer',expires_in:3600,expires_at:Math.floor(Date.now()/1000)+3600,user});
+ if(url.pathname==='/auth/v1/user')return json(res,200,user);
+ if(url.pathname==='/auth/v1/logout'){res.writeHead(204);return res.end();}
+ if(req.headers.apikey!==key)return json(res,403,{message:'Service role required'});
+ if(url.pathname.endsWith('/booth_admins'))return json(res,200,active?[{user_id:id}]:[]);
+ if(url.pathname.endsWith('/game_leaderboard'))return json(res,200,[{rank:body.p_offset+1,player_id:'test-player',display_name:'Ranked Player',score:body.p_game==='craft'?100:250,best_scores:{craft:100,print:150},total_rows:51}]);
+ if(url.pathname.endsWith('/game_players') && url.searchParams.get('select')!=='passport_code'){assert.equal(url.searchParams.get('select'),'id,display_name,phone,created_at');const search=url.searchParams.get('or');return json(res,200,[{id:'test-player',display_name:search?'Matching Player':'Registered Player',phone:'+84912345678',created_at:'2026-11-30T00:00:00Z'}],{'Content-Range':search?'0-0/1':'0-0/21'});}
+ if(url.pathname.endsWith('/game_players')){assert.equal(url.searchParams.get('select'),'passport_code');const prefix=url.searchParams.get('id')||'';const rows=prefix.includes('ffffffff')?[{passport_code:'a'.repeat(64)},{passport_code:'b'.repeat(64)}]:prefix.includes('abcd1234')?[{passport_code:'a'.repeat(64)}]:[];return json(res,200,rows);}
+ if(url.pathname.endsWith('/event_passport_lookup')){assert.equal(body.p_card,'a'.repeat(64));return json(res,200,{player:{id:'abcd1234-1111-4111-8111-111111111111',display_name:'Test Player'},passport:passport()});}
+ if(url.pathname.endsWith('/event_passport_redeem')){assert.equal(body.p_card,'a'.repeat(64));redeemed=true;return json(res,200,{reused:false});}
+ if(url.pathname.endsWith('/booth_consume_rate_limit'))return json(res,200,true);
+ if(url.pathname.endsWith('/booth_public_map'))return json(res,200,conceptPositions().map(p=>({...p,is_locked:p.id===1&&locked})));
+ if(url.pathname.endsWith('/set_booth_position_lock')){locked=body.p_locked;return json(res,200,{id:body.p_position_id,is_locked:locked});}
+ if(url.pathname.endsWith('/booth_proposals'))return json(res,200,[],{'Content-Range':'0-0/0'});
+ if(url.pathname.endsWith('/event_registrations'))return json(res,200,[],{'Content-Range':'0-0/0'});
+ if(url.pathname.endsWith('/booth_vouchers'))return json(res,200,[]);
+ if(url.pathname.endsWith('/game_availability')){if(req.method==='PATCH'){const game=games.find(g=>'eq.'+g.game===url.searchParams.get('game'));Object.assign(game,body);return json(res,200,{game:game.game});}return json(res,200,games);}
+ if(url.pathname.endsWith('/event_passport_admin_state'))return json(res,200,{settings:{collecting_open:false,redeeming_open:false,minimum_stamps:null,reward_label:'Gift'},stations:[],total_stamps:0,total_players:0,total_redemptions:0});
+ return json(res,404,{message:'Unexpected mock endpoint'});
+});
+await new Promise(r=>backend.listen(0,'127.0.0.1',r));const probe=createServer();await new Promise(r=>probe.listen(0,'127.0.0.1',r));const port=probe.address().port;await new Promise(r=>probe.close(r));const origin=`http://127.0.0.1:${port}`;
+const child=spawn(process.execPath,['node_modules/next/dist/bin/next','start','-p',String(port)],{windowsHide:true,env:{...process.env,SUPABASE_URL:`http://127.0.0.1:${backend.address().port}`,SUPABASE_PUBLISHABLE_KEY:'test-publishable',SUPABASE_SERVICE_ROLE_KEY:key,BOOTH_RATE_LIMIT_SECRET:'workspace-test-secret',APP_ORIGIN:origin}});let logs='',browser;child.stdout.on('data',v=>logs+=v);child.stderr.on('data',v=>logs+=v);
+try{let ready=false;for(let i=0;i<80;i++){try{if((await fetch(origin+'/admin/login')).ok){ready=true;break;}}catch{}await new Promise(r=>setTimeout(r,200));}assert(ready,logs);browser=await chromium.launch({channel:'chrome',headless:true});const page=await browser.newPage({viewport:{width:1440,height:1000}});const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.route('**/api/booths/admin/login',async route=>{await new Promise(r=>setTimeout(r,800));await route.continue();});await page.route('**/api/registrations/admin?*',async route=>{await new Promise(r=>setTimeout(r,800));await route.continue();});
+ await page.goto(origin+'/en/admin/booths');await expect(page).toHaveURL(/\/en\/admin\/login\?next=/);await expect(page.locator('.site-header')).toHaveCount(0);assert.equal((await page.request.get(origin+'/api/game/admin/reports')).status(),401);
+ await page.locator('[name=email]').fill(user.email);await page.locator('[name=password]').fill('test-password-123');await page.locator('.admin-login button').click();await expect(page.locator('.admin-login button')).toHaveAttribute('aria-busy','true');assert(await page.locator('.admin-login button').evaluate(el=>getComputedStyle(el,'::before').animationName==='feedback-spin'));await expect(page).toHaveURL(origin+'/en/admin/booths');await expect(page.locator('.booth-admin-panel')).toBeVisible();await expect(page.locator('.admin-position-list button')).toHaveCount(40);await expect(page.locator('form[aria-label="Guest"]')).toHaveCount(0);
+
+ await page.goto(origin+'/en/admin/games');await expect(page.locator('.game-report-table')).toContainText('Ranked Player');await expect(page.locator('.game-report-table')).toContainText('250');
+ await page.locator('.game-report-toolbar select').selectOption('craft');await expect(page.locator('.game-report-table strong')).toHaveText('100');
+ await page.locator('.game-report-pagination').getByRole('button',{name:'Next',exact:true}).click();await expect(page.locator('.game-report-pagination')).toContainText('2/2');
+ await page.locator('.game-report-tabs').getByRole('button',{name:'Registered accounts',exact:true}).click();await expect(page.locator('.game-report-table')).toContainText('Registered Player');await expect(page.locator('.game-report-table')).toContainText('+84912345678');
+ await page.locator('.game-report-toolbar input').fill('0912345678');await page.locator('.game-report-toolbar').getByRole('button',{name:'Search',exact:true}).click();await expect(page.locator('.game-report-table')).toContainText('Matching Player');await expect(page.locator('.game-report-pagination')).toContainText('1/1');
+ assert.equal((await page.request.get(origin+'/api/game/admin/reports?view=invalid')).status(),400);
+ await page.setViewportSize({width:390,height:844});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await page.screenshot({path:'test-results/game-admin-reports-mobile.png'});
+ active=false;assert.equal((await page.request.get(origin+'/api/game/admin/reports')).status(),403);assert.deepEqual(errors,[]);console.log('PASS: admin leaderboard, per-game score, pagination, accounts, search, mobile layout and authorization.');
+}catch(e){console.error(logs.slice(-1200));throw e;}finally{if(browser)await browser.close();child.kill();backend.close();}

@@ -45,3 +45,5 @@
 .checkin-result-icon { display:grid; place-items:center; width:52px; height:52px; border-radius:50%; background:#e8f5ed; color:#276545; font-size:30px; margin-bottom:16px; }
 .attendee-checkin-result h2 { font-size:24px; margin:0 0 14px; }.attendee-checkin-result h3 { font-size:20px; }
 .attendee-checkin-result dl { display:grid; gap:14px; margin:22px 0; }.attendee-checkin-result dt { font-size:12px; color:#596a80; }.attendee-checkin-result dd { margin:4px 0 0; overflow-wrap:anywhere; }
+.attendee-checkin-result > .booth-button { display:flex; justify-content:center; width:100%; min-height:48px; }
+.attendee-checkin-result > .booth-button + .booth-button { margin-top:12px; }
