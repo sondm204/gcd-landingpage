@@ -1,5 +1,7 @@
 # Điều kiện đổi quà hộ chiếu
 
+V24 yêu cầu số điện thoại của tài khoản game khớp hồ sơ đăng ký sự kiện chưa bị xóa và đã check-in. Đây là điều kiện bắt buộc, cộng thêm các mốc dấu/minigame do admin cấu hình. Đủ dấu nhưng chưa check-in vẫn không đổi được quà. Hộ chiếu và màn tra cứu admin hiển thị tiến độ check-in. Khi chưa tìm thấy đăng ký, người chơi được cảnh báo và có thể đến `/register` hoặc tiếp tục chơi. Dùng cùng số điện thoại ở cả hai nơi; dạng `09…` và `+84…` được chuẩn hóa trước khi lưu.
+
 V23 bổ sung hai ô cấu hình: **Gian văn hoá hoặc tài trợ (cộng chung)** và **Minigame khác nhau đã hoàn thành**. Để áp dụng quy chế mới, đặt thương mại `5`, văn hoá hoặc tài trợ `5`, minigame `1`; để hai mốc văn hoá riêng/tài trợ riêng ở `0` và mốc tổng trống nếu không cần thêm yêu cầu. Tất cả các mốc có giá trị dương được kiểm tra đồng thời.
 
 Ví dụ 2 dấu văn hoá + 3 dấu tài trợ đáp ứng mốc cộng chung 5. Minigame được tính theo số game khác nhau có lượt hoàn tất đã lưu trên cùng tài khoản hộ chiếu; chỉ mở game hoặc chơi dở chưa được tính. Không thay đổi cấu hình đang chạy tự động. Chạy `pnpm db:migrate` để áp dụng V23 trước khi lưu các mốc mới.

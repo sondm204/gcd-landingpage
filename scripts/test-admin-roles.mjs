@@ -9,7 +9,7 @@ const user={id,email:'admin@example.test',aud:'authenticated',role:'authenticate
 const jwt=()=>`${Buffer.from('{"alg":"HS256","typ":"JWT"}').toString('base64url')}.${Buffer.from(JSON.stringify({sub:id,aud:'authenticated',exp:Math.floor(Date.now()/1000)+3600})).toString('base64url')}.test`;
 const games=['craft','print','rhythm','place','postcard'].map(game=>({game,is_open:true}));
 let redeemed=false;
-const passport=()=>({card_code:'a'.repeat(64),settings:{collecting_open:true,redeeming_open:true,minimum_stamps:1,reward_label:'Gift'},count:2,redemption:redeemed?{redeemed_at:'2026-11-29T12:00:00Z',reward_label:'Gift'}:null,stations:[]});
+const passport=()=>({event_checked_in:true,card_code:'a'.repeat(64),settings:{collecting_open:true,redeeming_open:true,minimum_stamps:1,reward_label:'Gift'},count:2,redemption:redeemed?{redeemed_at:'2026-11-29T12:00:00Z',reward_label:'Gift'}:null,stations:[]});
 const json=(res,status,data,headers={})=>{res.writeHead(status,{'Content-Type':'application/json',...headers});res.end(JSON.stringify(data));};
 const backend=createServer(async(req,res)=>{const url=new URL(req.url,'http://localhost'),chunks=[];for await(const c of req)chunks.push(c);const body=chunks.length?JSON.parse(Buffer.concat(chunks)):{};
  if(url.pathname==='/auth/v1/token')return json(res,200,{access_token:jwt(),refresh_token:'test',token_type:'bearer',expires_in:3600,expires_at:Math.floor(Date.now()/1000)+3600,user});

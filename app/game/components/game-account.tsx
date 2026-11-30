@@ -1,5 +1,6 @@
 "use client";
 import { useToast, useToastFeedback } from "@/app/components/toast-provider";
+import EventRegistrationWarning from "./event-registration-warning";
 import LoadingSkeleton from "@/app/components/loading-skeleton";
 import { Link } from "@/i18n/navigation";
 import { usePathname } from "@/i18n/navigation";
@@ -19,6 +20,9 @@ export function useGameAccount() { const context = useContext(Context); if (!con
 export function GameSessionProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<GameSession>({ player: null, usage: [] });
   const [loading, setLoading] = useState(true), [error, setError] = useState("");
+  const [continuedPlayer,setContinuedPlayer]=useState("");
+  const [warningPhone,setWarningPhone]=useState("");
+  const [continuedPhone,setContinuedPhone]=useState("");
   const pathname = usePathname();
   const toast = useToast();
   useToastFeedback(error);
@@ -29,13 +33,14 @@ export function GameSessionProvider({ children }: { children: ReactNode }) {
   }, []);
   useEffect(() => { const timer = setTimeout(() => void refresh(), 0); const update = () => { if (!document.hidden) void refresh(); }; window.addEventListener("focus", update); return () => { clearTimeout(timer); window.removeEventListener("focus", update); }; }, [refresh]);
   async function login(phone: string, name?: string) {
-    const data = await gameRequest<{ needs_name?: boolean }>("/api/game/session", { method: "POST", body: JSON.stringify({ phone, ...(name ? { display_name: name } : {}) }) });
-    if (data.needs_name) return false;
+    const data = await gameRequest<{ needs_name?: boolean;event_registered?:boolean;player?:{id:string} }>("/api/game/session", { method: "POST", body: JSON.stringify({ phone, ...(name ? { display_name: name } : {}) }) });
+    if (data.needs_name) {if(data.event_registered===false && continuedPhone!==phone)setWarningPhone(phone);return false;}
+    if(data.player && continuedPhone===phone)setContinuedPlayer(data.player.id);
     await refresh(); toast("toast.signedIn"); return true;
   }
-  async function logout() { await gameRequest("/api/game/session", { method: "DELETE" }); setSession({ player: null, usage: [] }); toast("toast.signedOut"); }
+  async function logout() { await gameRequest("/api/game/session", { method: "DELETE" }); setSession({ player: null, usage: [] }); setContinuedPlayer(""); setWarningPhone("");setContinuedPhone(""); toast("toast.signedOut"); }
   const gated = pathname !== "/game/leaderboard" && !pathname.startsWith("/game/admin");
-  return <Context value={{ ...session, loading, error, refresh, login, logout }}>{gated && (loading || !session.player) ? <main className="game-account-gate"><Link href="/game">← Hộ chiếu Di sản</Link>{loading ? <LoadingSkeleton variant="panel" /> : <GameAccountPanel />}</main> : children}</Context>;
+  return <Context value={{ ...session, loading, error, refresh, login, logout }}>{gated && (warningPhone || (session.player && session.event_registration?.registered===false && continuedPlayer!==session.player.id)) && <EventRegistrationWarning onContinue={()=>{if(warningPhone){setContinuedPhone(warningPhone);setWarningPhone("");}else if(session.player)setContinuedPlayer(session.player.id);}} />}{gated && (loading || !session.player) ? <main className="game-account-gate"><Link href="/game">← Hộ chiếu Di sản</Link>{loading ? <LoadingSkeleton variant="panel" /> : <GameAccountPanel />}</main> : children}</Context>;
 }
 export function GameAccountPanel() {
   const account = useGameAccount();

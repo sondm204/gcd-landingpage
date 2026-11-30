@@ -1,0 +1,8 @@
+.game-registration-warning { width:min(480px,calc(100vw - 32px)); padding:28px; border:1px solid #c6d3e6; border-radius:16px; color:#10294e; background:#fff; }
+.game-registration-warning::backdrop { background:#08244d99; }
+.game-registration-warning-icon { display:grid; place-items:center; width:44px; height:44px; border-radius:50%; background:#fff4d9; color:#89601d; font-size:26px; font-weight:700; }
+.game-registration-warning h2 { margin:18px 0 14px; font-size:23px; line-height:1.4; }
+.game-registration-warning p { font-size:15px; line-height:1.8; }
+.game-registration-warning > div { display:grid; gap:12px; margin-top:24px; }
+.game-registration-warning .booth-button { display:flex; align-items:center; justify-content:center; min-height:48px; padding:12px 16px; border:1px solid #245b9a; border-radius:8px; color:white; background:#245b9a; text-align:center; text-decoration:none; }
+.game-registration-warning .booth-button.secondary { background:#fff; color:#245b9a; }

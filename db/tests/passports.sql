@@ -1,3 +1,6 @@
+insert into public.event_registrations(request_key,fingerprint,full_name,birth_date,phone,email,facebook_url,is_jci,chapter,checked_in_at)
+ select gen_random_uuid(),'fixture',display_name,'2000-01-01',phone,id::text||'@example.test','https://facebook.com/fixture',false,'',now() from public.game_players
+ where phone in ('+84900000001','+84900000003','+84912300999','+84912300888') on conflict(phone) do nothing;
 -- Throwaway database only. Uses the account/admin fixtures created by games.sql/invariants.sql.
 do $$
 declare p uuid; card text; token text; token2 text; result jsonb; snapshot jsonb;

@@ -16,7 +16,9 @@ export async function GET() {
       const attempts = data!.filter(a => a.game === game), scores = attempts.filter(a => a.status === "completed").map(a => a.score as number);
       return { game, used: attempts.length, best: scores.length ? Math.max(...scores) : null };
     });
-    return gameJson({ player, usage });
+    const registration=await gameDb().rpc("game_registration_status",{p_player:player.id});
+    if(registration.error)dbGameError(registration.error);
+    return gameJson({ player, usage, event_registration:registration.data });
   } catch (error) { return gameError(error); }
 }
 export async function POST(request: Request) {
@@ -27,7 +29,11 @@ export async function POST(request: Request) {
     await gameRate(request, "account-phone", 10, 60, parsed.data.phone);
     const token = randomBytes(32).toString("hex");
     const { data, error } = await gameDb().rpc("game_open_session", { p_phone: parsed.data.phone, p_name: parsed.data.display_name ?? null, p_name_key: parsed.data.display_name?.toLowerCase() ?? null, p_token_hash: tokenHash(token) });
-    if (error?.message.includes("NAME_REQUIRED")) return gameJson({ needs_name: true });
+    if (error?.message.includes("NAME_REQUIRED")) {
+      const registration=await gameDb().from("event_registrations").select("id").eq("phone",parsed.data.phone).is("deleted_at",null).maybeSingle();
+      if(registration.error)dbGameError(registration.error);
+      return gameJson({ needs_name: true, event_registered: Boolean(registration.data) });
+    }
     if (error) dbGameError(error);
     (await cookies()).set(SESSION_COOKIE, token, { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/", maxAge: 30 * 86400 });
     return gameJson({ player: data });

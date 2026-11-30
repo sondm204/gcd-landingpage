@@ -22,9 +22,10 @@ export function passportRequirements(passport: Passport) {
     return required > 0 ? [{ key: group.key as string, label: group.label as string, count: counts[group.key], required }] : [];
   });
   if (passport.settings.minimum_stamps) requirements.push({ key: "total", label: "Tổng số dấu", count: passport.count, required: passport.settings.minimum_stamps });
+  requirements.push({key:"event_checkin",label:"Check-in sự kiện",count:passport.event_checked_in?1:0,required:1});
   return requirements;
 }
 export function passportEligible(passport: Passport) {
   const requirements = passportRequirements(passport);
-  return requirements.length > 0 && requirements.every(item => item.count >= item.required);
+  return requirements.some(item=>item.key!=="event_checkin") && requirements.every(item => item.count >= item.required);
 }

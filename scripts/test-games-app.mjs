@@ -28,6 +28,7 @@ const backend=createServer(async(req,res)=>{
     if(req.headers.apikey!==key)return json(res,403,{message:'Service role required'});
     const fn=url.pathname.replace('/rest/v1/rpc/','');
     if(fn==='booth_consume_rate_limit')return json(res,200,true);
+    if(fn==='game_registration_status')return json(res,200,{registered:true,checked_in:true});
     if(fn==='game_open_session'){
       let player=players.find(p=>p.phone===body.p_phone);
       if(!player){if(!body.p_name)return error(res,'NAME_REQUIRED');if(players.some(p=>p.name_key===body.p_name_key))return error(res,'duplicate name','23505');player={id:randomUUID(),phone:body.p_phone,name_key:body.p_name_key,display_name:body.p_name,passport_code:randomUUID().replaceAll('-','')+randomUUID().replaceAll('-','')};players.push(player);}
@@ -86,7 +87,7 @@ const backend=createServer(async(req,res)=>{
       }
     }
     const table=url.pathname.replace('/rest/v1/','');
-    const source={game_availability:['craft','print','rhythm','place','postcard'].map(game=>({game,is_open:true})),game_players:players,game_sessions:sessions,game_attempts:attempts,event_passport_stations:stations,booth_admins:[{user_id:adminId,active:true,role:"admin"}]}[table];
+    const source={game_availability:['craft','print','rhythm','place','postcard'].map(game=>({game,is_open:true})),event_registrations:[{id:"registration",phone:"+84912345678",deleted_at:null}],game_players:players,game_sessions:sessions,game_attempts:attempts,event_passport_stations:stations,booth_admins:[{user_id:adminId,active:true,role:"admin"}]}[table];
     if(source){
       const matches=row=>[...url.searchParams].every(([field,value])=>['select','limit','order'].includes(field)||value.startsWith('eq.')&&String(row[field])===value.slice(3)||value.startsWith('gt.')&&String(row[field])>value.slice(3));
       const rows=source.filter(matches);
