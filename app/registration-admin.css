@@ -29,3 +29,19 @@
 .admin-export-error { color: #a62a39; font-size: 13px; max-width: 350px; margin: 8px 0 0; }
 @media(max-width: 900px) { .registration-filters { grid-template-columns: repeat(2,minmax(0,1fr)); } .registration-admin-heading { align-items: start; } }
 @media(max-width: 600px) { .registration-admin-heading,.registration-results-toolbar,.registration-pagination { align-items: stretch; flex-direction: column; } .registration-filters { padding: 18px 14px; gap: 16px 12px; } .registration-results-toolbar { gap: 16px; } .registration-export-actions { flex-wrap: wrap; } .registration-pagination > div { justify-content: space-between; } .registration-pagination button { padding: 10px; } .registration-admin-login { padding: 24px; } }
+.attendee-code-form { display:flex; flex-wrap:wrap; align-items:end; gap:16px; padding:22px; border:1px solid #cbd7e8; margin:24px 0; background:#fff; border-radius:12px; }
+.attendee-code-form label { display:grid; gap:8px; flex:1; min-width:210px; }
+.attendee-code-form input,.attendee-edit input,.attendee-edit select { border:1px solid #b9c9df; padding:10px; border-radius:6px; color:#08224d; background:white; }
+.attendee-actions { min-width:220px; }.attendee-actions p { margin:3px 0; font-size:12px; }
+.attendee-actions > div { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }.attendee-actions button { padding:7px 10px; border:1px solid #c5d1df; border-radius:6px; cursor:pointer; }.attendee-actions button:disabled { opacity:.5; cursor:default; }
+.attendee-edit { width:min(520px,calc(100vw - 32px)); max-height:85dvh; padding:26px; border:1px solid #a8bad4; border-radius:16px; color:#08224d; }.attendee-edit::backdrop { background:#061a4070; }.attendee-edit form { display:grid; gap:14px; }.attendee-edit label { display:grid; gap:7px; }.attendee-edit input[type=checkbox] { width:20px; }
+.attendee-actions .attendee-icon-button { display:inline-flex; align-items:center; justify-content:center; width:40px; height:40px; padding:8px; color:#15365f; background:#fff; }
+.attendee-actions .attendee-icon-button:hover:not(:disabled) { background:#edf3fb; border-color:#7794b6; }
+.attendee-actions .attendee-icon-danger { color:#ad3030; }
+.attendee-actions .attendee-icon-danger:hover:not(:disabled) { background:#fff0f0; border-color:#ad3030; }
+.attendee-actions .attendee-icon-button:focus-visible { outline:2px solid #245b9a; outline-offset:3px; }
+.attendee-checkin-result { width:min(480px,calc(100vw - 32px)); max-height:85dvh; overflow:auto; border:1px solid #b4c8df; border-radius:18px; padding:30px; color:#10294e; background:#fff; }
+.attendee-checkin-result::backdrop { background:#061a4080; }
+.checkin-result-icon { display:grid; place-items:center; width:52px; height:52px; border-radius:50%; background:#e8f5ed; color:#276545; font-size:30px; margin-bottom:16px; }
+.attendee-checkin-result h2 { font-size:24px; margin:0 0 14px; }.attendee-checkin-result h3 { font-size:20px; }
+.attendee-checkin-result dl { display:grid; gap:14px; margin:22px 0; }.attendee-checkin-result dt { font-size:12px; color:#596a80; }.attendee-checkin-result dd { margin:4px 0 0; overflow-wrap:anywhere; }

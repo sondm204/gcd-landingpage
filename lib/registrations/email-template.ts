@@ -1,0 +1,16 @@
+const escape = (value: string) => value.replace(/[&<>"']/g, char => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[char]!);
+
+export function registrationEmailTemplate(name: string, reference: string) {
+  return `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Xác nhận đăng ký — Global Citizens Day 2026</title></head>
+<body style="margin:0;background:#edf1f7;color:#10294e;font-family:Arial,Helvetica,sans-serif;line-height:1.65">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0">Đăng ký thành công. Giữ mã ${escape(reference)} để check-in tại sự kiện.</div>
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr><td align="center" style="padding:28px 12px">
+<table role="presentation" width="600" cellspacing="0" cellpadding="0" style="width:100%;max-width:600px;background:#ffffff;border:1px solid #dce3ee;border-radius:16px;overflow:hidden">
+<tr><td style="padding:36px 28px;background:#08244d;border-bottom:4px solid #c69a42;color:#ffffff"><p style="margin:0 0 10px;font-size:12px;letter-spacing:2px;color:#e9cd8f">THE HERITAGE ODYSSEY</p><h1 style="margin:0;font-family:Georgia,serif;font-size:30px;line-height:1.3">Global Citizens Day 2026</h1><p style="margin:14px 0 0;color:#e9cd8f;font-size:13px">Vietnam Roots — Global Minds</p></td></tr>
+<tr><td style="padding:30px 28px"><h2 style="margin:0 0 18px;font-size:23px">Xác nhận đăng ký tham dự</h2><p>Xin chào <strong>${escape(name)}</strong>,</p><p>Ban tổ chức đã ghi nhận đăng ký của bạn. Chúng tôi rất mong được chào đón bạn trong hành trình khám phá cội nguồn và kết nối với thế giới tại Global Citizens Day 2026.</p>
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:24px 0;background:#f6f8fc;border:1px solid #dce3ee"><tr><td align="center" style="padding:22px 10px"><p style="margin:0 0 8px;font-size:12px;color:#52647e">MÃ ĐĂNG KÝ / CHECK-IN</p><strong style="font-size:20px;letter-spacing:1px;color:#08244d;word-break:break-word">${escape(reference)}</strong><img src="cid:registration-checkin" width="220" height="220" alt="QR check-in" style="display:block;width:220px;max-width:100%;height:auto;margin:18px auto 0;background:#ffffff;border:0" /></td></tr></table>
+<h3 style="font-size:17px;margin-bottom:8px">Thông tin sự kiện</h3><p style="margin:0 0 14px"><strong>Thời gian</strong><br>Chủ nhật, ngày 06/12/2026</p><p style="margin:0 0 22px"><strong>Địa điểm</strong><br>Hội trường Nguyễn Văn Đạo, Đại học Quốc gia Hà Nội<br>144 Xuân Thuỷ, Cầu Giấy, Hà Nội</p>
+<h3 style="font-size:17px;margin-bottom:8px">Hướng dẫn check-in</h3><p style="margin-top:0">Vui lòng lưu mã đăng ký hoặc mã QR trong email này và xuất trình tại quầy đón khách. Ban tổ chức sẽ quét QR hoặc nhập mã để xác nhận bạn đã đến. Bạn không cần in email này.</p><p style="margin-bottom:0">Hẹn gặp bạn tại sự kiện!<br><strong>Ban tổ chức Global Citizens Day 2026</strong></p></td></tr>
+<tr><td style="padding:22px 28px;background:#f6f8fc;border-top:1px solid #dce3ee;font-size:12px;color:#52647e">Email xác nhận được gửi theo thông tin bạn đã đăng ký. Vui lòng giữ mã check-in để sử dụng tại quầy đón khách.</td></tr>
+</table></td></tr></table></body></html>`;
+}

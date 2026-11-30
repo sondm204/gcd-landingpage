@@ -66,8 +66,6 @@ body { background: var(--paper); }
 .guest-navigation button:hover { background: #08275c; color: #fff; }
 .sponsors-section { background: #f4f8ff; border-top: 1px solid var(--line); }
 .sponsor-card { background: #fff; border-color: #ccdaf0; border-radius: 5px; }
-.sponsor-feature { background: linear-gradient(130deg, #061e49, #104b97); border: 1px solid #ccad65; border-radius: 7px; overflow: hidden; }
-.sponsor-feature-copy .eyebrow { color: #ffe2a0; }
 .invitation { background: linear-gradient(180deg, #f7faff 0%, #f7faffeb 46%, #dcecffbb 100%), url('/keyvisual/1.png') center bottom / cover; padding-bottom: 38px; border-top: 1px solid #d9c69b; }
 .invitation .event-status { color: #234c83; }
 .invite-lantern { opacity: .55; }

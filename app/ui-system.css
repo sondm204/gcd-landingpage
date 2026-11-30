@@ -172,10 +172,6 @@ button, input, select, textarea { font: inherit; }
 .sponsor-card-bottom small { font-size: .8125rem; }
 .sponsor-card-arrow { display: none; }
 .sponsors-demo-note { font-size: .8125rem; }
-.sponsor-feature { background: var(--navy); border: 0; border-radius: var(--radius-panel); }
-.sponsor-feature-copy .eyebrow, .sponsor-media-label { font-size: .75rem; letter-spacing: .03em; }
-.sponsor-feature-copy p { font-size: 1rem; }
-.sponsor-slider-buttons button { width: 48px; height: 48px; border-radius: var(--radius-control); }
 .sponsors-tail { font-size: .75rem; letter-spacing: .02em; }
 .invitation { padding-block: var(--space-section) 40px; }
 .invitation > div > p { font-size: 1rem; max-width: 60ch; margin-inline: auto; }
@@ -404,8 +400,6 @@ select:not([multiple]):not([size]) { appearance: none; padding-right: 36px; back
   .sponsor-card { height: 210px; padding: 16px; }
   .sponsor-card-bottom strong { font-size: .875rem; }
   .sponsor-card-bottom small { font-size: .75rem; }
-  .sponsor-feature-copy { padding: 28px; }
-  .sponsor-feature-copy p { font-size: 1rem; }
   .sponsors-tail { font-size: .625rem; gap: 10px; }
   .invitation h2 { font-size: 2rem; line-height: 1.3; }
   .invitation > div > p { font-size: 1rem; }
@@ -471,5 +465,5 @@ select:not([multiple]):not([size]) { appearance: none; padding-right: 36px; back
   html { scroll-behavior: auto; }
   *, *::before, *::after { scroll-behavior: auto !important; }
   .reveal-pending { opacity: 1; transform: none; transition: none; }
-  .guest-story, .guest-story .guest-copy > *, .sponsor-feature-media img { transition: none; animation: none; }
+  .guest-story, .guest-story .guest-copy > *{ transition: none; animation: none; }
 }

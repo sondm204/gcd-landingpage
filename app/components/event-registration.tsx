@@ -1,5 +1,7 @@
 "use client";
 import { useToastFeedback } from "@/app/components/toast-provider";
+import Image from "next/image";
+import { useLocale } from "next-intl";
 import { chapters } from "@/lib/registrations/chapters";
 import { useRef, useState, type FormEvent } from "react";
 import { useCopy } from "@/i18n/copy";
@@ -8,8 +10,11 @@ import "../event-registration.css";
 
 export default function EventRegistration() {
   const t = useCopy();
+  const en = useLocale() === "en";
+  const [emailSent,setEmailSent] = useState(false);
   const formRef = useRef<HTMLFormElement>(null), resultRef = useRef<HTMLDivElement>(null);
   const requestKey = useRef<string | null>(null);
+  const [qr,setQr] = useState("");
   const [jci, setJci] = useState("");
   const [busy, setBusy] = useState(false), [reference, setReference] = useState("");
   const [error, setError] = useState(""), [errors, setErrors] = useState<Record<string,string>>({});
@@ -26,7 +31,7 @@ export default function EventRegistration() {
       const response = await fetch("/api/registrations", { method: "POST", headers: { "Content-Type": "application/json", "Idempotency-Key": requestKey.current }, body: JSON.stringify(parsed.data) });
       const data = await response.json();
       if (!response.ok) { setErrors(data.errors || {}); throw new Error(data.error_code || data.error || t("Chưa thể lưu đăng ký. Bạn có thể thử gửi lại mà không tạo đăng ký trùng.")); }
-      setReference(data.reference);
+      setReference(data.reference); setQr(data.qr || ""); setEmailSent(Boolean(data.email_sent));
       requestAnimationFrame(() => resultRef.current?.focus());
     } catch (e) { setError(e instanceof Error ? e.message : t("Chưa thể lưu đăng ký. Bạn có thể thử gửi lại mà không tạo đăng ký trùng.")); }
     finally { setBusy(false); }
@@ -35,7 +40,7 @@ export default function EventRegistration() {
   const invalid = (field: string) => ({ "aria-invalid": Boolean(errors[field]), "aria-describedby": errors[field] ? `registration-${field}-error` : undefined });
   return <div className="event-registration" id="event-registration" aria-labelledby="registration-title">
     <div className="registration-heading"><span className="eyebrow">GLOBAL CITIZENS DAY 2026</span><h1 id="registration-title">{t("Đăng ký tham gia sự kiện")}</h1><p>{t("Điền thông tin bên dưới để ban tổ chức ghi nhận đăng ký và liên hệ với bạn.")}</p></div>
-    {reference ? <div className="registration-success" role="status" tabIndex={-1} ref={resultRef}><span aria-hidden="true">✓</span><h3>{t("Đã ghi nhận đăng ký của bạn!")}</h3><p>{t("Vui lòng giữ mã đăng ký để trao đổi với ban tổ chức. Thông tin chi tiết sẽ được gửi qua các kênh liên hệ bạn cung cấp.")}</p><strong>{reference}</strong></div> : <form onSubmit={submit} ref={formRef}>
+    {reference ? <div className="registration-success" role="status" tabIndex={-1} ref={resultRef}><span aria-hidden="true">✓</span><h3>{t("Đã ghi nhận đăng ký của bạn!")}</h3><p>{t("Vui lòng giữ mã đăng ký để trao đổi với ban tổ chức. Thông tin chi tiết sẽ được gửi qua các kênh liên hệ bạn cung cấp.")}</p><p>{emailSent ? (en ? "Confirmation email sent." : "Email xác nhận đã được gửi.") : (en ? "Registration saved. Please keep this code; email will be sent later." : "Đã lưu đăng ký. Vui lòng giữ mã này; email sẽ được gửi sau.")}</p><strong>{reference}</strong>{qr && <Image src={qr} width={200} height={200} alt="QR check-in" unoptimized />}</div> : <form onSubmit={submit} ref={formRef}>
       <fieldset disabled={busy}><div className="registration-grid">
         <label>{t("Họ và tên *")}<input name="full_name" autoComplete="name" required minLength={2} maxLength={120} {...invalid("full_name")} />{hint("full_name")}</label>
         <label>{t("Ngày sinh *")}<input name="birth_date" type="date" autoComplete="bday" required min="1900-01-01" {...invalid("birth_date")} />{hint("birth_date")}</label>

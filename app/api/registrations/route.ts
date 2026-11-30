@@ -1,3 +1,5 @@
+import QRCode from "qrcode";
+import { sendRegistrationEmail } from "@/lib/registrations/email";
 import { createHash } from "node:crypto";
 import { z } from "zod";
 import { registrationSchema } from "@/lib/registrations/validation";
@@ -19,6 +21,13 @@ export async function POST(request: Request) {
       if (error.message.includes("REQUEST_KEY_REUSED")) throw new BoothError(409, "Nội dung đã thay đổi so với phiên đăng ký trước. Vui lòng tải lại trang để gửi thông tin mới.");
       throw new BoothError(503, "Chưa thể lưu đăng ký. Bạn có thể thử gửi lại mà không tạo đăng ký trùng.");
     }
-    return json({ reference: data.reference }, 201);
+    let emailSent=false;
+    if (!data.reused) {
+      try {
+        const saved=await serviceClient().from("event_registrations").select("id").eq("reference",data.reference).is("deleted_at",null).maybeSingle();
+        if(saved.data) emailSent=(await sendRegistrationEmail(saved.data.id)).sent;
+      } catch { /* Registration remains successful even if email is unavailable. */ }
+    }
+    return json({ reference: data.reference, email_sent: emailSent, qr: await QRCode.toDataURL(data.reference,{width:280,margin:3}) }, 201);
   } catch (error) { return responseError(error); }
 }

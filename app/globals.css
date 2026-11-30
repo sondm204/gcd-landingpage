@@ -2345,8 +2345,7 @@ main {
   font-size: 12px;
 }
 
-.sponsors-heading>p,
-.sponsor-feature-copy p {
+.sponsors-heading>p{
   font-size: 15px;
 }
 

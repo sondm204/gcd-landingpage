@@ -158,7 +158,6 @@
 
 .sponsor-card-bottom > span:first-child { min-width: 0; }
 .sponsor-card-bottom strong { overflow-wrap: anywhere; line-height: 1.45; }
-.sponsor-feature { margin-top: 42px; }
 
 .sponsor-placeholder-logo {
   position: relative;
@@ -216,170 +215,6 @@
   line-height: 1.5;
 }
 
-.sponsor-feature {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
-  min-height: 420px;
-  background: #08275c;
-  color: var(--paper);
-}
-
-.sponsor-feature-media {
-  position: relative;
-  height: auto;
-  min-height: 480px;
-  align-self: stretch;
-  overflow: hidden;
-  background: #baae91;
-}
-
-.sponsor-feature-media img,
-.sponsor-feature-media video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.sponsor-feature-media video { position: absolute; inset: 0; }
-.sponsor-feature-media[data-fit="contain"] { background: #fff; }
-.sponsor-feature-media[data-fit="contain"]::after { background: none; }
-
-/* Stack the copy in one grid cell so the longest title reserves space on every slide. */
-.sponsor-feature-copy-content { display: grid; }
-.sponsor-slide-copy { grid-area: 1 / 1; min-width: 0; }
-.sponsor-slide-copy[aria-hidden="true"] { visibility: hidden; pointer-events: none; }
-
-.sponsor-feature-copy { min-width: 0; }
-
-.sponsor-feature-media img {
-  animation: sponsor-image-enter .6s ease both;
-}
-
-.sponsor-feature-media::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, #08275c44, transparent 37%, #08275c1f);
-  pointer-events: none;
-}
-
-.sponsor-media-label {
-  position: absolute;
-  top: 19px;
-  left: 22px;
-  z-index: 1;
-  padding: 8px 11px;
-  border: 1px solid #fff9;
-  background: #08275cb3;
-  font-size: 7px;
-  letter-spacing: 1.4px;
-}
-
-.sponsor-feature-copy {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 40px 43px 45px;
-}
-
-.sponsor-feature-copy .eyebrow {
-  color: #d5bb84;
-  font-size: 8px;
-}
-
-.sponsor-feature-copy svg {
-  display: block;
-  width: 65px;
-  height: 65px;
-  margin: 24px 0 11px;
-  color: #cda963;
-}
-
-.sponsor-feature-copy h3 {
-  max-width: 360px;
-  font-size: clamp(30px, 3vw, 46px);
-  line-height: 1.22;
-  letter-spacing: -.03em;
-}
-
-.sponsor-feature-copy p {
-  max-width: 310px;
-  margin-top: 18px;
-  color: #cbdcf5;
-  font-size: 11px;
-  line-height: 1.8;
-}
-
-.sponsor-slider-controls {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-  padding-top: 25px;
-}
-
-.sponsor-slide-count {
-  color: #ffe2a0;
-  font: 20px var(--font-display), Georgia, serif;
-}
-
-.sponsor-slide-count span {
-  margin-inline: 6px;
-  color: #86948a;
-  font-size: 13px;
-}
-
-.sponsor-slider-buttons {
-  display: flex;
-  gap: 7px;
-}
-
-.sponsor-slider-buttons button {
-  width: 40px;
-  height: 40px;
-  border: 1px solid #ffe2a088;
-  background: transparent;
-  color: #ffe2a0;
-  font-size: 23px;
-  line-height: 1;
-  transition: background .2s, color .2s;
-}
-
-.sponsor-slider-buttons button:hover,
-.sponsor-slider-buttons button:focus-visible {
-  background: #ffe2a0;
-  color: #08275c;
-}
-
-.sponsor-slider-buttons button:focus-visible,
-.sponsor-slider-dots button:focus-visible {
-  outline-color: #ffe2a0;
-}
-
-.sponsor-slider-dots {
-  position: absolute;
-  bottom: 17px;
-  left: 22px;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  z-index: 1;
-}
-
-.sponsor-slider-dots button {
-  width: 19px;
-  height: 5px;
-  padding: 0;
-  background: #ffffffa6;
-  transition: width .25s, background .25s;
-}
-
-.sponsor-slider-dots button.active {
-  width: 39px;
-  background: #fff9e8;
-}
-
 .sponsors-tail {
   display: flex;
   justify-content: space-between;
@@ -396,17 +231,7 @@
   font-size: 20px;
 }
 
-@keyframes sponsor-image-enter {
-  from {
-    opacity: .55;
-    transform: scale(1.025);
-  }
 
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
 
 @media (max-width: 900px) {
   .sponsors-heading {
@@ -419,14 +244,6 @@
 
   .sponsor-card:nth-child(n + 3) {
     border-top: 0;
-  }
-
-  .sponsor-feature {
-    grid-template-columns: 55% 45%;
-  }
-
-  .sponsor-feature-copy {
-    padding: 30px 28px;
   }
 }
 
@@ -490,40 +307,6 @@
     margin-bottom: 28px;
   }
 
-  .sponsor-feature {
-    display: block;
-  }
-
-  .sponsor-feature-media {
-    min-height: 0;
-    height: 240px;
-  }
-
-  .sponsor-feature-copy {
-    min-height: 292px;
-    padding: 30px 25px;
-  }
-
-  .sponsor-feature-copy svg {
-    width: 44px;
-    height: 44px;
-    margin: 12px 0;
-  }
-
-  .sponsor-feature-copy h3 {
-    font-size: 32px;
-  }
-
-  .sponsor-feature-copy p {
-    margin-top: 10px;
-    font-size: 10px;
-  }
-
-  .sponsor-slider-dots {
-    top: 219px;
-    bottom: auto;
-  }
-
   .sponsors-tail {
     font-size: 5px;
     letter-spacing: 1px;
@@ -531,7 +314,16 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sponsor-feature-media img {
-    animation: none;
-  }
 }
+.sponsor-tiers { margin:36px 0 56px; background:#fff; padding:8px 32px; border-radius:16px; border:1px solid #dae2ef; }
+.sponsor-tier { display:grid; grid-template-columns:190px 1fr; align-items:start; gap:30px; padding:30px 0; border-bottom:1px solid #e5e9f0; }
+.sponsor-tier:last-child { border-bottom:0; }
+.sponsor-tier h3 { margin:12px 0 0; padding:9px 15px; border-radius:24px 24px 4px 4px; background:#092854; color:#fff; font:600 13px/1.5 var(--font-body),sans-serif; text-align:center; }
+.sponsor-tier[data-tier="0"] h3 { background:linear-gradient(110deg,#245ea0,#102b59); }
+.sponsor-tier[data-tier="1"] h3 { background:#94732b; }
+.sponsor-tier[data-tier="2"] h3 { background:#687788; }
+.sponsor-tier > div { display:flex; flex-wrap:wrap; align-items:center; gap:24px 36px; }
+.sponsor-tier-logo { display:flex; align-items:center; justify-content:center; width:180px; height:96px; padding:10px; overflow:hidden; }
+.sponsor-tier-logo img { display:block; width:100%; height:70px; max-height:100%; min-width:0; object-fit:contain; transition:transform .2s ease; }
+.sponsor-tier-logo:hover img { transform:scale(1.04); }
+@media(max-width:600px) { .sponsor-tiers { padding:0 18px; }.sponsor-tier { grid-template-columns:1fr; gap:16px; padding:24px 0; }.sponsor-tier h3 { width:190px; margin:0; }.sponsor-tier > div { gap:18px; }.sponsor-tier-logo { width:calc(50% - 9px); height:85px; } }
