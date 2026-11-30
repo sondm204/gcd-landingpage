@@ -10,7 +10,8 @@ const guestsSource = [
   {
     name: "Đinh Huy Tú",
     image: "/images/KM_DinhHuyTu.png",
-    photoPosition: "35% bottom",
+    photoPosition: "center bottom",
+    photoFit: "contain" as const,
     alt: "Khách mời Đinh Huy Tú cùng máy tính trong không gian sáng tạo số",
     role: "SÁNG TẠO SỐ · KHÁCH MỜI ĐẶC BIỆT",
     caption: "Từ ý tưởng Việt đến sân chơi sáng tạo toàn cầu.",
@@ -19,6 +20,7 @@ const guestsSource = [
   {
     name: "Nguyễn Thơ Thơ",
     image: "/images/KM_NguyenThoTho.png",
+    photoFit: "cover" as const,
     photoPosition: "22% bottom",
     alt: "Nhà thiết kế Nguyễn Thơ Thơ trong trang phục thêu tay",
     role: "NHÀ THIẾT KẾ · SÁNG LẬP TIỆM THƠ",
@@ -72,7 +74,7 @@ export default function SpecialGuests() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: reducedMotion ? 0 : -12 }}
             transition={{ duration: reducedMotion ? 0 : .3, ease: "easeOut" }}>
-            <span className="guest-portrait"><Image src={guest.image} alt={guest.alt} fill sizes="(max-width: 800px) 70vw, 35vw" className="guest-photo" style={{ objectPosition: guest.photoPosition }} /></span>
+            <span className="guest-portrait"><Image src={guest.image} alt={guest.alt} fill sizes="(max-width: 800px) 70vw, 35vw" className="guest-photo" style={{ objectPosition: guest.photoPosition, objectFit: guest.photoFit }} /></span>
           </motion.div>
           </AnimatePresence>
           </div>
