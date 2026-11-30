@@ -6,6 +6,7 @@ const schema=z.discriminatedUnion("action",[
  z.object({action:z.literal("edit"),id:z.uuid(),data:registrationSchema}),
  z.object({action:z.literal("delete"),id:z.uuid()}),
  z.object({action:z.literal("email"),id:z.uuid()}),
+ z.object({action:z.literal("lookup"),reference:z.string().trim().toUpperCase().regex(/^GCD2026-[A-F0-9]{12}$/)}),
  z.object({action:z.literal("checkin"),reference:z.string().trim().toUpperCase().regex(/^GCD2026-[A-F0-9]{12}$/)}),
 ]);
 export async function POST(request:Request){
@@ -13,6 +14,12 @@ export async function POST(request:Request){
   checkOrigin(request); const {user}=await requireAdmin();
   const parsed=schema.safeParse(await readJson(request));if(!parsed.success)throw new BoothError(400,"Thông tin không hợp lệ. Kiểm tra lại các trường và mã đăng ký.");
   const value=parsed.data,db=serviceClient();
+  if(value.action==="lookup"){
+   const {data,error}=await db.from("event_registrations").select("full_name,reference,checked_in_at,phone,email,chapter").eq("reference",value.reference).is("deleted_at",null).maybeSingle();
+   if(error)throw new BoothError(503,"Chưa thể tra cứu đăng ký.");
+   if(!data)throw new BoothError(404,"Không tìm thấy mã đăng ký.");
+   return json({ok:true,preview:!data.checked_in_at,reused:!!data.checked_in_at,registration:data});
+  }
   if(value.action==="email") {const result=await sendRegistrationEmail(value.id);if(!result.sent)throw new BoothError(503,result.reason!);return json({ok:true});}
   if(value.action==="checkin"){
    const {data,error}=await db.from("event_registrations").update({checked_in_at:new Date().toISOString(),checked_in_by:user.id}).eq("reference",value.reference).is("deleted_at",null).is("checked_in_at",null).select("full_name,reference,checked_in_at,phone,email,chapter").maybeSingle();
