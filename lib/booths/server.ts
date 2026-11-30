@@ -1,3 +1,4 @@
+import { adminRoles, type AdminRole } from "@/lib/admin/roles";
 import "server-only";
 import { createClient } from "@supabase/supabase-js";
 import { createServerClient } from "@supabase/ssr";
@@ -26,14 +27,14 @@ export async function authClient() {
     },
   });
 }
-export async function requireAdmin() {
+export async function requireAdmin(allowed: readonly AdminRole[] = ["admin"]) {
   const client = await authClient();
   const { data: { user }, error } = await client.auth.getUser();
   if (error || !user) throw new BoothError(401, "Vui lòng đăng nhập để tiếp tục.");
-  const { data, error: roleError } = await serviceClient().from("booth_admins").select("user_id").eq("user_id", user.id).eq("active", true).maybeSingle();
+  const { data, error: roleError } = await serviceClient().from("booth_admins").select("user_id,role").eq("user_id", user.id).eq("active", true).maybeSingle();
   if (roleError) throw new BoothError(503, "Không thể kiểm tra quyền quản trị lúc này.");
-  if (!data) throw new BoothError(403, "Tài khoản chưa được cấp quyền quản trị gian hàng.");
-  return { user, client };
+  if (!data || !adminRoles.includes(data.role) || !allowed.includes(data.role)) throw new BoothError(403, "Tài khoản chưa được cấp quyền quản trị gian hàng.");
+  return { user, client, role: data.role as AdminRole };
 }
 export function checkOrigin(request: Request) {
   const allowed = process.env.APP_ORIGIN || new URL(request.url).origin;

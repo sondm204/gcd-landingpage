@@ -14,7 +14,7 @@ export default function AdminLogin() { const en = useLocale() === 'en', t = useC
     const next = params.get('next');
     const dest = ['/admin', '/admin/booths', '/admin/attendees', '/admin/passport', '/admin/games'].includes(next || '') ? next! : '/admin';
     window.dispatchEvent(new Event('booth-auth-changed'));
-    router.replace(dest + window.location.hash);
+    router.replace((d.role === "admin" ? dest : d.home) + window.location.hash);
     router.refresh();
 }
 catch (e) {

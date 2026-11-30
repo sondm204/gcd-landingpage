@@ -16,7 +16,7 @@ const backend=createServer(async(req,res)=>{const url=new URL(req.url,'http://lo
  if(url.pathname==='/auth/v1/user')return json(res,200,user);
  if(url.pathname==='/auth/v1/logout'){res.writeHead(204);return res.end();}
  if(req.headers.apikey!==key)return json(res,403,{message:'Service role required'});
- if(url.pathname.endsWith('/booth_admins'))return json(res,200,active?[{user_id:id}]:[]);
+ if(url.pathname.endsWith('/booth_admins'))return json(res,200,active?[{user_id:id,role:"admin"}]:[]);
  if(url.pathname.endsWith('/game_leaderboard'))return json(res,200,[{rank:body.p_offset+1,player_id:'test-player',display_name:'Ranked Player',score:body.p_game==='craft'?100:250,best_scores:{craft:100,print:150},total_rows:51}]);
  if(url.pathname.endsWith('/game_players') && url.searchParams.get('select')!=='passport_code'){assert.equal(url.searchParams.get('select'),'id,display_name,phone,created_at');const search=url.searchParams.get('or');return json(res,200,[{id:'test-player',display_name:search?'Matching Player':'Registered Player',phone:'+84912345678',created_at:'2026-11-30T00:00:00Z'}],{'Content-Range':search?'0-0/1':'0-0/21'});}
  if(url.pathname.endsWith('/game_players')){assert.equal(url.searchParams.get('select'),'passport_code');const prefix=url.searchParams.get('id')||'';const rows=prefix.includes('ffffffff')?[{passport_code:'a'.repeat(64)},{passport_code:'b'.repeat(64)}]:prefix.includes('abcd1234')?[{passport_code:'a'.repeat(64)}]:[];return json(res,200,rows);}

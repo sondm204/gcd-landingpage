@@ -1,4 +1,7 @@
 "use client";
+import { AdminRoleContext } from "./admin-role";
+import {adminHome,canAccessAdminPath,type AdminRole} from "@/lib/admin/roles";
+
 import { useToast, useToastFeedback } from "@/app/components/toast-provider";
 import LoadingSkeleton from "@/app/components/loading-skeleton";
 import Image from "next/image";
@@ -12,6 +15,7 @@ export default function AdminShell({ children }: {
 }) {
     const path = usePathname(), router = useRouter(), en = useLocale() === 'en';
     const [email, setEmail] = useState(''), [error, setError] = useState(''), [menu, setMenu] = useState(false), [busy, setBusy] = useState(false);
+    const [role,setRole]=useState<AdminRole|null>(null);
     const toast = useToast();
     useToastFeedback(error);
     const login = path === '/admin/login';
@@ -27,6 +31,8 @@ export default function AdminShell({ children }: {
             router.replace('/admin/login?next=' + encodeURIComponent(path) + window.location.hash);
             return;
         }
+        setRole(d.admin.role);
+        if(!canAccessAdminPath(d.admin.role,path)){setEmail('');router.replace(adminHome(d.admin.role));return;}
         setEmail(d.admin.email);
         setError('');
     }
@@ -56,5 +62,5 @@ export default function AdminShell({ children }: {
         return <div className="admin-login-surface">{children}</div>;
     const active = sections.find(s => s[0] === path);
     return <div className="admin-workspace" onKeyDown={event => { if (event.key === "Escape")
-        setMenu(false); }}><a className="admin-skip" href="#admin-content">{en ? 'Skip to content' : 'Đến nội dung'}</a><aside className={`admin-sidebar ${menu ? 'is-open' : ''}`}><Link href="/admin" className="admin-identity"><Image src="/keyvisual/logo.png" width={42} height={42} alt=""/><span>Global Citizens Day<small>{en ? 'Event operations' : 'Điều hành sự kiện'} · 2026</small></span></Link><nav aria-label={en ? 'Admin navigation' : 'Điều hướng quản trị'}>{sections.map(([href, vi, english, icon]) => <Link key={href} href={href} className={path === href ? 'active' : ''} aria-current={path === href ? 'page' : undefined} onClick={() => setMenu(false)}><span aria-hidden="true">{icon}</span>{en ? english : vi}</Link>)}</nav><div className="admin-sidebar-bottom"><Link href="/">{en ? 'View event website' : 'Xem trang sự kiện'} ↗</Link><span className="admin-user-email">{email}</span><button disabled={busy} aria-busy={busy} onClick={() => void logout()}>{en ? 'Sign out' : 'Đăng xuất'}</button></div></aside>{menu && <button className="admin-backdrop" aria-label="Đóng menu" onClick={() => setMenu(false)}/>}<div className="admin-main"><header className="admin-topbar"><button className="admin-menu" aria-expanded={menu} onClick={() => setMenu(!menu)} aria-label="Menu">☰</button><span>{en ? 'Organizer workspace' : 'Không gian ban tổ chức'}<b>{active?.[en ? 2 : 1]}</b></span><LanguageSwitch /></header><div id="admin-content" className="admin-content">{error && <p role="alert" className="booth-alert error">{error}</p>}{email ? children : !error && <LoadingSkeleton variant="panel" />}</div></div></div>;
+        setMenu(false); }}><a className="admin-skip" href="#admin-content">{en ? 'Skip to content' : 'Đến nội dung'}</a><aside className={`admin-sidebar ${menu ? 'is-open' : ''}`}><Link href={role?adminHome(role):"/admin/login"} className="admin-identity"><Image src="/keyvisual/logo.png" width={42} height={42} alt=""/><span>Global Citizens Day<small>{en ? 'Event operations' : 'Điều hành sự kiện'} · 2026</small></span></Link><nav aria-label={en ? 'Admin navigation' : 'Điều hướng quản trị'}>{sections.filter(s=>role && canAccessAdminPath(role,s[0])).map(([href, vi, english, icon]) => <Link key={href} href={href} className={path === href ? 'active' : ''} aria-current={path === href ? 'page' : undefined} onClick={() => setMenu(false)}><span aria-hidden="true">{icon}</span>{en ? english : vi}</Link>)}</nav><div className="admin-sidebar-bottom"><Link href="/">{en ? 'View event website' : 'Xem trang sự kiện'} ↗</Link><span className="admin-user-email">{email}</span><button disabled={busy} aria-busy={busy} onClick={() => void logout()}>{en ? 'Sign out' : 'Đăng xuất'}</button></div></aside>{menu && <button className="admin-backdrop" aria-label="Đóng menu" onClick={() => setMenu(false)}/>}<div className="admin-main"><header className="admin-topbar"><button className="admin-menu" aria-expanded={menu} onClick={() => setMenu(!menu)} aria-label="Menu">☰</button><span>{en ? 'Organizer workspace' : 'Không gian ban tổ chức'}<b>{active?.[en ? 2 : 1]}</b></span><LanguageSwitch /></header><div id="admin-content" className="admin-content">{error && <p role="alert" className="booth-alert error">{error}</p>}{email && role && canAccessAdminPath(role,path) ? <AdminRoleContext.Provider value={role}>{children}</AdminRoleContext.Provider> : !error && <LoadingSkeleton variant="panel" />}</div></div></div>;
 }

@@ -42,7 +42,7 @@ const backend = createServer(async (req, res) => {
     }
     if (url.pathname === "/auth/v1/logout") { res.writeHead(204); return res.end(); }
     if (req.headers.apikey !== serviceKey && !url.pathname.startsWith("/storage/v1/object/sign/")) return json(res, 403, { message: "Service role required" });
-    if (url.pathname === "/rest/v1/booth_admins") return json(res, 200, activeAdmin && url.searchParams.get("user_id") === `eq.${adminId}` ? [{ user_id: adminId }] : []);
+    if (url.pathname === "/rest/v1/booth_admins") return json(res, 200, activeAdmin && url.searchParams.get("user_id") === `eq.${adminId}` ? [{ user_id: adminId, role:"admin" }] : []);
     if (url.pathname === "/rest/v1/booth_vouchers") {
       if (req.method === "POST") {
         if (vouchers.some(v => v.code === body.code)) return json(res,409,{code:"23505"});

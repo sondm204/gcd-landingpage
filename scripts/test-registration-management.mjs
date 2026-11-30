@@ -18,7 +18,7 @@ const backend=createServer(async(req,res)=>{const url=new URL(req.url,'http://lo
  if(url.pathname==='/auth/v1/user')return json(res,200,user);
  if(url.pathname==='/auth/v1/logout'){res.writeHead(204);return res.end();}
  if(req.headers.apikey!==key)return json(res,403,{message:'Service role required'});
- if(url.pathname.endsWith('/booth_admins'))return json(res,200,active?[{user_id:id}]:[]);
+ if(url.pathname.endsWith('/booth_admins'))return json(res,200,active?[{user_id:id,role:"admin"}]:[]);
  if(url.pathname.endsWith('/game_players')){assert.equal(url.searchParams.get('select'),'passport_code');const prefix=url.searchParams.get('id')||'';const rows=prefix.includes('ffffffff')?[{passport_code:'a'.repeat(64)},{passport_code:'b'.repeat(64)}]:prefix.includes('abcd1234')?[{passport_code:'a'.repeat(64)}]:[];return json(res,200,rows);}
  if(url.pathname.endsWith('/event_passport_lookup')){assert.equal(body.p_card,'a'.repeat(64));return json(res,200,{player:{id:'abcd1234-1111-4111-8111-111111111111',display_name:'Test Player'},passport:passport()});}
  if(url.pathname.endsWith('/event_passport_redeem')){assert.equal(body.p_card,'a'.repeat(64));redeemed=true;return json(res,200,{reused:false});}

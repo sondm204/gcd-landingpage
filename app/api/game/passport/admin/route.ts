@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/booths/server";
 import { connection } from "next/server";
 import { z } from "zod";
 import { gameBody, gameDb, gameError, gameJson, gameOrigin, GameError } from "@/lib/games/server";
@@ -17,7 +18,7 @@ export async function POST(request: Request) {
   try {
     gameOrigin(request); const admin = await passportAdmin(); const input = schema.safeParse(await gameBody(request));
     if (!input.success) throw new GameError(400, "Kiểm tra lại thông tin quản trị passport.");
-    const value = input.data, db = gameDb();
+    const value = input.data; if(value.action!=="lookup") {try{await requireAdmin();}catch{throw new GameError(403,"Forbidden");}} const db = gameDb();
     if (value.action === "lookup" && value.card.length !== 64) {
       let query = db.from("game_players").select("passport_code");
       query = value.card.length === 8 ? query.gte("id",`${value.card}-0000-0000-0000-000000000000`).lte("id",`${value.card}-ffff-ffff-ffff-ffffffffffff`) : query.eq("id",value.card);

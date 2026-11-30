@@ -1,5 +1,6 @@
 "use client";
 import { useToastFeedback } from "@/app/components/toast-provider";
+import { useAdminRole } from "@/app/admin/admin-role";
 import AttendeeActions from "./attendee-actions";
 import LoadingSkeleton from "@/app/components/loading-skeleton";
 
@@ -19,6 +20,7 @@ function params(filters: Filters, page?: number) {
 }
 
 export default function RegistrationAdmin() {
+  const fullAdmin=useAdminRole()==="admin";
   const t = useCopy(), locale = useLocale();
   const [draft, setDraft] = useState(defaults), [filters, setFilters] = useState(defaults);
   const [page, setPage] = useState(1), [revision, setRevision] = useState(0);
@@ -54,7 +56,7 @@ export default function RegistrationAdmin() {
   const change = (key: keyof Filters, value: string) => setDraft(current => ({ ...current, [key]: value }));
   const date = (value: string) => new Date(value).toLocaleString(locale, { timeZone: "Asia/Ho_Chi_Minh", dateStyle: "short", timeStyle: "short" });
   return <main className="registration-admin">
-    <div className="registration-admin-heading"><div><span className="booth-kicker">{t("KHÔNG GIAN BAN TỔ CHỨC")}</span><h1>{t("Người tham dự")}</h1><p>{t("Tra cứu và quản lý danh sách đăng ký sự kiện.")}</p></div><Link className="booth-button secondary compact" href="/admin/booths">{t("Quản trị gian hàng")} ↗</Link></div>
+    <div className="registration-admin-heading"><div><span className="booth-kicker">{t("KHÔNG GIAN BAN TỔ CHỨC")}</span><h1>{t("Người tham dự")}</h1><p>{t("Tra cứu và quản lý danh sách đăng ký sự kiện.")}</p></div>{fullAdmin && <Link className="booth-button secondary compact" href="/admin/booths">{t("Quản trị gian hàng")} ↗</Link>}</div>
     {unauthorized ? <section className="registration-admin-login"><h2>{t("Cần quyền quản trị")}</h2><p>{t("Đăng nhập bằng tài khoản ban tổ chức để xem danh sách và xuất dữ liệu.")}</p><Link className="booth-button" href="/admin/login?next=/admin/attendees">{t("Đăng nhập quản trị")} ↗</Link></section> : <>
       <AttendeeActions onChanged={()=>setRevision(value=>value+1)} />
       <form className="registration-filters" onSubmit={apply} aria-label={t("Bộ lọc người tham dự")}>
@@ -66,7 +68,7 @@ export default function RegistrationAdmin() {
         <label className="booth-field">{t("Số hồ sơ mỗi trang")}<select value={draft.page_size} onChange={e => change("page_size", e.target.value)}>{[20, 50, 100].map(value => <option key={value} value={value}>{value}</option>)}</select></label>
         <div className="registration-filter-actions"><button className="booth-button compact" type="submit">{t("Áp dụng bộ lọc")}</button><button className="booth-button secondary compact" type="button" onClick={() => { setDraft(defaults); setFilters(defaults); setPage(1); setRevision(value => value + 1); }}>{t("Xóa bộ lọc")}</button></div>
       </form>
-      <div className="registration-results-toolbar"><div><strong aria-live="polite">{loading ? t("Đang tải…") : t("{v0} người đăng ký", { v0: result?.total ?? 0 })}</strong><p>{t("Xuất toàn bộ kết quả phù hợp, không chỉ trang hiện tại.")}</p></div><div className="registration-export-actions"><button className="booth-button secondary compact" type="button" disabled={loading} onClick={() => setRevision(value => value + 1)}>{t("Tải lại")}</button><AdminExportButton href={`/api/registrations/admin/export?${params(filters)}`} label={t("Xuất Excel theo bộ lọc")} disabled={loading || !result} /></div></div>
+      <div className="registration-results-toolbar"><div><strong aria-live="polite">{loading ? t("Đang tải…") : t("{v0} người đăng ký", { v0: result?.total ?? 0 })}</strong><p>{t("Xuất toàn bộ kết quả phù hợp, không chỉ trang hiện tại.")}</p></div><div className="registration-export-actions"><button className="booth-button secondary compact" type="button" disabled={loading} onClick={() => setRevision(value => value + 1)}>{t("Tải lại")}</button>{fullAdmin && <AdminExportButton href={`/api/registrations/admin/export?${params(filters)}`} label={t("Xuất Excel theo bộ lọc")} disabled={loading || !result} />}</div></div>
       {error && <div className="booth-alert error" role="alert">{t(error)}</div>}
       <div className="registration-table-scroll" role="region" aria-label={t("Danh sách người tham dự")} tabIndex={0} aria-busy={loading}>
         <table className="registration-table"><caption className="sr-only">{t("Danh sách người tham dự")}</caption><thead><tr>{["Mã đăng ký", "Họ và tên", "Ngày sinh", "Số điện thoại", "Email", "Facebook", "Hoạt động JCI", "Chapter", "Ngày đăng ký"].map(label => <th key={label} scope="col">{t(label)}</th>)}<th scope="col">{locale === "en" ? "Actions / status" : "Thao tác / trạng thái"}</th></tr></thead><tbody>

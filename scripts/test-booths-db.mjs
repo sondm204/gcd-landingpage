@@ -42,6 +42,7 @@ try {
   run("psql", [...connection, "--single-transaction", "-f", resolve("db/tests/games.sql")]);
   run("psql", [...connection, "--single-transaction", "-f", resolve("db/tests/passports.sql")]);
   run("psql", [...connection, "-f", resolve("db/tests/passport-groups.sql")]);
+  run("psql", [...connection, "-f", resolve("db/tests/admin-roles.sql")]);
   run("psql", [...connection, "--single-transaction", "-f", resolve("db/tests/position-locks.sql")]);
   run("psql", [...connection, "--single-transaction", "-f", resolve("db/tests/registrations.sql")]);
   console.log("PASS: private event registrations, JCI chapter requirements, duplicate contacts, dates and idempotent retries.");

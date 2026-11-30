@@ -2,7 +2,7 @@ import "server-only";
 import { requireAdmin, BoothError } from "@/lib/booths/server";
 import { dbGameError, GameError } from "./server";
 export async function passportAdmin() {
-  try { return (await requireAdmin()).user; }
+  try { return (await requireAdmin(["admin","passport_staff"])).user; }
   catch (error) { if (error instanceof BoothError) throw new GameError(error.status, error.message); throw error; }
 }
 export function passportDbError(error: { code?: string; message: string }): never {

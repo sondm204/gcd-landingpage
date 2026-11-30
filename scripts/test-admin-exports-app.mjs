@@ -35,7 +35,7 @@ const backend=createServer(async(req,res)=>{
     if(url.pathname==='/auth/v1/logout'){res.writeHead(204);return res.end();}
     if(req.headers.apikey!==serviceKey)return json(res,403,{message:'Service role required'});
     if(url.pathname==='/rest/v1/rpc/booth_consume_rate_limit')return json(res,200,true);
-    if(url.pathname==='/rest/v1/booth_admins')return json(res,200,activeAdmin?[{user_id:adminId}]:[]);
+    if(url.pathname==='/rest/v1/booth_admins')return json(res,200,activeAdmin?[{user_id:adminId,role:"admin"}]:[]);
     if(url.pathname==='/rest/v1/booth_public_map')return json(res,200,conceptPositions());
     if(url.pathname==='/rest/v1/booth_vouchers')return json(res,200,[]);
     if(['/rest/v1/event_registrations','/rest/v1/booth_proposals'].includes(url.pathname)){

@@ -11,9 +11,10 @@ const schema=z.discriminatedUnion("action",[
 ]);
 export async function POST(request:Request){
  try{
-  checkOrigin(request); const {user}=await requireAdmin();
+  checkOrigin(request); const {user,role}=await requireAdmin(["admin","attendee_staff"]);
   const parsed=schema.safeParse(await readJson(request));if(!parsed.success)throw new BoothError(400,"Thông tin không hợp lệ. Kiểm tra lại các trường và mã đăng ký.");
-  const value=parsed.data,db=serviceClient();
+  const value=parsed.data; if(role!=="admin" && !["lookup","checkin"].includes(value.action))throw new BoothError(403,"Forbidden");
+  const db=serviceClient();
   if(value.action==="lookup"){
    const {data,error}=await db.from("event_registrations").select("full_name,reference,checked_in_at,phone,email,chapter").eq("reference",value.reference).is("deleted_at",null).maybeSingle();
    if(error)throw new BoothError(503,"Chưa thể tra cứu đăng ký.");
