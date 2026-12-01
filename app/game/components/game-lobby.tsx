@@ -65,7 +65,7 @@ export default function GameLobby() {
         <div className="game-heroFoot"><span>VIETNAM ROOTS <b>✦</b> GLOBAL MINDS</span><span>Mỗi chặng chơi, một mảnh ghép bản sắc.</span></div>
       </section>
 
-      <div className="game-content">{mode === "online" && <GameAccountPanel />}
+      <div className="game-content">
         <section className="game-journey" id="chon-chang" aria-labelledby="stages-title">
           <div className="game-sectionHeading"><div><p className="game-kicker">HÀNH TRÌNH CỦA BẠN</p><h2 id="stages-title">{mode === "online" ? <>Năm chặng chơi. <em>Một cội nguồn.</em></> : <>Đi qua từng gian. <em>Gom từng dấu hẹn.</em></>}</h2></div><span className="game-previewBadge">{mode === "online" ? "5 game · 3 lượt/game" : "PASSPORT TẠI SỰ KIỆN"}</span></div>
           <p className="game-sectionIntro">{mode === "online" ? "Mỗi trò chơi mở ra một góc nhìn về di sản Việt. Bạn muốn khám phá điều gì trước?" : "Mỗi con dấu ghi lại một gian hàng bạn đã ghé. Hộ chiếu được lưu cùng tài khoản để bạn tiếp tục trên điện thoại của mình."}</p>
@@ -76,6 +76,7 @@ export default function GameLobby() {
           </div>
           <p className="game-modeNote" aria-live="polite">{mode === "online" ? "Hành trình online dự kiến bắt đầu từ 24/11. Các chặng lần lượt được mở theo lịch." : "Quét QR tại gian để nhận dấu vào hộ chiếu. Xuất trình passport tại quầy đổi quà khi đủ dấu."}</p>
 
+          {mode === "online" && <GameAccountPanel />}
           {mode === "online" ? <div className="game-stageGrid">
             {stages.map((stage, index) => <button type="button" key={stage.id} className="game-stageCard" data-stage={stage.id} onClick={() => showStage(stage)} aria-label={`Khám phá chặng ${index + 1}: ${stage.name}`} aria-haspopup="dialog">
               <div className="game-cardArt"><span className="game-stageNumber">CHẶNG <b>0{index + 1}</b></span><StageArt id={stage.id} /><span className="game-artCaption">{stage.category}</span></div>
