@@ -1,5 +1,11 @@
 # Sơ đồ 40 vị trí
 
+## Cập nhật V27
+
+Sơ đồ hiện tại có 37 vị trí hoạt động: 20 TM (TM01–TM12, TM17–TM24), 8 TT, 6 VH và 3 BTC. TM13–TM16 ngừng hoạt động; bản ghi và lịch sử được giữ lại. VH06 dùng ID mới 41, không nhận đăng ký, có điểm dấu văn hoá. Tổng gian nhận đề xuất là 28. Sơ đồ hiển thị 34 vị trí TM/TT/VH; các gian BTC tiếp tục được ẩn như trước.
+
+Migration V27 dừng nếu TM13–TM16 còn hồ sơ pending/approved để BTC xử lý trước. Không sửa số hiệu TM17–TM24 hay ghi đè lịch sử thanh toán. Các mục dưới ghi lại các phiên bản sơ đồ trước.
+
 - TM01–TM24: 24 gian thương mại nhận đề xuất, áp dụng giá và voucher hiện hành.
 - TT01–TT08: 8 vị trí tài trợ nhận đề xuất; TT07 là Backdrop Trống Đồng, TT08 là Camera 360°.
 - VH01–VH05: 5 điểm hỗ trợ văn hoá đã bố trí, không nhận đăng ký.

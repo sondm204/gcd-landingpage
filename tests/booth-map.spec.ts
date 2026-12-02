@@ -9,7 +9,7 @@ test("display positions retain their groups and never overlap", () => {
     expect(a.x).toBeGreaterThanOrEqual(88);
     expect(a.x + a.w).toBeLessThanOrEqual(1568);
     expect(a.y + a.h).toBeLessThanOrEqual(1390);
-    if (position.code.startsWith("VH")) expect(a.x + a.w).toBeLessThan(500);
+    if (position.code.startsWith("VH")) expect(a.x + a.w).toBeLessThan(620);
     if (position.code.startsWith("TT")) expect(a.x).toBeGreaterThan(720);
     const photo = boothPhotoBounds(position);
     expect(photo.x + photo.w).toBeLessThanOrEqual(1448);
@@ -35,10 +35,18 @@ test("map preserves booth selection and booking states", async ({ page }) => {
   await page.goto("/booths");
   const map = page.locator(".booth-wayfinding");
   await expect(map.getByRole("button", { name: "Phối cảnh", exact: true })).toHaveAttribute("aria-pressed", "true");
-  const image = await page.request.get("/images/booth-venue-illustration.webp");
+  const image = await page.request.get("/images/booth-venue-illustration-v2.webp");
   expect(image.ok()).toBe(true);
-  await expect(map.locator(".booth-map-spot")).toHaveCount(32);
-  await expect(map.locator(".booth-map-service")).toHaveCount(5);
+  await expect(map.locator(".booth-map-spot")).toHaveCount(28);
+  await expect(map.locator(".booth-map-service")).toHaveCount(6);
+  for (const code of ['TM13','TM14','TM15','TM16']) {
+    await expect(map.locator(`g[data-code="${code}"]`)).toHaveCount(0);
+  }
+  await expect(map.getByRole('img', { name: /^VH06 ·/ })).toBeVisible();
+  await expect(map.locator('.booth-flow-route')).not.toHaveCount(0);
+  for (const code of ['TM17','TM18','TM19','TM20','TM21','TM22','TM23','TM24']) {
+    await expect(map.locator(`g[data-code="${code}"]`)).toHaveCount(1);
+  }
   await expect(map.locator('g[data-code="TM03"]')).toHaveClass(/is-locked/);
   await expect(map.locator('g[data-code="TM04"]')).toHaveClass(/is-booked/);
   await map.locator('g[data-code="TT06"]').click();
@@ -51,6 +59,8 @@ test("map preserves booth selection and booking states", async ({ page }) => {
   await map.locator(".booth-plan-drawing").screenshot({ path: "test-results/booth-wayfinding-desktop.png" });
   await map.getByRole("button", { name: "Sơ đồ 2D", exact: true }).click();
   await expect(map.locator(".booth-plan-drawing")).not.toHaveClass(/is-photo/);
+  await expect(map.getByRole('img', { name: /^VH06 ·/ })).toBeVisible();
+  await map.locator('.booth-plan-drawing').screenshot({ path: 'test-results/booth-wayfinding-plan.png' });
   await expect(map.locator('g[data-code="TM02"]')).toHaveAttribute("aria-pressed", "true");
   await map.getByRole("button", { name: "Phối cảnh", exact: true }).click();
   await expect(map.locator('g[data-code="TM02"]')).toHaveAttribute("aria-pressed", "true");

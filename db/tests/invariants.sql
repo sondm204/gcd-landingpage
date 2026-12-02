@@ -4,12 +4,15 @@ insert into public.booth_admins(user_id) values('11111111-1111-4111-8111-1111111
 do $$
 declare a jsonb; b jsonb; retry jsonb; payload jsonb;
 begin
-  assert (select count(*) = 40 from public.booth_public_map), 'Public plan must have 40 positions';
-  assert (select count(*) = 32 from public.booth_positions where is_active and is_bookable), '32 booths accept proposals';
-  assert (select count(*)=5 from public.booth_public_map where code like 'VH%' and not is_bookable), 'Culture booths must be reserved';
+  assert (select count(*) = 37 from public.booth_public_map), 'Public plan must have 37 active positions';
+  assert (select count(*) = 28 from public.booth_positions where is_active and is_bookable), '28 booths accept proposals';
+  assert (select count(*)=6 from public.booth_public_map where code like 'VH%' and not is_bookable), 'Culture booths must be reserved';
+  assert (select code='VH06' and not is_bookable from public.booth_public_map where id=41), 'VH06 is assigned';
+  assert not exists(select 1 from public.booth_public_map where id between 13 and 16), 'TM13–TM16 are retired';
+  assert (select count(*)=4 from public.booth_positions where id between 13 and 16 and not is_active and not is_bookable), 'Retired rows are preserved';
   assert not exists(select 1 from public.booth_public_map where code like 'TR%'), 'No TR labels';
   assert (select count(*)=3 from public.booth_public_map where code like 'BTC%' and not is_bookable), 'Organizer booths must be reserved';
-  assert (select count(*)=24 from public.booth_public_map where code like 'TM%' and is_bookable), '24 commercial booths';
+  assert (select count(*)=20 from public.booth_public_map where code like 'TM%' and is_bookable), '20 commercial booths';
   assert (select code='VH04' and not is_bookable from public.booth_public_map where id=29), 'VH04 retains its ID';
   assert (select code='TM21' and is_bookable from public.booth_public_map where id=34), 'TM21 retains its ID';
   assert (select count(*)=8 from public.booth_public_map where code like 'TT%' and is_bookable), '8 sponsor booths';
@@ -22,7 +25,7 @@ begin
   assert (select public = false from storage.buckets where id = 'booth-proposals'), 'Uploads must be private';
   assert not exists(select 1 from information_schema.columns where table_schema='public' and table_name='booth_public_map' and column_name in ('email','phone','contact_name','image_paths')), 'Public projection must not expose PII';
   payload := '{"position_id":1,"brand":"Example Brand","booth_name":"Example booth","contact_name":"Test User","email":"user@example.test","phone":"0901234567","website":"https://example.test","category":"Khác","description":"A sufficiently long booth description."}'::jsonb;
-  for retry in select to_jsonb(n) from generate_series(26,33) n loop
+  for retry in select to_jsonb(n) from generate_series(1,41) n where n between 13 and 16 or n between 26 and 33 or n=41 loop
     begin
       perform public.submit_booth_proposal(gen_random_uuid(), 'reserved-position-test', jsonb_set(payload, '{position_id}', retry), '[]');
       raise exception 'Reserved or retired position accepted a proposal';
