@@ -9,7 +9,7 @@ const attendeeSchema=z.object({...common,jci:z.enum(["all","yes","no"]).default(
 const boothSchema=z.object({...common,status:z.enum(["all","pending","approved","rejected"]).default("all"),position:z.coerce.number().int().min(1).max(40).optional()});
 export function attendeeFilters(params:URLSearchParams) { const result=attendeeSchema.safeParse(Object.fromEntries(params)); if(!result.success || (result.data.from && result.data.to && result.data.from>result.data.to))throw new BoothError(400,"Bộ lọc không hợp lệ.");return result.data; }
 export function boothFilters(params:URLSearchParams) { const result=boothSchema.safeParse(Object.fromEntries(params));if(!result.success || (result.data.from && result.data.to && result.data.from>result.data.to))throw new BoothError(400,"Bộ lọc không hợp lệ.");return result.data; }
-export const attendeeColumns="id,reference,full_name,birth_date,phone,email,facebook_url,is_jci,chapter,created_at,checked_in_at,email_status,email_sent_at";
+export const attendeeColumns="id,reference,full_name,birth_date,phone,email,facebook_url,is_jci,chapter,created_at,checked_in_at,email_status,email_sent_at,reminder_status,reminder_sent_at,scheduled_reminder_status";
 export const boothColumns="id,reference,position_id,brand,booth_name,contact_name,phone,email,website,category,description,image_paths,payment,status,created_at,updated_at,reviewed_at,review_note";
 function pattern(value:string) { return "%"+value.replace(/[^\p{L}\p{N}\s@.+_-]/gu," ").replaceAll("_","\\_").trim()+"%"; }
 function search(fields:string[],value:string) {

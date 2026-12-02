@@ -11,9 +11,10 @@ export const registrationSchema = z.object({
   }, "Ngày sinh không hợp lệ hoặc nằm trong tương lai."),
   phone: z.string().max(40).transform(normalizePhone).pipe(z.string().regex(/^\+[1-9]\d{7,14}$/, "Vui lòng nhập số điện thoại hợp lệ.")),
   email: z.string().trim().toLowerCase().max(254).pipe(z.email("Vui lòng nhập địa chỉ email hợp lệ.")),
-  facebook_url: z.string().trim().max(500).transform(value => /^https?:\/\//i.test(value) ? value : "https://" + value).refine(value => {
+  facebook_url: z.string().trim().max(500).transform(value => !value ? "" : /^https?:\/\//i.test(value) ? value : "https://" + value).refine(value => {
+    if (!value) return true;
     try { const url = new URL(value); return ["https:","http:"].includes(url.protocol) && !url.username && !url.password && !url.port && /(^|\.)facebook\.com$|^(www\.)?fb\.com$/i.test(url.hostname) && url.pathname !== "/"; } catch { return false; }
-  }, "Vui lòng nhập liên kết Facebook cá nhân hợp lệ."),
+  }, "Vui lòng nhập liên kết Facebook cá nhân hợp lệ.").default(""),
   is_jci: z.boolean(),
   chapter: z.string().trim().max(120, "Tên chapter tối đa 120 ký tự."),
   consent: z.literal(true, { error: "Vui lòng đồng ý để ban tổ chức sử dụng thông tin đăng ký." }),

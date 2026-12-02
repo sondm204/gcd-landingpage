@@ -19,3 +19,9 @@ test('rejects impersonated Facebook domains, bad contacts, missing consent and h
   for(const override of [{phone:'123'},{email:'bad'},{consent:false},{website_confirm:'spam'},{is_jci:'no'}])assert(!registrationSchema.safeParse({...valid,...override}).success);
   assert(registrationSchema.safeParse({...valid,facebook_url:'https://www.facebook.com/profile.php?id=123'}).success);
 });
+test('Facebook may be empty or omitted; supplied invalid URLs are still rejected',()=>{
+ const value={full_name:'Test Guest',birth_date:'2000-01-01',phone:'0912345678',email:'test@example.test',is_jci:false,chapter:'',consent:true,website_confirm:''};
+ assert.equal(registrationSchema.parse(value).facebook_url,'');
+ assert.equal(registrationSchema.parse({...value,facebook_url:''}).facebook_url,'');
+ assert.equal(registrationSchema.safeParse({...value,facebook_url:'https://evilfacebook.com/guest'}).success,false);
+});

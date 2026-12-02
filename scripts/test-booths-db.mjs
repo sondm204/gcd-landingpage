@@ -44,6 +44,7 @@ try {
   run("psql", [...connection, "-f", resolve("db/tests/passport-groups.sql")]);
   run("psql", [...connection, "-f", resolve("db/tests/passport-combined.sql")]);
   run("psql", [...connection, "-f", resolve("db/tests/passport-event-checkin.sql")]);
+  run("psql", [...connection, "-f", resolve("db/tests/reminder-job.sql")]);
   run("psql", [...connection, "-f", resolve("db/tests/admin-roles.sql")]);
   run("psql", [...connection, "--single-transaction", "-f", resolve("db/tests/position-locks.sql")]);
   run("psql", [...connection, "--single-transaction", "-f", resolve("db/tests/registrations.sql")]);

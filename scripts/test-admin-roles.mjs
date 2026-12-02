@@ -38,7 +38,9 @@ try{let ready=false;for(let i=0;i<80;i++){try{if((await fetch(origin+'/admin/log
  await page.goto(origin+'/en/admin/login');await page.locator('[name=email]').fill(user.email);await page.locator('[name=password]').fill('test-password-123');await page.locator('.admin-login button').click();await expect(page).toHaveURL(origin+'/en/admin/attendees');await expect(page.locator('.admin-sidebar nav a')).toHaveCount(1);await expect(page.locator('.admin-export')).toHaveCount(0);
  const request=(path,data)=>data?page.request.post(origin+path,{headers:{Origin:origin},data}):page.request.get(origin+path);
  for(const path of ['/api/registrations/admin/export','/api/booths/admin/proposals','/api/game/admin/availability','/api/game/admin/reports','/api/game/passport/admin','/api/game/passport/admin/qr-word'])assert.equal((await request(path)).status(),403,path);
- for(const action of ['delete','email'])assert.equal((await request('/api/registrations/admin/manage',{action,id})).status(),403,action);
+ for(const action of ['delete','email','reminder'])assert.equal((await request('/api/registrations/admin/manage',{action,id})).status(),403,action);
+ assert.equal((await request('/api/registrations/admin/remind-all',{before:new Date().toISOString()})).status(),403);
+ await expect(page.locator('.attendee-remind-all')).toHaveCount(0);
  assert.equal((await request('/api/registrations/admin')).status(),200);
  staffRole='passport_staff';await page.goto(origin+'/en/admin/passport');await expect(page.locator('.admin-sidebar nav a')).toHaveCount(1);await expect(page.locator('.passport-form-grid')).toHaveCount(0);await expect(page.getByRole('button',{name:'Lưu cấu hình',exact:true})).toHaveCount(0);
  assert.equal((await request('/api/registrations/admin')).status(),403);assert.equal((await request('/api/game/passport/admin')).status(),200);

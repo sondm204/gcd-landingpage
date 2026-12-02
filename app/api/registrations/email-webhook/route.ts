@@ -9,10 +9,14 @@ export async function POST(request:Request){
  const expected=createHmac('sha256',Buffer.from(secret.replace(/^whsec_/,''),'base64')).update(`${id}.${timestamp}.${body}`).digest();
  if(!signature.split(' ').some(part=>{const [version,value]=part.split(',');if(version!=='v1'||!value)return false;const received=Buffer.from(value,'base64');return received.length===expected.length&&timingSafeEqual(received,expected);}))return new Response(null,{status:401});
  try{
-  const event=JSON.parse(body);if(!['email.delivered','email.bounced'].includes(event.type))return new Response(null,{status:204});
+  const event=JSON.parse(body);if(!['email.sent','email.delivered','email.bounced'].includes(event.type))return new Response(null,{status:204});
   if(typeof event.data?.email_id!=='string')return new Response(null,{status:400});
-  const delivered=event.type==='email.delivered';
-  const {error}=await serviceClient().from('event_registrations').update({email_status:delivered?'delivered':'bounced',email_delivered_at:delivered?new Date().toISOString():null}).eq('email_provider_id',event.data.email_id).is('deleted_at',null);
-  return new Response(null,{status:error?503:204});
+  const status=event.type==='email.sent'?'sent':event.type==='email.delivered'?'delivered':'bounced';
+  const results=await Promise.all(['email','reminder','scheduled_reminder'].map(async prefix=>{
+   let query=serviceClient().from('event_registrations').update({[prefix+'_status']:status,...(status==='sent'?{[prefix+'_sent_at']:new Date().toISOString()}:{[prefix+'_delivered_at']:status==='delivered'?new Date().toISOString():null})}).eq(prefix+'_provider_id',event.data.email_id).is('deleted_at',null);
+   if(status==='sent')query=query.neq(prefix+'_status','delivered').neq(prefix+'_status','bounced');
+   return query;
+  }));
+  return new Response(null,{status:results.some(result=>result.error)?503:204});
  }catch{return new Response(null,{status:400});}
 }

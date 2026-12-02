@@ -41,6 +41,14 @@ try{let ready=false;for(let i=0;i<80;i++){try{if((await fetch(origin+'/admin/log
  await page.locator('[name=email]').fill(user.email);await page.locator('[name=password]').fill('test-password-123');await page.locator('.admin-login button').click();await expect(page.locator('.admin-login button')).toHaveAttribute('aria-busy','true');assert(await page.locator('.admin-login button').evaluate(el=>getComputedStyle(el,'::before').animationName==='feedback-spin'));await expect(page).toHaveURL(origin+'/en/admin/booths');await expect(page.locator('.booth-admin-panel')).toBeVisible();await expect(page.locator('.admin-position-list button')).toHaveCount(40);await expect(page.locator('form[aria-label="Guest"]')).toHaveCount(0);
 
  await page.goto(origin+'/en/admin/attendees');await expect(page.locator('.registration-results-toolbar strong')).toHaveText('1 registrations');
+ let reminderBatches=0;
+ await page.route('**/api/registrations/admin/remind-all',async route=>{
+  const body=route.request().postDataJSON();assert(body.before);reminderBatches++;
+  await route.fulfill({json:reminderBatches===1?{sent:10,failed:0,cursor:attendee.id,done:false}:{sent:1,failed:0,done:true}});
+ });
+ page.once('dialog',dialog=>dialog.accept());await page.getByRole('button',{name:'Remind all attendees',exact:true}).click();
+ await expect(page.locator('.attendee-remind-all [role=status]')).toHaveText('Sent: 11 · Unsent: 0');assert.equal(reminderBatches,2);
+ await expect(page.getByRole('button',{name:'Remind all attendees',exact:true})).toBeEnabled();
  const assertCentered=async locator=>{const box=await locator.boundingBox(),viewport=page.viewportSize();assert(box);assert(Math.abs(box.x+box.width/2-viewport.width/2)<2,'Dialog horizontal center');assert(Math.abs(box.y+box.height/2-viewport.height/2)<2,'Dialog vertical center');};
  const row=page.locator('.registration-table tbody tr').first();
  await row.getByRole('button',{name:'Edit',exact:true}).click();await assertCentered(page.locator('.attendee-edit[open]'));await page.locator('.attendee-edit[open] [name=full_name]').fill('Updated Guest');await page.locator('.attendee-edit[open]').getByRole('button',{name:'Save',exact:true}).click();await expect(row).toContainText('Updated Guest');
@@ -51,7 +59,7 @@ try{let ready=false;for(let i=0;i<80;i++){try{if((await fetch(origin+'/admin/log
  const manage=payload=>page.request.post(origin+'/api/registrations/admin/manage',{headers:{Origin:origin},data:payload});
  assert.equal((await (await manage({action:'checkin',reference:attendee.reference})).json()).reused,true);
  assert.equal((await manage({action:'checkin',reference:'invalid'})).status(),400);
- assert.equal((await manage({action:'email',id:attendee.id})).status(),503);
+ assert.equal((await manage({action:'email',id:attendee.id})).status(),503);page.once('dialog',dialog=>dialog.accept());await row.getByRole('button',{name:'Send reminder',exact:true}).click();await expect(page.locator('.site-toast[data-tone=error]').last()).toBeVisible();assert.equal((await manage({action:'reminder',id:attendee.id})).status(),503);
  assert.equal((await page.request.post(origin+'/api/registrations/admin/manage',{headers:{Origin:'https://evil.example'},data:{action:'delete',id:attendee.id}})).status(),403);
  const event=JSON.stringify({type:'email.delivered',data:{email_id:'test-email'}}),timestamp=String(Math.floor(Date.now()/1000)),eventId='test-webhook';
  const signature=createHmac('sha256','webhook-test-secret').update(eventId+'.'+timestamp+'.'+event).digest('base64');

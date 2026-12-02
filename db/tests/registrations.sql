@@ -18,4 +18,7 @@ begin
   begin perform public.register_event_attendee(gen_random_uuid(),'future-birth',jsonb_set(payload,'{birth_date}','"2999-01-01"')); raise exception 'Future date accepted'; exception when check_violation then null; end;
   a:=public.register_event_attendee(gen_random_uuid(),'non-member',jsonb_set(jsonb_set(payload,'{is_jci}','false'),'{chapter}','""'));
   assert (select count(*)=baseline+2 from public.event_registrations);
+  payload:=jsonb_set(jsonb_set(jsonb_set(payload,'{email}','"optional@example.test"'),'{phone}','"+84910000004"'),'{facebook_url}','""');
+  a:=public.register_event_attendee(gen_random_uuid(),'optional-facebook',jsonb_set(jsonb_set(payload,'{is_jci}','false'),'{chapter}','""'));
+  assert (select facebook_url='' and reminder_status='pending' from public.event_registrations where reference=a->>'reference');
 end $$;

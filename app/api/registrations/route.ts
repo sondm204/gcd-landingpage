@@ -1,4 +1,3 @@
-import QRCode from "qrcode";
 import { sendRegistrationEmail } from "@/lib/registrations/email";
 import { createHash } from "node:crypto";
 import { z } from "zod";
@@ -22,12 +21,16 @@ export async function POST(request: Request) {
       throw new BoothError(503, "Chưa thể lưu đăng ký. Bạn có thể thử gửi lại mà không tạo đăng ký trùng.");
     }
     let emailSent=false;
-    if (!data.reused) {
       try {
         const saved=await serviceClient().from("event_registrations").select("id").eq("reference",data.reference).is("deleted_at",null).maybeSingle();
-        if(saved.data) emailSent=(await sendRegistrationEmail(saved.data.id)).sent;
+        if(saved.data){
+          if(!data.reused){
+            emailSent=(await sendRegistrationEmail(saved.data.id)).sent;
+            await new Promise(resolve=>setTimeout(resolve,650));
+          }
+          await sendRegistrationEmail(saved.data.id,"reminder","event-2026-12-05");
+        }
       } catch { /* Registration remains successful even if email is unavailable. */ }
-    }
-    return json({ reference: data.reference, email_sent: emailSent, qr: await QRCode.toDataURL(data.reference,{width:280,margin:3}) }, 201);
+    return json({ reference: data.reference, email_sent: emailSent }, 201);
   } catch (error) { return responseError(error); }
 }
