@@ -884,5 +884,7 @@
   "toast.boothSubmitted": "Đã nhận đề xuất đăng ký gian hàng.",
   "toast.scoreSaved": "Đã lưu kết quả lượt chơi.",
   "toast.stampSaved": "Con dấu đã được lưu vào hộ chiếu.",
-  "toast.stampExists": "Dấu hẹn đã có trong hộ chiếu!"
+  "toast.stampExists": "Dấu hẹn đã có trong hộ chiếu!",
+  "sponsorBronze": "Nhà tài trợ Đồng",
+  "sponsorMedia": "Đối tác truyền thông"
 }

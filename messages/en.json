@@ -884,5 +884,7 @@
   "toast.boothSubmitted": "Your booth proposal has been received.",
   "toast.scoreSaved": "Your game result has been saved.",
   "toast.stampSaved": "The stamp has been saved to your passport.",
-  "toast.stampExists": "This stamp is already in your passport!"
+  "toast.stampExists": "This stamp is already in your passport!",
+  "sponsorBronze": "Bronze sponsor",
+  "sponsorMedia": "Media partners"
 }
