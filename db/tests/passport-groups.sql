@@ -11,7 +11,7 @@ insert into public.event_registrations(request_key,fingerprint,full_name,birth_d
  insert into public.event_passport_stamps(player_id,booth_id) select p,booth_id from public.event_passport_stations where booth_id in(1,2,3,4,5,26,27);
  begin perform public.event_passport_redeem(admin_id,card); raise exception 'Total stamps must not replace missing cultural stamps';
  exception when raise_exception then if sqlerrm<>'NOT_ENOUGH_STAMPS' then raise; end if; end;
- insert into public.event_passport_stamps(player_id,booth_id) values(p,28);
+ insert into public.event_passport_stamps(player_id,booth_id) values(p,41);
  delete from public.event_passport_stamps where player_id=p and booth_id in(3,4,5);
  begin perform public.event_passport_redeem(admin_id,card); raise exception 'Missing commercial stamps allowed';
  exception when raise_exception then if sqlerrm<>'NOT_ENOUGH_STAMPS' then raise; end if; end;
@@ -22,7 +22,7 @@ insert into public.event_registrations(request_key,fingerprint,full_name,birth_d
  assert (result->'redemption'->>'required_count')::integer=6;
  result:=public.event_passport_redeem(admin_id,card); assert (result->>'reused')::boolean=true;
  begin perform public.event_passport_configure_groups(admin_id,true,true,null,'Gift','{}'); raise exception 'Empty policy accepted'; exception when check_violation then null; end;
- begin perform public.event_passport_configure_groups(admin_id,true,true,null,'Gift','{"cultural":6}'); raise exception 'Impossible threshold accepted'; exception when check_violation then null; end;
+ begin perform public.event_passport_configure_groups(admin_id,true,true,null,'Gift','{"cultural":7}'); raise exception 'Impossible threshold accepted'; exception when check_violation then null; end;
  begin perform public.event_passport_configure_groups(admin_id,true,true,null,'Gift','{"unknown":1}'); raise exception 'Unknown group accepted'; exception when check_violation then null; end;
  assert not has_function_privilege('anon','public.event_passport_configure_groups(uuid,boolean,boolean,integer,text,jsonb)','execute');
 end $$;

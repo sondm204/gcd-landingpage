@@ -60,13 +60,15 @@ export default function BoothMap({ positions, selected, onSelect }: { positions:
           <defs>
             <marker id={`${markerId}-visit`} markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" refX="14" refY="9" orient="auto"><path d="m2 2 12 7L2 16" fill="none" stroke="#087d73" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></marker>
             <marker id={`${markerId}-carpet`} markerUnits="userSpaceOnUse" markerWidth="20" markerHeight="20" refX="15" refY="10" orient="auto"><path d="m3 3 12 7-12 7" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></marker>
+            <marker id={`${markerId}-flow`} markerUnits="userSpaceOnUse" markerWidth="30" markerHeight="30" refX="25" refY="15" orient="auto"><path d="M3 3 26 15 3 27Z" fill="#d82e36" stroke="#fff" strokeWidth="1.5" /></marker>
+            <marker id={`${markerId}-culture`} markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" refX="15" refY="9" orient="auto"><path d="M2 2 16 9 2 16Z" fill="#e3ac21" stroke="#fff" strokeWidth="1" /></marker>
           </defs>
           {photo ? <BoothPhotoScene markerId={markerId} onImageError={() => setPhotoFailed(true)} /> : <>
           <rect x="88" y="225" width="1480" height="1165" rx="26" fill="#fff" stroke="#d8e3eb" strokeWidth="2" />
           <g className="booth-plan-culture-zone" aria-hidden="true">
-            <rect x="102" y="425" width="390" height="355" rx="22" fill="#f0f8f5" />
+            <rect x="102" y="425" width="505" height="290" rx="22" fill="#f0f8f5" />
             <text x="124" y="460" className="booth-plan-zone-title" fill="#087d73">{t("boothMapCultureZone")}</text>
-            <text x="330" y="609" textAnchor="middle" className="booth-plan-wait-label" fill="#39736a">{t("boothMapWaiting")}<tspan x="330" dy="25">{t("boothMapExperience")}</tspan></text>
+            <text x="330" y="590" textAnchor="middle" className="booth-plan-wait-label" fill="#39736a">{t("boothMapWaiting")}<tspan x="330" dy="23">{t("boothMapExperience")}</tspan></text>
           </g>
           <g className="booth-plan-hall" aria-label={t("HỘI TRƯỜNG")}>
             <rect x="500" y="250" width="710" height="170" rx="20" fill="#153b55" />
@@ -82,11 +84,13 @@ export default function BoothMap({ positions, selected, onSelect }: { positions:
           </g>
           <text x="780" y="552" className="booth-plan-zone-title" fill="#9a650e">{t("boothMapSponsorZone")}</text>
           <g className="booth-plan-routes" aria-label={t("Hướng tham quan gợi ý")}>
-            <path d="M1530 970H1296Q1280 970 1280 954V936Q1280 920 1264 920H776Q760 920 760 936V974Q760 990 744 990H636Q620 990 620 974V631Q620 615 604 615H505" className="booth-plan-route-underlay" />
-            <path d="M1530 970H1296Q1280 970 1280 954V936Q1280 920 1264 920H776Q760 920 760 936V974Q760 990 744 990H636Q620 990 620 974V631Q620 615 604 615H505" className="booth-plan-route" markerEnd={`url(#${markerId}-visit)`} />
-            <path d="M620 990H436Q420 990 420 1006V1100" className="booth-plan-route-underlay" />
-            <path d="M620 990H436Q420 990 420 1006V1100" className="booth-plan-route" markerEnd={`url(#${markerId}-visit)`} />
-            <path d="M1080 920h-32M620 800v-32" className="booth-plan-route" markerEnd={`url(#${markerId}-visit)`} />
+            <path d="M1460 1330V944Q1460 920 1436 920H780M748 980V550Q748 530 768 530H790" className="booth-flow-underlay" />
+            <path d="M1460 1330V944Q1460 920 1436 920H780M748 980V550Q748 530 768 530H790" className="booth-flow-route" markerEnd={`url(#${markerId}-flow)`} />
+            <path d="M1460 1210v-36M1460 1050v-36M1150 920h-40M950 920h-40M748 750v-40" className="booth-flow-route" markerEnd={`url(#${markerId}-flow)`} />
+            <path d="M760 990H636Q620 990 620 974V610Q620 594 604 594H590" className="booth-plan-route-underlay" />
+            <path d="M760 990H636Q620 990 620 974V610Q620 594 604 594H590" className="booth-plan-route" markerEnd={`url(#${markerId}-visit)`} />
+            <path d="M445 568v53M445 621v-53" className="booth-flow-culture-link" markerEnd={`url(#${markerId}-culture)`} />
+            {[[1460,1210,-90],[1460,1050,-90],[1150,920,180],[950,920,180],[780,920,180],[748,750,-90]].map(([x,y,angle]) => <path key={`${x}-${y}`} transform={`translate(${x} ${y}) rotate(${angle})`} d="M-17-12 8 0-17 12Z" className="booth-flow-arrow" />)}
             <text x="1460" y="952" textAnchor="middle" className="booth-plan-entry-label" fill="#087d73">{t("LỐI VÀO")}</text>
           </g>
           <g role="img" aria-label={t("boothMapCheckin")}>

@@ -5,7 +5,7 @@ import { useCopy } from "@/i18n/copy";
 
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { isCommercialPosition, BOOTH_COUNT, POSITION_COUNT, BOOTH_ZONES, zoneForPosition, type BoothPosition } from "@/lib/booths/types";
+import { isCommercialPosition, isBookablePosition, BOOTH_COUNT, POSITION_COUNT, BOOTH_ZONES, zoneForPosition, type BoothPosition } from "@/lib/booths/types";
 import BoothZoneGuide from "./booth-zone-guide";
 import BoothPayment from "./booth-payment";
 import BoothZoneIcon from "./booth-zone-icon";
@@ -49,7 +49,7 @@ export default function BoothBooking() {
     const saved = takeBookingDraft();
     if (!saved) return;
     const timer = setTimeout(() => {
-      setSelected(saved.selected); setBrand(saved.brand); setDiscountCode(saved.discountCode);
+      setSelected(isBookablePosition(saved.selected) ? saved.selected : 1); setBrand(saved.brand); setDiscountCode(saved.discountCode);
       requestKey.current = saved.requestKey; setPaymentKey(saved.requestKey || "");
       requestAnimationFrame(() => {
         if (registrationForm.current) restoreBookingFields(registrationForm.current, saved);
@@ -111,7 +111,7 @@ export default function BoothBooking() {
   }
 
   return <main className="booths-main">
-    <section className="booths-intro"><div><span className="booth-kicker">{t("DÀNH CHO THƯƠNG HIỆU & ĐƠN VỊ ĐỒNG HÀNH")}</span><h1>{t("Chọn một góc nhỏ.")}<br /><em>{t("Mở ngàn kết nối.")}</em></h1><p>{t("Sơ đồ gồm 24 gian thương mại, 8 gian tài trợ, 5 gian văn hoá và 3 gian BTC. Chọn gian thương mại hoặc tài trợ phù hợp để gửi đề xuất tham gia.")}</p></div><div className="booths-intro-aside"><span className="booths-big-number">{POSITION_COUNT}<span>{t("VỊ TRÍ DỰ KIẾN")}</span></span><p><strong>{BOOTH_COUNT} {t("gian nhận đề xuất")}</strong><br />{t("5 gian văn hoá và 3 gian BTC đã bố trí.")}<br />{t("Chỉ xác nhận sau khi xét duyệt.")}</p></div></section>
+    <section className="booths-intro"><div><span className="booth-kicker">{t("DÀNH CHO THƯƠNG HIỆU & ĐƠN VỊ ĐỒNG HÀNH")}</span><h1>{t("Chọn một góc nhỏ.")}<br /><em>{t("Mở ngàn kết nối.")}</em></h1><p>{t("Sơ đồ gồm 20 gian thương mại, 8 gian tài trợ, 6 gian văn hoá và 3 gian BTC. Chọn gian thương mại hoặc tài trợ phù hợp để gửi đề xuất tham gia.")}</p></div><div className="booths-intro-aside"><span className="booths-big-number">{POSITION_COUNT}<span>{t("VỊ TRÍ DỰ KIẾN")}</span></span><p><strong>{BOOTH_COUNT} {t("gian nhận đề xuất")}</strong><br />{t("6 gian văn hoá và 3 gian BTC đã bố trí.")}<br />{t("Chỉ xác nhận sau khi xét duyệt.")}</p></div></section>
     <BoothZoneGuide positions={positions} selected={selected} onSelect={(id) => { selectPosition(id); document.getElementById("booth-plan")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" }); }} />
     <div className="booth-process"><span><b>01</b> {t("Chọn chủ đề & vị trí")}</span><span><b>02</b> {t("Gửi câu chuyện gian hàng")}</span><span><b>03</b> {t("Chờ ban tổ chức xét duyệt")}</span></div>
     {error && <div className="booth-alert error" role="alert">{t(error)} <button type="button" onClick={() => void refresh()}>{t("Tải lại sơ đồ")}</button></div>}

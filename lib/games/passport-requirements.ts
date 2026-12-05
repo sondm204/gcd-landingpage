@@ -1,10 +1,10 @@
 import type { Passport } from "./passport-types";
 
 export const passportGroups = [
-  { key: "commercial", label: "Gian thương mại", maximum: 24 },
-  { key: "cultural", label: "Gian văn hoá", maximum: 5 },
+  { key: "commercial", label: "Gian thương mại", maximum: 20 },
+  { key: "cultural", label: "Gian văn hoá", maximum: 6 },
   { key: "sponsor", label: "Gian tài trợ", maximum: 8 },
-  { key: "cultural_or_sponsor", label: "Gian văn hoá hoặc tài trợ (cộng chung)", maximum: 13 },
+  { key: "cultural_or_sponsor", label: "Gian văn hoá hoặc tài trợ (cộng chung)", maximum: 14 },
   { key: "minigame", label: "Minigame khác nhau đã hoàn thành", maximum: 5 },
 ] as const;
 export type PassportGroup = typeof passportGroups[number]["key"];
@@ -13,7 +13,7 @@ export function passportRequirements(passport: Passport) {
   for (const station of passport.stations) {
     if (!station.received_at) continue;
     if (station.id <= 20 || (station.id >= 34 && station.id <= 37)) counts.commercial++;
-    else if (station.id >= 26 && station.id <= 30) counts.cultural++;
+    else if ((station.id >= 26 && station.id <= 30) || station.id === 41) counts.cultural++;
     else if ((station.id >= 21 && station.id <= 25) || station.id >= 38) counts.sponsor++;
   }
   counts.cultural_or_sponsor = counts.cultural + counts.sponsor;

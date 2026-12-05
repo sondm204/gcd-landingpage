@@ -37,6 +37,11 @@
 .booth-wayfinding .booth-plan-service-note { font-size: 18px; }
 .booth-plan-route-underlay { fill: none; stroke: #e0efea; stroke-width: 16px; stroke-linecap: round; stroke-linejoin: round; }
 .booth-plan-route { fill: none; stroke: #087d73; stroke-width: 4px; stroke-linecap: round; stroke-linejoin: round; }
+.booth-flow-underlay { fill: none; stroke: #fff; stroke-width: 11px; stroke-linecap: round; stroke-linejoin: round; }
+.booth-flow-route { fill: none; stroke: #d82e36; stroke-width: 6px; stroke-linecap: round; stroke-linejoin: round; }
+.booth-flow-culture { fill: none; stroke: #087d73; stroke-width: 5px; }
+.booth-flow-culture-link { fill: none; stroke: #e3ac21; stroke-width: 4px; }
+.booth-flow-arrow { fill: #d82e36; stroke: #fff; stroke-width: 2px; stroke-linejoin: round; }
 .booth-wayfinding .booth-map-spot-fill { stroke-width: 2px; transition: stroke-width .15s; }
 .booth-wayfinding .booth-map-spot-outline { stroke-width: 2px; stroke-dasharray: 5 4; }
 .booth-wayfinding .booth-map-spot:hover .booth-map-spot-fill, .booth-wayfinding .booth-map-spot:focus-visible .booth-map-spot-fill { stroke-width: 4px; }
@@ -47,7 +52,7 @@
 .booth-plan-route-legend { display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 0 24px 18px; color: #526783; font-size: 13px; border-bottom: 1px solid #e1e9f1; }
 .booth-plan-route-legend span { display: inline-flex; align-items: center; gap: 8px; }
 .booth-plan-route-legend i { width: 26px; height: 4px; border-radius: 2px; }
-.booth-plan-route-legend .visit-route { background: #087d73; }
+.booth-plan-route-legend .visit-route { background: #d82e36; }
 .booth-plan-route-legend .hall-route { background: #a72f49; }
 .booth-wayfinding .booth-map-legend { gap: 10px 20px; padding: 18px 24px; font-size: 13px; }
 .booth-map-selection { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin: 0 24px 12px; padding: 16px 18px; border-radius: 10px; background: #edf4fc; color: #153b55; font-size: 14px; }

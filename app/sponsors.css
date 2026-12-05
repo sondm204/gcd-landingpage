@@ -327,3 +327,36 @@
 .sponsor-tier-logo img { display:block; width:100%; height:70px; max-height:100%; min-width:0; object-fit:contain; transition:transform .2s ease; }
 .sponsor-tier-logo:hover img { transform:scale(1.04); }
 @media(max-width:600px) { .sponsor-tiers { padding:0 18px; }.sponsor-tier { grid-template-columns:1fr; gap:16px; padding:24px 0; }.sponsor-tier h3 { width:190px; margin:0; }.sponsor-tier > div { gap:18px; }.sponsor-tier-logo { width:calc(50% - 9px); height:85px; } }
+
+/* Sponsor board follows the event artwork: blue headings and original-color logos. */
+.sponsors-section.sponsors-partners { background: #fff; }
+.sponsors-partners .sponsors-heading { margin-bottom: 40px; }
+.sponsors-partners .sponsor-tiers { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 36px 24px; margin: 0; padding: 28px 0; border: 0; border-radius: 0; background: #fff; }
+.sponsors-partners .sponsor-tier { display: block; min-width: 0; padding: 0; border: 0; }
+.sponsors-partners .sponsor-tier-wide { grid-column: span 2; }
+.sponsors-partners .sponsor-tier h3 { width: auto; margin: 0 0 16px; padding: 0; border-radius: 0; background: none; color: #0b3266; font: 700 13px/1.5 var(--font-body),sans-serif; text-transform: uppercase; text-align: center; letter-spacing: .01em; }
+.sponsors-partners .sponsor-tier > div { justify-content: center; gap: 12px; }
+.sponsors-partners .sponsor-tier-logo { width: min(240px,100%); height: 138px; padding: 8px; text-decoration: none; border-radius: 6px; }
+.sponsors-partners .sponsor-tier-wide .sponsor-tier-logo { width: calc(33.333% - 8px); min-width: 88px; }
+.sponsors-partners .sponsor-tier-logo img { width: 100%; height: 116px; object-fit: contain; }
+.sponsors-partners a.sponsor-tier-logo:focus-visible { outline: 2px solid #125ac4; outline-offset: 4px; }
+.sponsors-partners .sponsor-logo-fas { position: relative; }
+.sponsors-partners .sponsor-logo-fas img { position: absolute; width: 190px; max-width: none; height: 190px; object-fit: contain; }
+.sponsors-partners .sponsor-tier[data-tier="5"] > div { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
+.sponsors-partners .sponsor-tier[data-tier="5"] .sponsor-tier-logo { width: 100%; min-width: 0; }
+.sponsors-partners .sponsor-tier[data-tier="4"] > div { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
+.sponsors-partners .sponsor-tier[data-tier="4"] .sponsor-tier-logo { width: 100%; min-width: 0; padding: 4px; }
+@media(min-width:1280px) {
+  .sponsors-partners .sponsor-tiers { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 36px 32px; }
+  .sponsors-partners .sponsor-tier { grid-column: span 1; }
+  .sponsors-partners .sponsor-tier-wide { grid-column: span 2; }
+  .sponsors-partners .sponsor-tier h3 { min-height: 40px; }
+}
+@media(max-width:600px) {
+  .sponsors-partners .sponsor-tiers { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 28px 16px; }
+  .sponsors-partners .sponsor-tier-wide { grid-column: 1 / -1; }
+  .sponsors-partners .sponsor-tier h3 { font-size: 12px; }
+  .sponsors-partners .sponsor-tier-logo { height: 96px; }
+  .sponsors-partners .sponsor-tier-logo img { height: 80px; }
+  .sponsors-partners .sponsor-logo-fas img { height: 160px; width: 160px; }
+}

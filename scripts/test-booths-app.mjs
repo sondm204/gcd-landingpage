@@ -152,9 +152,9 @@ try {
   const foreign = await fetch(`${origin}/api/booths/proposals`, { method: "POST", headers: { Origin: "https://foreign.test" } }); assert.equal(foreign.status, 403);
   await page.goto(`${origin}/booths`);
   await page.getByRole("button", { name: /^TM12 ·/ }).waitFor();
-  assert.equal(await page.locator(".booth-map-spot").count(), 32);
+  assert.equal(await page.locator(".booth-map-spot").count(), 28);
   // BTC remains in historical/API data but is excluded from the public floor plan.
-  assert.equal(await page.locator(".booth-map-service").count(), 5);
+  assert.equal(await page.locator(".booth-map-service").count(), 6);
   assert.equal(await page.getByLabel("Chọn nhanh vị trí").locator('option[value="26"]').count(), 0);
   for (const [zone, firstId, topic] of [["gian thương mại", "1", "sản phẩm"], ["gian tài trợ", "21", "nhà tài trợ"]]) {
     await page.getByRole("button", { name: `Chọn ${zone}` }).click();
@@ -162,9 +162,9 @@ try {
     assert((await page.locator(".booth-selected-zone").textContent()).includes(topic));
   }
   const initialMap = await (await fetch(`${origin}/api/booths`)).json();
-  assert.equal(initialMap.positions.length, 40);
-  assert.equal(initialMap.positions.filter((entry) => entry.is_bookable).length, 32);
-  assert.equal(initialMap.positions.filter(entry => !entry.is_bookable).length, 8);
+  assert.equal(initialMap.positions.length, 37);
+  assert.equal(initialMap.positions.filter((entry) => entry.is_bookable).length, 28);
+  assert.equal(initialMap.positions.filter(entry => !entry.is_bookable).length, 9);
   await page.getByLabel("Chọn nhanh vị trí").selectOption("12");
   await page.getByLabel("Thương hiệu / đơn vị *", { exact: true }).fill("Gốm Việt");
   await page.getByLabel("Tên gian hàng *", { exact: true }).fill("Câu chuyện đất");
@@ -195,13 +195,13 @@ try {
   const second = await submitSecond(), retry = await submitSecond();
   assert.equal(second.reference, retry.reference); assert.equal(proposals.length, 2);
   assert.equal((await fetch(`${origin}/api/booths/admin/positions/12`,{method:"PATCH",headers:{Origin:origin,"Content-Type":"application/json"},body:JSON.stringify({is_locked:true})})).status,401);
-  for (const invalidId of ["26", "29", "30", "31", "33", "41", "0"]) await submitSecond(randomUUID(), 400, invalidId);
+  for (const invalidId of ["13", "14", "15", "16", "26", "29", "30", "31", "33", "41", "0"]) await submitSecond(randomUUID(), 400, invalidId);
   assert.equal(proposals.length, 2); assert.equal(uploads.size, 1);
-  await submitSecond(randomUUID(),201,"13");
+  await submitSecond(randomUUID(),201,"19");
   const blockedReview = await fetch(`${origin}/api/booths/admin/proposals/${proposals[0].id}`, { method: "PATCH", headers: { Origin: origin, "Content-Type": "application/json" }, body: JSON.stringify({ decision: "approved" }) }); assert.equal(blockedReview.status, 401);
   const notAdmin = await fetch(`${origin}/api/booths/admin/login`, { method: "POST", headers: { Origin: origin, "Content-Type": "application/json" }, body: JSON.stringify({ email: "guest@example.test", password: "test-password" }) }); assert.equal(notAdmin.status, 403);
   const invalidFile = new FormData();
-  for (const [key, value] of Object.entries({ position_id: "13", brand: "Invalid image", booth_name: "Invalid Booth", contact_name: "Test Contact", phone: "0901234567", email: "image@example.test", website: "", category: "Khác", description: "An otherwise valid proposal with an invalid image.", consent: "true", website_confirm: "" })) invalidFile.set(key, value);
+  for (const [key, value] of Object.entries({ position_id: "19", brand: "Invalid image", booth_name: "Invalid Booth", contact_name: "Test Contact", phone: "0901234567", email: "image@example.test", website: "", category: "Khác", description: "An otherwise valid proposal with an invalid image.", consent: "true", website_confirm: "" })) invalidFile.set(key, value);
   invalidFile.append("images", new Blob(["this is not a PNG"], { type: "image/png" }), "fake.png");
   const invalidResponse = await fetch(`${origin}/api/booths/proposals`, { method: "POST", headers: { Origin: origin, "Idempotency-Key": randomUUID() }, body: invalidFile });
   assert.equal(invalidResponse.status, 400); assert.equal(uploads.size, 1);
@@ -273,18 +273,18 @@ try {
   await submitSecond(randomUUID(), 409);
   const originalStamp=proposals[0].updated_at;
   await page.getByRole("button", { name:"Sửa thông tin / ảnh / vị trí",exact:true }).click();
-  assert.equal(await page.locator('.booth-edit-form select[name="position_id"] option').count(), 32);
+  assert.equal(await page.locator('.booth-edit-form select[name="position_id"] option').count(), 28);
   await page.locator('.booth-edit-form input[name="brand"]').fill("Gốm Việt mới");
   await page.locator('.booth-edit-form input[name="booth_name"]').fill("Đất và tương lai");
-  await page.locator('.booth-edit-form select[name="position_id"]').selectOption("13");
+  await page.locator('.booth-edit-form select[name="position_id"]').selectOption("19");
   await page.locator('.booth-edit-form input[name="confirm_move"]').check();
   await page.getByLabel("Giữ ảnh 1",{exact:true}).uncheck();
   await page.locator('.booth-edit-form input[name="images"]').setInputFiles({name:"updated.png",mimeType:"image/png",buffer:png});
   await page.getByRole("button",{name:"Lưu thay đổi",exact:true}).click();
   await page.locator(".booth-admin-detail h2").filter({hasText:"Đất và tương lai"}).waitFor();
-  assert.equal(proposals[0].position_id,13);assert.equal(proposals[0].brand,"Gốm Việt mới");
+  assert.equal(proposals[0].position_id,19);assert.equal(proposals[0].brand,"Gốm Việt mới");
   assert.equal(proposals[0].image_paths.length,1);assert(proposals[0].image_paths[0].startsWith("admin/"));
-  assert.equal(proposals.find((item)=>item.reference!==proposals[0].reference&&item.position_id===13).status,"rejected");
+  assert.equal(proposals.find((item)=>item.reference!==proposals[0].reference&&item.position_id===19).status,"rejected");
   const stale=await page.evaluate(async({id,stamp})=>{
     const form=new FormData();
     for(const[key,value]of Object.entries({position_id:"12",brand:"Stale Brand",booth_name:"Stale Booth",contact_name:"Contact Test",email:"test@example.test",phone:"0901234567",website:"",category:"Khác",description:"This stale update must not overwrite the new data.",expected_updated_at:stamp,retained_images:"[]",confirm_move:"true",note:""}))form.set(key,value);
@@ -296,13 +296,13 @@ try {
     for (const [key,value] of Object.entries({position_id:"26",brand:"Gift Counter Move",booth_name:"Invalid Booth",contact_name:"Contact Test",email:"test@example.test",phone:"0901234567",website:"",category:"Khác",description:"",expected_updated_at:stamp,retained_images:"[]",confirm_move:"true",note:""})) form.set(key,value);
     return (await fetch(`/api/booths/admin/proposals/${id}/details`, {method:"PATCH",body:form})).status;
   }, {id:proposals[0].id, stamp:proposals[0].updated_at});
-  assert.equal(reservedMove,400); assert.equal(proposals[0].position_id,13);
+  assert.equal(reservedMove,400); assert.equal(proposals[0].position_id,19);
   await page.locator(".admin-sidebar-bottom button").click();
   await page.locator(".admin-login form").waitFor();
   await page.goto(`${origin}/booths`);
-  await page.getByLabel("Chọn nhanh vị trí").selectOption("13");
+  await page.getByLabel("Chọn nhanh vị trí").selectOption("19");
   await page.locator(".booth-reserved").waitFor();
-  assert.equal(await page.getByRole("button", { name: "Gửi đề xuất cho TM13" }).count(), 0);
+  assert.equal(await page.getByRole("button", { name: "Gửi đề xuất cho TM19" }).count(), 0);
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 844 });
     assert(!await page.evaluate(() => document.documentElement.scrollWidth > innerWidth));
@@ -369,7 +369,7 @@ try {
   preview = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "-p", String(previewPort)], { windowsHide: true, stdio: "ignore", env: { ...process.env, APP_ORIGIN: previewOrigin, SUPABASE_URL: "", SUPABASE_PUBLISHABLE_KEY: "", SUPABASE_SERVICE_ROLE_KEY: "", BOOTH_RATE_LIMIT_SECRET: "" } });
   for (let i=0; i<100; i++) { try { if ((await fetch(previewOrigin)).ok) break; } catch {} await new Promise((done) => setTimeout(done, 200)); }
   const previewMap = await (await fetch(`${previewOrigin}/api/booths`)).json();
-  assert.equal(previewMap.configured, false); assert.equal(previewMap.positions.length, 40);
+  assert.equal(previewMap.configured, false); assert.equal(previewMap.positions.length, 37);
   const previewSubmit = await fetch(`${previewOrigin}/api/booths/proposals`, { method: "POST", headers: { Origin: previewOrigin } }); assert.equal(previewSubmit.status, 503);
   await page.goto(`${previewOrigin}/booths`);
   await page.locator(".booth-map-spot").first().waitFor();

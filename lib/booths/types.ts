@@ -1,6 +1,6 @@
 export type ProposalStatus = "pending" | "approved" | "rejected";
-export const BOOTH_COUNT = 32;
-export const POSITION_COUNT = 40;
+export const BOOTH_COUNT = 28;
+export const POSITION_COUNT = 37;
 export const BOOTH_ZONES = [
   {
     "name": "Gian thương mại",
@@ -75,17 +75,19 @@ export const BOOTH_ZONES = [
 ] as const;
 
 export function zoneForPosition(id: number) {
+  if (id === 41) return BOOTH_ZONES[2];
   if (id >= 34 && id <= 37) return BOOTH_ZONES[0];
   if (id >= 38 && id <= 40) return BOOTH_ZONES[1];
   return BOOTH_ZONES.find((zone) => id >= zone.firstId && id <= zone.lastId);
 }
-export const isCommercialPosition = (id: number) => Number.isInteger(id) && ((id >= 1 && id <= 20) || (id >= 34 && id <= 37));
-export const isBookablePosition = (id: number) => Number.isInteger(id) && ((id >= 1 && id <= 25) || (id >= 34 && id <= 40));
-export const zonePositionCount = (prefix: string) => prefix === "TM" ? 24 : prefix === "TT" ? 8 : prefix === "VH" ? 5 : 3;
+export const isActivePosition = (id: number) => Number.isInteger(id) && id >= 1 && id <= 41 && !(id >= 13 && id <= 16);
+export const isCommercialPosition = (id: number) => isActivePosition(id) && ((id >= 1 && id <= 20) || (id >= 34 && id <= 37));
+export const isBookablePosition = (id: number) => isCommercialPosition(id) || (Number.isInteger(id) && ((id >= 21 && id <= 25) || (id >= 38 && id <= 40)));
+export const zonePositionCount = (prefix: string) => prefix === "TM" ? 20 : prefix === "TT" ? 8 : prefix === "VH" ? 6 : 3;
 export function positionCode(id: number) {
   const zone = zoneForPosition(id);
   if (!zone) return "";
-  const n = id >= 38 ? id - 32 : id >= 34 ? id - 13 : id - zone.firstId + 1;
+  const n = id === 41 ? 6 : id >= 38 ? id - 32 : id >= 34 ? id - 13 : id - zone.firstId + 1;
   return zone.prefix + String(n).padStart(2, "0");
 }
 
@@ -117,8 +119,8 @@ export type BoothProposal = {
 
 // Keep database IDs stable: 34=TM21, 35–37=TM22–24, 38–40=TT06–08.
 export function conceptPositions(): BoothPosition[] {
-  return Array.from({ length: POSITION_COUNT }, (_, i) => {
-    const id = i + 1, group = zoneForPosition(id)!;
+  return Array.from({ length: 41 }, (_, i) => i + 1).filter(isActivePosition).map(id => {
+    const group = zoneForPosition(id)!;
     const code = positionCode(id), n = Number(code.replace(/\D/g, ""));
     let x: number, y: number, w = 78, h = 52;
     if (group.prefix === "TM") {
@@ -134,8 +136,8 @@ export function conceptPositions(): BoothPosition[] {
       else if (n <= 5) { x = n <= 3 ? 780 + (n - 1) * 94 : 780; y = n <= 3 ? 525 : 580 + (n - 4) * 55; }
       else { x = n === 7 ? 935 : 1070; y = n === 7 ? 408 : 512; w = n === 7 ? 280 : 150; h = n === 7 ? 66 : 70; }
     } else if (group.prefix === "VH") {
-      if (n <= 3) { x = n === 1 ? 150 : n === 2 ? 300 : 100; y = n === 3 ? 540 : 465; w = 115; h = 64; }
-      else { x = n === 4 ? 155 : 310; y = 608; w = 135; h = 68; }
+      x = 130 + (n === 6 ? 0 : n <= 2 ? n : n - 3) * 155;
+      y = n === 6 || n <= 2 ? 465 : 610; w = 135; h = 64;
     }
     else { x = n === 1 ? 1300 : 105; y = n === 1 ? 680 : n === 2 ? 695 : 985; w = n === 1 ? 240 : 285; h = 82; }
     return { id, code, zone: group.name, x: x/16, y: y/16, width: w/16, height: h/16, pending_count: 0, confirmed_brand: null, confirmed_booth: null, is_booked: false, is_bookable: group.bookable, is_locked: false };
