@@ -1,4 +1,5 @@
 "use client";
+import {sortPassportStations} from "@/lib/games/passport-station-order";
 import { useToastFeedback } from "@/app/components/toast-provider";
 import PassportSeal from "./passport-seal";
 import PassportRequirementProgress from "./passport-requirement-progress";
@@ -21,7 +22,7 @@ export default function EventPassport() {
   useEffect(() => { const timer = setTimeout(() => void load(), 0); const refresh = () => { if (!document.hidden) void load(); }; window.addEventListener("focus", refresh); return () => { clearTimeout(timer); window.removeEventListener("focus", refresh); }; }, [load]);
   if (!passport) return <section className="event-passport">{error ? <p role="alert">{error}</p> : <LoadingSkeleton variant="cards" label="Đang mở các trang hộ chiếu…" />}{error && <button onClick={() => void load()}>Thử lại</button>}</section>;
   const eligible = passportEligible(passport);
-  const stations = passport.stations.filter(s => filter === "all" || (filter === "visited" ? Boolean(s.received_at) : !s.received_at));
+  const stations = sortPassportStations(passport.stations).filter(s => filter === "all" || (filter === "visited" ? Boolean(s.received_at) : !s.received_at));
   return <section className="event-passport" aria-label="Hộ chiếu tại sự kiện">
     <div className="event-passport-top"><div><p className="game-kicker">NHỮNG ĐIỂM HẸN ĐÃ ĐI QUA</p><h3>Xin chào, {player?.display_name}.</h3><p>Ghé gian hàng, dùng camera điện thoại quét QR đang đặt tại gian. Con dấu sẽ được lưu vào hộ chiếu của bạn.</p></div><div><PassportScanner /><button disabled={refreshing} aria-busy={refreshing} onClick={() => void load()} aria-label="Cập nhật hộ chiếu">↻ Cập nhật</button><button onClick={() => void logout().catch(e => setError(e.message))}>Đăng xuất</button></div></div>
     {error && <p className="passport-alert" role="alert">{error}</p>}
