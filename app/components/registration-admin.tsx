@@ -12,7 +12,7 @@ import { useCopy } from "@/i18n/copy";
 import AdminExportButton from "./admin-export-button";
 
 type Attendee = { id: string; reference: string; full_name: string; birth_date: string; phone: string; email: string; facebook_url: string; is_jci: boolean; chapter: string; created_at: string; checked_in_at?:string|null; email_status?:string; email_sent_at?:string|null; reminder_status?:string; reminder_sent_at?:string|null; scheduled_reminder_status?:string };
-const defaults = { q: "", jci: "all", from: "", to: "", sort: "newest", page_size: "20" };
+const defaults = { q: "", jci: "all", checkin: "all", from: "", to: "", sort: "newest", page_size: "20" };
 type Filters = typeof defaults;
 function params(filters: Filters, page?: number) {
   const query = new URLSearchParams(Object.entries(filters).filter(([, value]) => value !== ""));
@@ -67,6 +67,7 @@ export default function RegistrationAdmin() {
         <label className="booth-field">{t("Đến ngày")}<input type="date" value={draft.to} min={draft.from || undefined} onChange={e => change("to", e.target.value)} /></label>
         <label className="booth-field">{t("Sắp xếp")}<select value={draft.sort} onChange={e => change("sort", e.target.value)}><option value="newest">{t("Mới nhất trước")}</option><option value="oldest">{t("Cũ nhất trước")}</option></select></label>
         <label className="booth-field">{t("Số hồ sơ mỗi trang")}<select value={draft.page_size} onChange={e => change("page_size", e.target.value)}>{[20, 50, 100].map(value => <option key={value} value={value}>{value}</option>)}</select></label>
+        <label className="booth-field">{locale==='en'?'Check-in status':'Trạng thái check-in'}<select value={draft.checkin} onChange={e=>change('checkin',e.target.value)}><option value="all">{locale==='en'?'All':'Tất cả'}</option><option value="yes">{locale==='en'?'Checked in':'Đã check-in'}</option><option value="no">{locale==='en'?'Not checked in':'Chưa check-in'}</option></select></label>
         <div className="registration-filter-actions"><button className="booth-button compact" type="submit">{t("Áp dụng bộ lọc")}</button><button className="booth-button secondary compact" type="button" onClick={() => { setDraft(defaults); setFilters(defaults); setPage(1); setRevision(value => value + 1); }}>{t("Xóa bộ lọc")}</button></div>
       </form>
       <div className="registration-results-toolbar"><div><strong aria-live="polite">{loading ? t("Đang tải…") : t("{v0} người đăng ký", { v0: result?.total ?? 0 })}</strong><p>{t("Xuất toàn bộ kết quả phù hợp, không chỉ trang hiện tại.")}</p></div><div className="registration-export-actions">{fullAdmin&&<AttendeeRemindAll onChanged={()=>setRevision(value=>value+1)}/>}<button className="booth-button secondary compact" type="button" disabled={loading} onClick={() => setRevision(value => value + 1)}>{t("Tải lại")}</button>{fullAdmin && <AdminExportButton href={`/api/registrations/admin/export?${params(filters)}`} label={t("Xuất Excel theo bộ lọc")} disabled={loading || !result} />}</div></div>

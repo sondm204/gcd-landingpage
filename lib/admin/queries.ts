@@ -5,7 +5,7 @@ import { normalizePhone } from "@/lib/games/validation";
 
 const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine(v => { const d=new Date(v+"T00:00:00Z"); return Number.isFinite(d.getTime()) && d.toISOString().slice(0,10)===v; });
 const common = { q:z.string().trim().max(120).default(""), from:date.optional(), to:date.optional(), sort:z.enum(["newest","oldest"]).default("newest"), locale:z.enum(["vi","en"]).default("vi") };
-const attendeeSchema=z.object({...common,jci:z.enum(["all","yes","no"]).default("all"),page:z.coerce.number().int().min(1).max(10000).default(1),page_size:z.coerce.number().pipe(z.union([z.literal(20),z.literal(50),z.literal(100)])).default(20)});
+const attendeeSchema=z.object({...common,checkin:z.enum(["all","yes","no"]).default("all"),jci:z.enum(["all","yes","no"]).default("all"),page:z.coerce.number().int().min(1).max(10000).default(1),page_size:z.coerce.number().pipe(z.union([z.literal(20),z.literal(50),z.literal(100)])).default(20)});
 const boothSchema=z.object({...common,status:z.enum(["all","pending","approved","rejected"]).default("all"),position:z.coerce.number().int().min(1).max(40).optional()});
 export function attendeeFilters(params:URLSearchParams) { const result=attendeeSchema.safeParse(Object.fromEntries(params)); if(!result.success || (result.data.from && result.data.to && result.data.from>result.data.to))throw new BoothError(400,"Bộ lọc không hợp lệ.");return result.data; }
 export function boothFilters(params:URLSearchParams) { const result=boothSchema.safeParse(Object.fromEntries(params));if(!result.success || (result.data.from && result.data.to && result.data.from>result.data.to))throw new BoothError(400,"Bộ lọc không hợp lệ.");return result.data; }
@@ -22,6 +22,8 @@ function search(fields:string[],value:string) {
 }
 export function attendeeQuery(filters:ReturnType<typeof attendeeFilters>,cutoff?:string) {
   let query=serviceClient().from("event_registrations").select(attendeeColumns,{count:"exact"}).is("deleted_at",null).order("created_at",{ascending:filters.sort==="oldest"}).order("id");
+  if(filters.checkin==="yes")query=query.not("checked_in_at","is",null);
+  if(filters.checkin==="no")query=query.is("checked_in_at",null);
   if(filters.jci!=="all")query=query.eq("is_jci",filters.jci==="yes");
   if(filters.q)query=query.or(search(["full_name","email","phone","chapter","reference"],filters.q));
   if(filters.from)query=query.gte("created_at",filters.from+"T00:00:00+07:00");
