@@ -11,6 +11,7 @@ import HomeLink from "./home-link";
 
 export default function SiteHeader() {
   const pathname = usePathname();
+  if (pathname === "/ed-khong-co-don") return null;
   if (pathname === "/admin" || pathname.startsWith("/admin/")) return null;
   if (["/game/craft-shop", "/game/dong-ho", "/game/rhythm", "/game/place", "/game/postcard"].some(path => pathname === path || pathname.startsWith(`${path}/`))) return null;
   return <HeaderContent key={pathname} pathname={pathname} />;

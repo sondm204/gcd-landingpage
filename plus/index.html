@@ -1,0 +1,2179 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ED Không Cô Đơn | Khung điều phối sự kiện chuẩn JCI Toàn cầu</title>
+  <meta
+    name="description"
+    content="Lộ trình điều phối sự kiện chuẩn JCI Toàn cầu dành cho Event Director: JCI Action Framework 2.0, Proposal & Master Plan, chiến lược chọn VED, phối hợp Excom/LBOD và họp phân cấp hàng tuần."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      /* JCI Global Brand Tokens */
+      --jci-navy: #0a0f29;
+      --jci-navy-soft: #131c46;
+      --jci-blue: #0097d7;
+      --jci-blue-dark: #0077b3;
+      --jci-blue-light: #e6f6fd;
+      --jci-teal: #2ea89a;
+      --jci-teal-light: #e6f7f5;
+      --jci-gold: #edbe38;
+      --jci-gold-light: #fef8e4;
+
+      /* Neutral UI Tokens */
+      --bg: #ffffff;
+      --bg-alt: #f6f9fc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --shadow-sm: 0 2px 10px rgba(10, 15, 41, 0.05);
+      --shadow-md: 0 12px 32px rgba(10, 15, 41, 0.08);
+      --shadow-lg: 0 20px 50px rgba(10, 15, 41, 0.14);
+      --container: 1160px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ================= NAVBAR ================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      color: var(--jci-navy);
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--jci-blue), var(--jci-navy));
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--jci-blue);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    .btn-primary {
+      background: var(--jci-blue);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(0, 151, 215, 0.28);
+    }
+
+    .btn-primary:hover {
+      background: var(--jci-blue-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .btn-navy {
+      background: var(--jci-navy);
+      color: #fff;
+    }
+
+    .btn-navy:hover {
+      background: var(--jci-navy-soft);
+      transform: translateY(-1px);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      color: var(--jci-navy);
+    }
+
+    /* ================= HERO ================= */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle at 85% 15%, rgba(0, 151, 215, 0.32), transparent 45%),
+                  radial-gradient(circle at 15% 85%, rgba(46, 168, 154, 0.22), transparent 45%),
+                  linear-gradient(135deg, var(--jci-navy) 0%, #0f1b45 60%, #082346 100%);
+      color: #fff;
+      padding: 88px 0 80px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(0, 151, 215, 0.18);
+      border: 1px solid rgba(0, 151, 215, 0.45);
+      color: #7dd8ff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: var(--jci-blue);
+    }
+
+    .hero-lead {
+      font-size: 1.08rem;
+      color: rgba(255, 255, 255, 0.84);
+      max-width: 600px;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 42px;
+    }
+
+    .framework-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .framework-tags span {
+      padding: 5px 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(12px);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+    }
+
+    .hero-card-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--jci-gold);
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .stat-box {
+      background: rgba(10, 15, 41, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-md);
+      padding: 18px 16px;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 1.45rem;
+      color: #fff;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .stat-box span {
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.72);
+      display: block;
+      line-height: 1.4;
+    }
+
+    /* ================= SECTIONS ================= */
+    section {
+      padding: 84px 0;
+    }
+
+    .section-alt {
+      background: var(--bg-alt);
+    }
+
+    .section-header {
+      max-width: 760px;
+      margin-bottom: 44px;
+    }
+
+    .section-header.center {
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--jci-blue);
+      background: var(--jci-blue-light);
+      padding: 5px 13px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
+      font-weight: 800;
+      color: var(--jci-navy);
+      line-height: 1.24;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .section-desc {
+      font-size: 1.02rem;
+      color: var(--text-muted);
+    }
+
+    /* ================= MINDSET ================= */
+    .mindset-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .trap-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .trap-item {
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      background: #fff5f5;
+      border-left: 4px solid #ef4444;
+    }
+
+    .trap-item h4 {
+      color: #991b1b;
+      font-size: 0.98rem;
+      margin-bottom: 4px;
+    }
+
+    .trap-item p {
+      font-size: 0.92rem;
+      color: #7f1d1d;
+    }
+
+    .shift-card {
+      background: linear-gradient(155deg, var(--jci-navy), #132559);
+      color: #fff;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .shift-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--jci-gold);
+      margin-bottom: 10px;
+    }
+
+    .shift-card h3 {
+      font-size: 1.45rem;
+      margin-bottom: 14px;
+      line-height: 1.3;
+    }
+
+    .shift-card p {
+      color: rgba(255, 255, 255, 0.84);
+      margin-bottom: 22px;
+    }
+
+    .shift-compare {
+      display: grid;
+      gap: 12px;
+      margin-top: auto;
+    }
+
+    .shift-row {
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+    }
+
+    .shift-row.old {
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fecaca;
+    }
+
+    .shift-row.new {
+      background: rgba(0, 151, 215, 0.2);
+      border: 1px solid rgba(0, 151, 215, 0.55);
+      color: #e0f6ff;
+    }
+
+    /* ================= ACTION FRAMEWORK INTERACTIVE ================= */
+    .af-steps {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .af-btn {
+      position: relative;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 14px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .af-btn:hover {
+      border-color: var(--jci-blue);
+      transform: translateY(-2px);
+    }
+
+    .af-btn.active {
+      background: var(--jci-navy);
+      border-color: var(--jci-navy);
+      color: #fff;
+      box-shadow: var(--shadow-md);
+    }
+
+    .af-num {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--jci-blue);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .af-btn.active .af-num {
+      color: var(--jci-gold);
+    }
+
+    .af-code {
+      font-size: 1.05rem;
+      font-weight: 800;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .af-vi {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .af-btn.active .af-vi {
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .parallel-pill {
+      position: absolute;
+      top: -10px;
+      right: 10px;
+      background: var(--jci-teal);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .af-detail {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--jci-blue);
+      border-radius: var(--radius-md);
+      padding: 28px 32px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .af-detail h3 {
+      font-size: 1.35rem;
+      color: var(--jci-navy);
+      margin-bottom: 8px;
+    }
+
+    .af-deliverable {
+      background: var(--jci-blue-light);
+      border-radius: var(--radius-sm);
+      padding: 18px 20px;
+    }
+
+    .af-deliverable span {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--jci-blue-dark);
+      margin-bottom: 6px;
+    }
+
+    .af-deliverable strong {
+      color: var(--jci-navy);
+      font-size: 0.98rem;
+    }
+
+    .callout {
+      margin-top: 18px;
+      padding: 14px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--jci-teal-light);
+      color: #0f5149;
+      font-size: 0.92rem;
+      font-weight: 500;
+      border: 1px solid rgba(46, 168, 154, 0.28);
+    }
+
+    /* ================= STEP 1: LEVELS & PLAN ================= */
+    .pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .pill {
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--jci-navy);
+    }
+
+    .levels-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-bottom: 36px;
+    }
+
+    .level-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 26px;
+      position: relative;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .level-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .level-card.featured {
+      border-color: var(--jci-blue);
+      box-shadow: var(--shadow-md);
+    }
+
+    .level-tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--jci-blue-light);
+      color: var(--jci-blue-dark);
+      margin-bottom: 12px;
+    }
+
+    .level-card.featured .level-tag {
+      background: var(--jci-blue);
+      color: #fff;
+    }
+
+    .level-card h3 {
+      font-size: 1.35rem;
+      color: var(--jci-navy);
+      margin-bottom: 10px;
+    }
+
+    .level-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .level-meta {
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.88rem;
+      color: var(--jci-navy);
+    }
+
+    .blueprint-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .blueprint-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .blueprint-q {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--jci-blue);
+      margin-bottom: 6px;
+    }
+
+    .blueprint-card h3 {
+      font-size: 1.2rem;
+      color: var(--jci-navy);
+      margin-bottom: 16px;
+    }
+
+    .clean-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .clean-list li {
+      position: relative;
+      padding-left: 24px;
+      font-size: 0.93rem;
+      color: var(--text-muted);
+    }
+
+    .clean-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--jci-blue);
+      font-weight: 800;
+    }
+
+    /* ================= STEP 2: VED STRATEGY ================= */
+    .ved-banner {
+      background: linear-gradient(135deg, #0a1438 0%, #0d2b5c 100%);
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 44px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .ved-banner .eyebrow {
+      background: rgba(237, 190, 56, 0.18);
+      color: var(--jci-gold);
+    }
+
+    .ved-banner h2 {
+      font-size: clamp(1.6rem, 2.8vw, 2.15rem);
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+
+    .ved-banner p {
+      color: rgba(255, 255, 255, 0.84);
+      margin-bottom: 22px;
+    }
+
+    .ved-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ved-list li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-size: 0.94rem;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .ved-dot {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--jci-blue);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .duo-box {
+      display: grid;
+      gap: 14px;
+    }
+
+    .duo-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .duo-card strong {
+      display: block;
+      color: var(--jci-gold);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin-bottom: 6px;
+    }
+
+    .duo-card h4 {
+      font-size: 1.08rem;
+      margin-bottom: 6px;
+    }
+
+    .duo-card span {
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    /* ================= STEP 3: ECOSYSTEM MATRIX ================= */
+    .org-visual {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      margin-bottom: 32px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .org-tier {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 14px 26px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+    }
+
+    .org-tier.excom {
+      background: var(--jci-navy);
+      color: #fff;
+    }
+
+    .org-tier.ed {
+      background: var(--jci-blue);
+      color: #fff;
+      margin: 14px 0;
+    }
+
+    .org-arrow {
+      font-size: 1.15rem;
+      color: var(--jci-blue);
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .org-teams {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .org-team-node {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--jci-teal);
+      border-radius: var(--radius-sm);
+      padding: 12px 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--jci-navy);
+    }
+
+    .eco-tabs {
+      display: none;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .eco-tab {
+      flex: 1;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .eco-tab.active {
+      background: var(--jci-navy);
+      color: #fff;
+      border-color: var(--jci-navy);
+    }
+
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .matrix-col-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--jci-navy);
+    }
+
+    .matrix-col-title h3 {
+      font-size: 1.18rem;
+      color: var(--jci-navy);
+    }
+
+    .matrix-col-title span {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--jci-blue);
+      text-transform: uppercase;
+    }
+
+    .role-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .role-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 18px 20px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .role-badge {
+      flex-shrink: 0;
+      min-width: 58px;
+      text-align: center;
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      background: var(--jci-navy);
+      color: #fff;
+    }
+
+    .role-badge.committee {
+      background: var(--jci-blue-light);
+      color: var(--jci-blue-dark);
+    }
+
+    .role-card h4 {
+      font-size: 0.98rem;
+      color: var(--jci-navy);
+      margin-bottom: 4px;
+    }
+
+    .role-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* ================= STEP 4: 6 RO PROPOSALS ================= */
+    .six-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .six-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .six-num {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: rgba(0, 151, 215, 0.25);
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .six-card h4 {
+      font-size: 1.02rem;
+      color: var(--jci-navy);
+      margin-bottom: 8px;
+    }
+
+    .six-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* ================= STEP 5: WEEKLY MEETINGS ================= */
+    .tiers-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-bottom: 30px;
+    }
+
+    .tier-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--jci-blue);
+      border-radius: var(--radius-md);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tier-card.core {
+      border-top-color: var(--jci-navy);
+    }
+
+    .tier-meta {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--jci-blue-dark);
+      background: var(--jci-blue-light);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+
+    .cadence-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .cadence-item {
+      background: var(--jci-navy);
+      color: #fff;
+      border-radius: var(--radius-sm);
+      padding: 18px;
+    }
+
+    .cadence-item strong {
+      display: block;
+      color: var(--jci-gold);
+      font-size: 0.85rem;
+      margin-bottom: 6px;
+    }
+
+    .cadence-item p {
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .traffic-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .traffic-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .light-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .light-dot.green { background: #16a34a; box-shadow: 0 0 0 5px rgba(22, 163, 74, 0.16); }
+    .light-dot.yellow { background: #eab308; box-shadow: 0 0 0 5px rgba(234, 179, 8, 0.18); }
+    .light-dot.red { background: #dc2626; box-shadow: 0 0 0 5px rgba(220, 38, 38, 0.16); }
+
+    .traffic-card strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--jci-navy);
+    }
+
+    .traffic-card span {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* ================= JCI STANDARDS & LEGACY ================= */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-bottom: 32px;
+    }
+
+    .pillar-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pillar-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--jci-blue-light);
+      color: var(--jci-blue-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+      margin-bottom: 14px;
+    }
+
+    .pillar-card h3 {
+      font-size: 1.12rem;
+      color: var(--jci-navy);
+      margin-bottom: 8px;
+    }
+
+    .pillar-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .legacy-box {
+      background: #fff;
+      border: 1.5px solid var(--jci-teal);
+      border-radius: var(--radius-md);
+      padding: 30px;
+    }
+
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .impact-item {
+      background: var(--jci-teal-light);
+      border-radius: var(--radius-sm);
+      padding: 18px;
+    }
+
+    .impact-item strong {
+      display: block;
+      color: var(--jci-navy);
+      margin-bottom: 6px;
+      font-size: 0.96rem;
+    }
+
+    .impact-item p {
+      font-size: 0.87rem;
+      color: #134e4a;
+    }
+
+    /* ================= WORKSHOP & CHECKLIST ================= */
+    .workshop-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .scenario-box {
+      background: var(--jci-gold-light);
+      border: 1px solid rgba(237, 190, 56, 0.55);
+      border-radius: var(--radius-sm);
+      padding: 18px;
+      font-size: 0.94rem;
+      color: #713f12;
+      margin: 16px 0 20px;
+      font-weight: 500;
+    }
+
+    .q-list {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.93rem;
+      color: var(--text-muted);
+    }
+
+    .progress-bar-wrap {
+      margin: 16px 0 20px;
+    }
+
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--jci-navy);
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--jci-blue), var(--jci-teal));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .checklist-items {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .check-row {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+      font-size: 0.9rem;
+    }
+
+    .check-row:hover {
+      background: var(--bg-alt);
+    }
+
+    .check-row.checked {
+      background: var(--jci-teal-light);
+      border-color: rgba(46, 168, 154, 0.45);
+    }
+
+    .check-row input {
+      margin-top: 4px;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--jci-blue);
+      cursor: pointer;
+    }
+
+    /* ================= QUOTE / FOOTER ================= */
+    .quote-banner {
+      background: linear-gradient(135deg, var(--jci-navy) 0%, #0b2452 100%);
+      color: #fff;
+      text-align: center;
+      padding: 72px 24px;
+    }
+
+    .quote-banner blockquote {
+      max-width: 820px;
+      margin: 0 auto 28px;
+      font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .quote-banner .sub {
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 0.92rem;
+      margin-bottom: 28px;
+    }
+
+    footer {
+      background: #070b1e;
+      color: rgba(255, 255, 255, 0.65);
+      padding: 28px 0;
+      font-size: 0.85rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 980px) {
+      .hero-grid,
+      .mindset-grid,
+      .ved-banner,
+      .matrix-grid,
+      .workshop-grid,
+      .af-detail {
+        grid-template-columns: 1fr;
+      }
+
+      .af-steps {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .levels-grid,
+      .six-grid,
+      .pillars-grid,
+      .impact-grid,
+      .traffic-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .blueprint-grid,
+      .tiers-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cadence-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .org-teams {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .eco-tabs {
+        display: flex;
+      }
+
+      .matrix-col.mobile-hidden {
+        display: none;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: #fff;
+        flex-direction: column;
+        padding: 20px 24px;
+        border-bottom: 1px solid var(--border);
+        box-shadow: var(--shadow-md);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: inline-block;
+      }
+
+      .nav-cta {
+        display: none;
+      }
+
+      .af-steps {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .ved-banner {
+        padding: 28px 22px;
+      }
+
+      .cadence-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      .navbar, .hero-actions, .eco-tabs, .print-hide {
+        display: none !important;
+      }
+      section {
+        padding: 32px 0;
+        break-inside: avoid;
+      }
+      .matrix-col.mobile-hidden {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ================= NAVBAR ================= -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark">JCI</span>
+        <span>ED Không Cô Đơn</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#tu-duy">Tư duy</a></li>
+        <li><a href="#action-framework">Action Framework 2.0</a></li>
+        <li><a href="#cap-do">Cấp độ &amp; VED</a></li>
+        <li><a href="#he-sinh-thai">Excom &amp; 5 Ban</a></li>
+        <li><a href="#van-hanh">Đề xuất &amp; Họp tuần</a></li>
+        <li><a href="#checklist">Checklist</a></li>
+      </ul>
+      <div style="display: flex; gap: 10px; align-items: center;">
+        <button class="btn btn-primary nav-cta" onclick="window.print()">In / Lưu PDF</button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Mở menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badge">JCI ED Academy • Chuẩn hóa theo khung JCI Toàn cầu</div>
+          <h1>ED <span>Không Cô Đơn</span></h1>
+          <p class="hero-lead">
+            Nghệ thuật định vị cấp độ sự kiện, xây dựng Proposal &amp; Master Plan, chọn đúng cánh tay phải VED
+            và kích hoạt sức mạnh tổng hợp của Excom, LBOD cùng 5 ban chức năng Chapter.
+          </p>
+          <div class="hero-actions">
+            <a href="#action-framework" class="btn btn-primary">Khám phá lộ trình 6 bước</a>
+            <a href="#checklist" class="btn btn-outline">Mở Checklist ED thực chiến</a>
+          </div>
+          <div class="framework-tags">
+            <span>JCI Action Framework 2.0</span>
+            <span>PMG / CPG Standard</span>
+            <span>JCI Effective Meetings</span>
+            <span>COC Governance</span>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-card-title">Kiến trúc khung đào tạo</div>
+          <div class="stat-grid">
+            <div class="stat-box">
+              <strong>6 Bước</strong>
+              <span>Vòng đời JCI Action Framework 2.0</span>
+            </div>
+            <div class="stat-box">
+              <strong>3 Cấp độ</strong>
+              <span>Light • Standard • Advanced</span>
+            </div>
+            <div class="stat-box">
+              <strong>5 Ban</strong>
+              <span>Cấu trúc vận hành sự kiện chuẩn</span>
+            </div>
+            <div class="stat-box">
+              <strong>5 Excom</strong>
+              <span>LP • LEVP • LSG • LT • LGLC</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MINDSET ================= -->
+    <section id="tu-duy">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Tư duy cốt lõi</span>
+          <h2 class="section-title">Leading Without a Gavel — Vì sao ED thường thấy "cô đơn"?</h2>
+          <p class="section-desc">
+            Trong tổ chức tình nguyện như JCI, sự kiệt sức của Event Director hiếm khi đến từ khối lượng công việc,
+            mà đến từ việc tự biến mình thành điểm nghẽn duy nhất thay vì kích hoạt hệ sinh thái Chapter.
+          </p>
+        </div>
+
+        <div class="mindset-grid">
+          <div class="card">
+            <h3 style="color: var(--jci-navy); font-size: 1.2rem;">3 cái bẫy khiến ED tự cô lập mình</h3>
+            <div class="trap-list">
+              <div class="trap-item">
+                <h4>1. Tâm lý "siêu nhân"</h4>
+                <p>Ôm đồm mọi đầu việc vì sợ giao cho đồng đội làm không đúng ý hoặc ngại làm phiền anh chị em trong Chapter.</p>
+              </div>
+              <div class="trap-item">
+                <h4>2. Chờ hoàn hảo mới chia sẻ</h4>
+                <p>Im lặng tự xoay xở đến khi gặp sự cố sát ngày G mới báo cho LBOD thì nguồn lực hỗ trợ đã không kịp phản ứng.</p>
+              </div>
+              <div class="trap-item">
+                <h4>3. Bỏ quên hệ thống Excom &amp; LBOD</h4>
+                <p>Tự gánh các bài toán tài chính, hợp đồng, văn thư thay vì phối hợp đúng vai trò của LP, LEVP, LSG, LT và LGLC.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card shift-card">
+            <div>
+              <span class="shift-badge">Chuyển đổi tư duy chuẩn JCI</span>
+              <h3>ED là Nhạc trưởng — không phải người chơi tất cả nhạc cụ</h3>
+              <p>
+                "Leading Without a Gavel" là nghệ thuật dẫn dắt đồng đội bằng <strong>tầm nhìn rõ ràng, bản kế hoạch minh bạch
+                và cơ hội phát triển cá nhân</strong>, không phải bằng quyền lực hành chính hay lương thưởng.
+              </p>
+            </div>
+            <div class="shift-compare">
+              <div class="shift-row old">
+                <strong>Mô hình cũ:</strong> ED gánh team — 1 người chịu mọi áp lực, dễ burnout, đội ngũ bị động.
+              </div>
+              <div class="shift-row new">
+                <strong>Mô hình JCI:</strong> ED kết nối — bản vẽ rõ ràng, có VED đồng hành, kích hoạt cả Chapter cùng chạy.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ACTION FRAMEWORK 2.0 ================= -->
+    <section id="action-framework" class="section-alt">
+      <div class="container">
+        <div class="section-header center">
+          <span class="eyebrow">Chuẩn mực JCI Toàn cầu</span>
+          <h2 class="section-title">Lộ trình ED theo JCI Action Framework 2.0</h2>
+          <p class="section-desc">
+            Nhấn vào từng bước bên dưới để xem trọng tâm hành động và tài liệu bàn giao tương ứng của Event Director.
+          </p>
+        </div>
+
+        <div class="af-steps" id="afSteps"></div>
+
+        <div class="af-detail" id="afDetail"></div>
+
+        <div class="callout">
+          <strong>Điểm đột phá của JCI Action Framework 2.0:</strong> Bước <strong>Design</strong> (Thiết kế chương trình) và
+          <strong>Engage</strong> (Mời VED &amp; kích hoạt Excom/LBOD) <strong>chạy song song</strong> — ED không cần đợi kế hoạch
+          hoàn hảo 100% mới mời người đồng hành!
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STEP 1: LEVELS & PROPOSAL / MASTER PLAN ================= -->
+    <section id="cap-do">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Bước 1 • Validate – Analyze – Design</span>
+          <h2 class="section-title">Xác định cấp độ sự kiện &amp; Xây dựng khung chương trình</h2>
+          <p class="section-desc">
+            Gắn sự kiện vào <strong>Plan of Action (PoA)</strong> và <strong>4 Lĩnh vực Cơ hội</strong> của JCI,
+            sau đó xác định đúng cấp độ để thiết kế bộ máy tương xứng.
+          </p>
+        </div>
+
+        <div class="pills-row">
+          <span class="pill">Individual Development (Phát triển cá nhân)</span>
+          <span class="pill">Business &amp; Entrepreneurship (Kinh doanh)</span>
+          <span class="pill">Community Action (Cộng đồng)</span>
+          <span class="pill">International Cooperation (Quốc tế)</span>
+        </div>
+
+        <div class="levels-grid">
+          <div class="level-card">
+            <span class="level-tag">Cấp độ 1 • Light</span>
+            <h3>Light (Nhẹ / Nhanh)</h3>
+            <p>Sự kiện nội bộ Chapter, workshop kỹ năng hoặc hoạt động quy mô gọn, thời gian chuẩn bị ngắn.</p>
+            <div class="level-meta">
+              <strong>Phối hợp Chapter:</strong> ED + VED + nhóm nòng cốt tinh gọn; cập nhật nhanh cho LEVP/LP.
+            </div>
+          </div>
+
+          <div class="level-card featured">
+            <span class="level-tag">Cấp độ 2 • Phổ biến nhất</span>
+            <h3>Standard (Tiêu chuẩn)</h3>
+            <p>Sự kiện trọng điểm cấp Chapter, có đối tác/nhà tài trợ, diễn giả và khách mời ngoài JCI.</p>
+            <div class="level-meta">
+              <strong>Phối hợp Chapter:</strong> Đầy đủ 5 Ban chức năng phối hợp chặt với 5 vị trí Excom (LP/LEVP/LSG/LT/LGLC).
+            </div>
+          </div>
+
+          <div class="level-card">
+            <span class="level-tag">Cấp độ 3 • Advanced</span>
+            <h3>Advanced (Nâng cao)</h3>
+            <p>Sự kiện lớn đa bên, Liên Chapter, National Convention hoặc Area Conference.</p>
+            <div class="level-meta">
+              <strong>Phối hợp Chapter:</strong> Cấu trúc chuẩn <strong>COC</strong> (Conference Organizing Committee), LBOD/NBOD bảo trợ trực tiếp.
+            </div>
+          </div>
+        </div>
+
+        <div class="blueprint-grid">
+          <div class="blueprint-card">
+            <div class="blueprint-q">TÀI LIỆU 1 • TẠI SAO &amp; CÁI GÌ?</div>
+            <h3>Proposal (Bản đề xuất tổng thể — PMG Phase 1)</h3>
+            <ul class="clean-list">
+              <li><strong>Primary Purpose:</strong> Lý do tổ chức gắn với Sứ mệnh JCI và Plan of Action của Chapter.</li>
+              <li><strong>SMART Goals:</strong> Các chỉ số mục tiêu đo lường được (khách tham dự, tài trợ, tác động).</li>
+              <li><strong>3 tầng giá trị:</strong> Lợi ích cho Hội viên (Individual) – Chapter – Cộng đồng (Community).</li>
+              <li><strong>Ngân sách dự kiến:</strong> Tổng mức dự toán thu – chi sơ bộ (Proposed Budget) trình LBOD duyệt chủ trương.</li>
+            </ul>
+          </div>
+
+          <div class="blueprint-card">
+            <div class="blueprint-q">TÀI LIỆU 2 • KHI NÀO &amp; NHƯ THẾ NÀO?</div>
+            <h3>Master Plan (Kế hoạch tổng thể — WBS &amp; Timeline)</h3>
+            <ul class="clean-list">
+              <li><strong>3 giai đoạn rõ ràng:</strong> Pre-event (Chuẩn bị) • Event Day (Thực thi) • Post-event (Đánh giá).</li>
+              <li><strong>Milestones &amp; Critical Path:</strong> Chốt các cột mốc cứng và điểm phụ thuộc chéo giữa các ban.</li>
+              <li><strong>Nguồn lực &amp; vật tư:</strong> Danh mục nhân lực, tài sản Chapter và đối tác cần huy động.</li>
+              <li><strong>Quản trị rủi ro sớm:</strong> Bảng nhận diện vấn đề tiềm ẩn &amp; phương án dự phòng (Potential Problems &amp; Solutions).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STEP 2: VED STRATEGY ================= -->
+    <section class="section-alt">
+      <div class="container">
+        <div class="ved-banner">
+          <div>
+            <span class="eyebrow">Bước 2 • Engage sớm</span>
+            <h2>Chọn 1 mảng ưu tiên &amp; mời đúng người làm VED</h2>
+            <p>
+              Đừng cố tuyển đủ cả đội ngũ ngay ngày đầu tiên. Hãy áp dụng <strong>Rule of One</strong>:
+              chọn đúng <strong>1 mảng công việc ưu tiên / nút thắt lớn nhất</strong> và tìm người có năng lực thực chiến
+              đúng mảng đó để mời đồng hành ở vị trí <strong>VED (Vice Event Director)</strong>.
+            </p>
+            <ul class="ved-list">
+              <li>
+                <span class="ved-dot">1</span>
+                <span>Tháo gỡ ngay nút thắt trọng yếu nhất (VD: Nội dung/Diễn giả, Đối ngoại/Tài trợ hoặc Hậu cần địa điểm).</span>
+              </li>
+              <li>
+                <span class="ved-dot">2</span>
+                <span>Bổ khuyết trực tiếp cho điểm yếu chuyên môn hoặc quỹ thời gian của ED.</span>
+              </li>
+              <li>
+                <span class="ved-dot">3</span>
+                <span>Tạo cam kết đồng sở hữu (Co-ownership), xóa bỏ cảm giác đơn độc ngay từ tuần đầu khởi động.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="duo-box">
+            <div class="duo-card">
+              <strong>Event Director (ED)</strong>
+              <h4>Giữ tầm nhìn &amp; Điều phối hệ thống</h4>
+              <span>Nắm Proposal, Master Plan, đồng bộ liên ban và kết nối trực tiếp với Excom/LBOD Chapter.</span>
+            </div>
+            <div class="duo-card">
+              <strong>Vice Event Director (VED)</strong>
+              <h4>Chuyên sâu mảng ưu tiên &amp; Cánh tay phải</h4>
+              <span>Xử lý trực diện nút thắt số 1, đồng hành xây dựng 5 ban chức năng và dự phòng điều hành cùng ED.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STEP 3: EXCOM & 5 COMMITTEES ================= -->
+    <section id="he-sinh-thai">
+      <div class="container">
+        <div class="section-header center">
+          <span class="eyebrow">Bước 3 • Governance vs. Operations</span>
+          <h2 class="section-title">Phối hợp Excom &amp; LBOD — Kích hoạt bộ máy 2 trục</h2>
+          <p class="section-desc">
+            ED không tự tuyển quân một mình. Hãy làm việc cùng <strong>Excom và LBOD</strong> để phân bổ nhân sự cho
+            <strong>5 Ban chức năng</strong>, đồng thời tận dụng đúng đòn bẩy từ <strong>5 vị trí phân cấp của Chapter</strong>.
+          </p>
+        </div>
+
+        <div class="org-visual">
+          <div class="org-tier excom">
+            EXCOM &amp; LBOD CHAPTER (LP • LEVP • LSG • LT • LGLC)
+            <span style="font-size: 0.78rem; font-weight: 500; opacity: 0.82;">Quản trị • Bảo trợ • Phê duyệt • Mở khóa nguồn lực</span>
+          </div>
+          <div class="org-arrow">↕</div>
+          <div class="org-tier ed">
+            EVENT DIRECTOR (ED) &amp; VICE EVENT DIRECTOR (VED)
+            <span style="font-size: 0.78rem; font-weight: 500; opacity: 0.9;">Điều phối vận hành • Kiểm soát Master Plan &amp; Tiến độ</span>
+          </div>
+          <div class="org-arrow">↓</div>
+          <div class="org-teams">
+            <div class="org-team-node">1. Đối ngoại</div>
+            <div class="org-team-node">2. Nội dung</div>
+            <div class="org-team-node">3. Hậu cần</div>
+            <div class="org-team-node">4. Truyền thông</div>
+            <div class="org-team-node">5. Nhân sự</div>
+          </div>
+        </div>
+
+        <div class="eco-tabs">
+          <button class="eco-tab active" data-target="committees">5 Ban chức năng</button>
+          <button class="eco-tab" data-target="excom">5 Vị trí Excom</button>
+        </div>
+
+        <div class="matrix-grid">
+          <div class="matrix-col" id="col-committees">
+            <div class="matrix-col-title">
+              <h3>Trục Vận hành: 5 Ban chức năng</h3>
+              <span>Operations</span>
+            </div>
+            <div class="role-stack">
+              <div class="role-card">
+                <div class="role-badge committee">01</div>
+                <div>
+                  <h4>Ban Đối ngoại (External Relations)</h4>
+                  <p>Tìm kiếm tài trợ, kết nối đối tác chiến lược, quản lý khách mời VIP và đảm bảo quyền lợi nhà tài trợ.</p>
+                </div>
+              </div>
+              <div class="role-card">
+                <div class="role-badge committee">02</div>
+                <div>
+                  <h4>Ban Nội dung (Program &amp; Protocol)</h4>
+                  <p>Xây dựng kịch bản tổng thể, làm việc với diễn giả/trainer, thiết kế trải nghiệm người tham dự (CX) &amp; nghi thức.</p>
+                </div>
+              </div>
+              <div class="role-card">
+                <div class="role-badge committee">03</div>
+                <div>
+                  <h4>Ban Hậu cần (Logistics &amp; Venue)</h4>
+                  <p>Khảo sát địa điểm, âm thanh ánh sáng, ăn uống/di chuyển, bố trí không gian và vận hành hiện trường.</p>
+                </div>
+              </div>
+              <div class="role-card">
+                <div class="role-badge committee">04</div>
+                <div>
+                  <h4>Ban Truyền thông (Marketing &amp; PR)</h4>
+                  <p>Thiết kế nhận diện đúng chuẩn JCI Brand, chiến dịch truyền thông đa kênh, quản lý đăng ký vé &amp; báo chí.</p>
+                </div>
+              </div>
+              <div class="role-card">
+                <div class="role-badge committee">05</div>
+                <div>
+                  <h4>Ban Nhân sự (HR &amp; Secretariat)</h4>
+                  <p>Tuyển dụng tình nguyện viên, phân công ca trực, điều phối nội bộ và chăm sóc, giữ lửa tinh thần BTC.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="matrix-col mobile-hidden" id="col-excom">
+            <div class="matrix-col-title">
+              <h3>Trục Bảo trợ: 5 Vị trí Excom Chapter</h3>
+              <span>Governance</span>
+            </div>
+            <div class="role-stack">
+              <div class="role-card">
+                <div class="role-badge">LP</div>
+                <div>
+                  <h4>Local President (Chủ tịch Chapter)</h4>
+                  <p>Đại diện hình ảnh cao nhất, định hướng bám sát Plan of Action, mở cửa đối ngoại cấp cao và duyệt chủ trương.</p>
+                </div>
+              </div>
+              <div class="role-card">
+                <div class="role-badge">LEVP</div>
+                <div>
+                  <h4>Local Executive Vice President</h4>
+                  <p>Bảo trợ vận hành nội bộ, kết nối các LVP/Directors, huy động nhân lực hội viên và tháo gỡ điểm nghẽn liên ban.</p>
+                </div>
+              </div>
+              <div class="role-card">
+                <div class="role-badge">LSG</div>
+                <div>
+                  <h4>Local Secretary General (Tổng Thư ký)</h4>
+                  <p>Hỗ trợ văn thư, công văn/thư mời chuẩn, quản lý dữ liệu hội viên, biên bản, lưu trữ hồ sơ &amp; báo cáo NOM.</p>
+                </div>
+              </div>
+              <div class="role-card">
+                <div class="role-badge">LT</div>
+                <div>
+                  <h4>Local Treasurer (Thủ quỹ)</h4>
+                  <p>Thẩm định dự toán ngân sách, kiểm soát dòng tiền thu/chi, hướng dẫn tạm ứng và quyết toán minh bạch.</p>
+                </div>
+              </div>
+              <div class="role-card">
+                <div class="role-badge">LGLC</div>
+                <div>
+                  <h4>Local General Legal Counsel (Cố vấn Pháp lý)</h4>
+                  <p>Rà soát hợp đồng tài trợ/địa điểm, đảm bảo tuân thủ Điều lệ (By-Laws), JCI Protocol, Code of Conduct &amp; quản trị rủi ro.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STEP 4 & 5: PROPOSALS & WEEKLY MEETINGS ================= -->
+    <section id="van-hanh" class="section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Bước 4 • Ưu tiên chuẩn hóa hạng mục</span>
+          <h2 class="section-title">Xây dựng Đề xuất chi tiết theo chuẩn "6 Rõ"</h2>
+          <p class="section-desc">
+            Ưu tiên lập đề xuất chi tiết bằng văn bản cho từng hạng mục trọng yếu trước khi chạy — giúp LT duyệt chi nhanh,
+            LGLC soát rủi ro sớm và các ban phối hợp đồng bộ, không "chữa cháy" sát giờ G.
+          </p>
+        </div>
+
+        <div class="six-grid" style="margin-bottom: 72px;">
+          <div class="six-card">
+            <div class="six-num">01</div>
+            <h4>Rõ Mục tiêu &amp; Phạm vi</h4>
+            <p>Chỉ rõ hạng mục phục vụ cột mốc nào trong Master Plan và giới hạn phạm vi công việc cần thực hiện.</p>
+          </div>
+          <div class="six-card">
+            <div class="six-num">02</div>
+            <h4>Rõ Phương án (A/B)</h4>
+            <p>Đưa ra ít nhất 2 phương án triển khai kèm tiêu chuẩn đầu ra cụ thể để ED/Excom ra quyết định nhanh.</p>
+          </div>
+          <div class="six-card">
+            <div class="six-num">03</div>
+            <h4>Rõ Ngân sách &amp; Nguồn lực</h4>
+            <p>Dự toán chi tiết, báo giá so sánh và liệt kê rõ nguồn lực tài chính/vật tư cần Chapter hỗ trợ.</p>
+          </div>
+          <div class="six-card">
+            <div class="six-num">04</div>
+            <h4>Rõ Người phụ trách (PIC)</h4>
+            <p>Xác định duy nhất 1 đầu mối chịu trách nhiệm chính cùng danh sách các ban/Excom phối hợp liên quan.</p>
+          </div>
+          <div class="six-card">
+            <div class="six-num">05</div>
+            <h4>Rõ Deadline phê duyệt</h4>
+            <p>Ghi rõ mốc thời gian bắt buộc phải chốt duyệt để không tạo hiệu ứng trễ dây chuyền sang ban khác.</p>
+          </div>
+          <div class="six-card">
+            <div class="six-num">06</div>
+            <h4>Rõ Rủi ro &amp; Dự phòng</h4>
+            <p>Dự báo trước tình huống phát sinh xấu nhất và đính kèm kịch bản ứng phó thực tế ngay trong đề xuất.</p>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <span class="eyebrow">Bước 5 • JCI Effective Meetings</span>
+          <h2 class="section-title">Tổ chức họp phân cấp &amp; Update tiến độ theo tuần</h2>
+          <p class="section-desc">
+            Giữ nhịp vận hành kỷ luật mà không gây "ngộp họp" cho tình nguyện viên thông qua 2 tầng họp rõ chức năng
+            và cơ chế báo cáo trực quan.
+          </p>
+        </div>
+
+        <div class="tiers-grid">
+          <div class="tier-card">
+            <span class="tier-meta">Tầng 1 • 30–45 phút / tuần</span>
+            <h3 style="color: var(--jci-navy); margin-bottom: 8px;">Họp cấp Phòng ban (Team Sync)</h3>
+            <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 12px;">
+              <strong>Thành phần:</strong> Trưởng ban + Thành viên chuyên môn trong ban.
+            </p>
+            <p style="font-size: 0.92rem; color: var(--text-muted);">
+              <strong>Trọng tâm:</strong> Xử lý chi tiết kỹ thuật, phân chia đầu việc cụ thể và hoàn thiện Đề xuất chi tiết hạng mục.
+            </p>
+          </div>
+
+          <div class="tier-card core">
+            <span class="tier-meta">Tầng 2 • 45–60 phút / tuần</span>
+            <h3 style="color: var(--jci-navy); margin-bottom: 8px;">Họp cấp Liên ban (Core Team Sync)</h3>
+            <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 12px;">
+              <strong>Thành phần:</strong> ED + VED + 5 Trưởng ban + Đại diện Excom bảo trợ.
+            </p>
+            <p style="font-size: 0.92rem; color: var(--text-muted);">
+              <strong>Trọng tâm:</strong> Chỉ tập trung đồng bộ chéo giữa các ban, chốt quyết định quan trọng và xử lý điểm nghẽn vượt cấp.
+            </p>
+          </div>
+        </div>
+
+        <div class="cadence-strip">
+          <div class="cadence-item">
+            <strong>Thứ 2 – Thứ 3</strong>
+            <p>Họp cấp Phòng ban (Team Sync) xử lý chi tiết chuyên môn.</p>
+          </div>
+          <div class="cadence-item">
+            <strong>Thứ 4</strong>
+            <p>Cập nhật Weekly Progress Update &amp; gửi Đề xuất hạng mục trước họp 24h.</p>
+          </div>
+          <div class="cadence-item">
+            <strong>Thứ 5</strong>
+            <p>Họp cấp Liên ban (Chairman điều phối, Secretary ghi nhận quyết định).</p>
+          </div>
+          <div class="cadence-item">
+            <strong>Thứ 6</strong>
+            <p>Phát hành MoM (&lt;24h) gồm Ai làm – Làm gì – Deadline &amp; báo cáo LBOD.</p>
+          </div>
+        </div>
+
+        <div class="traffic-grid">
+          <div class="traffic-card">
+            <span class="light-dot green"></span>
+            <div>
+              <strong>Xanh — Đúng tiến độ</strong>
+              <span>Đạt mốc Master Plan, không cần hỗ trợ ngoài ban.</span>
+            </div>
+          </div>
+          <div class="traffic-card">
+            <span class="light-dot yellow"></span>
+            <div>
+              <strong>Vàng — Cần lưu ý</strong>
+              <span>Có nguy cơ chậm tiến độ, cần đồng bộ sớm với ban liên quan.</span>
+            </div>
+          </div>
+          <div class="traffic-card">
+            <span class="light-dot red"></span>
+            <div>
+              <strong>Đỏ — Tắc nghẽn</strong>
+              <span>Cần ED, VED hoặc Excom/LBOD can thiệp tháo gỡ ngay lập tức.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= JCI PROTOCOL & LEGACY ================= -->
+    <section>
+      <div class="container">
+        <div class="section-header center">
+          <span class="eyebrow">Chuẩn mực Quốc tế &amp; Bước 6 Evaluate</span>
+          <h2 class="section-title">Đẳng cấp sự kiện JCI &amp; Di sản sau chương trình</h2>
+          <p class="section-desc">
+            Hoàn thiện chu trình JCI Action Framework 2.0 để sự kiện vừa chuẩn mực quốc tế vừa để lại di sản cho các thế hệ ED kế tiếp.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <div class="pillar-card">
+            <div class="pillar-icon">01</div>
+            <h3>JCI Protocol (Nghi thức)</h3>
+            <p>
+              Chuẩn hóa nghi lễ (JCI Creed, Sứ mệnh – Tầm nhìn, thứ tự giới thiệu VIP, JCI Senators, National Officers)
+              với sự đồng hành kiểm duyệt của <strong>LSG &amp; LGLC</strong>.
+            </p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-icon">02</div>
+            <h3>JCI Brand Compliance</h3>
+            <p>
+              Tuân thủ quy chuẩn nhận diện thương hiệu JCI trên toàn bộ backdrop, ấn phẩm, truyền thông và quy định đặt logo
+              nhà tài trợ.
+            </p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-icon">03</div>
+            <h3>Risk &amp; Code of Conduct</h3>
+            <p>
+              Có phương án dự phòng sự cố hiện trường (AV, thời tiết, y tế, diễn giả) và thực thi nghiêm
+              <strong>JCI Event Code of Conduct</strong>.
+            </p>
+          </div>
+        </div>
+
+        <div class="legacy-box">
+          <h3 style="color: var(--jci-navy); font-size: 1.25rem; margin-bottom: 6px;">
+            Khép vòng dự án: Đánh giá 3 tầng tác động &amp; Bàn giao PMG/CPG (Phase 2)
+          </h3>
+          <p style="font-size: 0.93rem; color: var(--text-muted);">
+            Tổ chức họp rút kinh nghiệm, tri ân BTC &amp; nhà tài trợ, quyết toán minh bạch với <strong>LT</strong>,
+            lưu trữ hồ sơ <strong>PMG/CPG (Questions 8–10)</strong> qua <strong>LSG</strong> làm nền tảng tranh giải <strong>JCI Awards</strong>.
+          </p>
+          <div class="impact-grid">
+            <div class="impact-item">
+              <strong>Individual Impact</strong>
+              <p>Hội viên trong BTC và người tham dự phát triển thêm kỹ năng lãnh đạo &amp; kết nối gì?</p>
+            </div>
+            <div class="impact-item">
+              <strong>Chapter Impact</strong>
+              <p>Đóng góp vào tuyển mới hội viên, uy tín thương hiệu và sức khỏe tài chính Chapter ra sao?</p>
+            </div>
+            <div class="impact-item">
+              <strong>Community Impact</strong>
+              <p>Kết quả đo lường thực tế đối chiếu trực tiếp với SMART Goals đã cam kết từ Proposal.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= WORKSHOP & CHECKLIST ================= -->
+    <section id="checklist" class="section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Thực hành &amp; Công cụ kiểm tra</span>
+          <h2 class="section-title">Tình huống Workshop &amp; Checklist "ED Không Cô Đơn"</h2>
+          <p class="section-desc">
+            Dùng tình huống giả lập cho buổi đào tạo nhóm và tick trực tiếp vào checklist sẵn sàng trước khi khởi chạy sự kiện.
+          </p>
+        </div>
+
+        <div class="workshop-grid">
+          <div class="card">
+            <span class="eyebrow" style="margin-bottom: 10px;">Case Study • 10 Phút</span>
+            <h3 style="color: var(--jci-navy); font-size: 1.25rem;">Bài tập thảo luận nhóm tại lớp</h3>
+            <div class="scenario-box">
+              Chapter chuẩn bị tổ chức sự kiện quy mô <strong>200 khách</strong> (cấp độ <strong>Standard</strong> theo JCI
+              Action Framework 2.0), gồm hội thảo kết nối doanh nhân và kêu gọi tài trợ cộng đồng, thời gian chuẩn bị <strong>8 tuần</strong>.
+            </div>
+            <ol class="q-list">
+              <li>Chọn <strong>1 mảng công việc ưu tiên số 1</strong> cần xử lý ngay trong tuần đầu và phác họa <strong>chân dung VED</strong> bạn muốn mời.</li>
+              <li>Liệt kê <strong>3 đề xuất chi tiết hạng mục</strong> quan trọng nhất phải trình duyệt sớm.</li>
+              <li>Xác định đầu việc cụ thể cần nhờ <strong>LP, LEVP, LSG, LT, LGLC</strong> hỗ trợ trong 3 tuần đầu.</li>
+              <li>Thiết kế <strong>lịch họp phân cấp hàng tuần</strong> giữa 5 ban và Core Team.</li>
+            </ol>
+          </div>
+
+          <div class="card">
+            <h3 style="color: var(--jci-navy); font-size: 1.25rem;">Checklist mức độ sẵn sàng của ED</h3>
+            <div class="progress-bar-wrap">
+              <div class="progress-head">
+                <span>Tiến độ hoàn thiện hệ thống hỗ trợ</span>
+                <span id="progressText">0 / 8 (0%)</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+              </div>
+            </div>
+            <div class="checklist-items" id="checklistContainer"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CLOSING QUOTE ================= -->
+    <section class="quote-banner">
+      <div class="container">
+        <blockquote>
+          "Bạn nhận trách nhiệm là Event Director, nhưng bạn không bao giờ phải bước đi một mình —
+          bởi phía sau bạn là một hệ thống JCI toàn cầu và cả một Chapter sẵn sàng đồng hành."
+        </blockquote>
+        <p class="sub">
+          JCI Action Framework 2.0 • PMG / CPG • JCI Effective Meetings • Local Officers Governance
+        </p>
+        <div class="print-hide">
+          <button class="btn btn-primary" onclick="window.print()">In / Lưu tài liệu PDF</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>ED Không Cô Đơn — Tài liệu đào tạo chuẩn hóa theo khung JCI Toàn cầu</span>
+      <span>Sẵn sàng triển khai tĩnh hoặc tích hợp CMS qua <code>content.json</code></span>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile Menu Toggle
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+    });
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => navLinks.classList.remove("open"));
+    });
+
+    // JCI Action Framework 2.0 Interactive Steps
+    const afData = [
+      {
+        step: "01",
+        code: "Validate",
+        vi: "Kiểm chứng nhu cầu",
+        summary: "Xác nhận sự kiện giải quyết đúng nhu cầu thực tế của hội viên/cộng đồng, gắn với Plan of Action (PoA) và 4 Lĩnh vực Cơ hội của JCI.",
+        deliverable: "Xác định cấp độ sự kiện (Light / Standard / Advanced)"
+      },
+      {
+        step: "02",
+        code: "Analyze",
+        vi: "Phân tích điều kiện",
+        summary: "Đánh giá quy mô nguồn lực Chapter, đối tượng tham dự, rủi ro ban đầu và xác định 1 mảng công việc ưu tiên/nút thắt lớn nhất cần xử lý ngay.",
+        deliverable: "Bản phân tích nguồn lực & Mảng ưu tiên số 1"
+      },
+      {
+        step: "03",
+        code: "Design",
+        vi: "Thiết kế chương trình",
+        parallel: true,
+        summary: "Xây dựng Proposal (Phase 1 PMG/CPG), Master Plan (WBS & Milestones) và ưu tiên lập Đề xuất chi tiết (6 Rõ) cho từng hạng mục.",
+        deliverable: "Proposal • Master Plan • Đề xuất chi tiết hạng mục"
+      },
+      {
+        step: "04",
+        code: "Engage",
+        vi: "Huy động đồng hành",
+        parallel: true,
+        summary: "Mời người có năng lực đúng mảng ưu tiên làm VED; phối hợp Excom & LBOD xây dựng 5 Ban chức năng và kích hoạt 5 vị trí hỗ trợ Chapter.",
+        deliverable: "Bộ máy BTC 2 trục (5 Ban + LP/LEVP/LSG/LT/LGLC)"
+      },
+      {
+        step: "05",
+        code: "Execute",
+        vi: "Triển khai & Kiểm soát",
+        summary: "Vận hành nhịp họp phân cấp hàng tuần (Phòng ban & Liên ban), báo cáo đèn Xanh/Vàng/Đỏ, tuân thủ JCI Protocol, Brand và kiểm soát rủi ro.",
+        deliverable: "Weekly Progress Update • MoM • Kịch bản hiện trường"
+      },
+      {
+        step: "06",
+        code: "Evaluate",
+        vi: "Đánh giá & Di sản",
+        summary: "Đo lường 3 tầng tác động (Individual – Chapter – Community), tổ chức tri ân BTC và hoàn tất hồ sơ PMG/CPG Phase 2 bàn giao cho Chapter.",
+        deliverable: "Báo cáo PMG/CPG • Quyết toán LT • Hồ sơ JCI Awards"
+      }
+    ];
+
+    const afStepsEl = document.getElementById("afSteps");
+    const afDetailEl = document.getElementById("afDetail");
+
+    function renderAfStep(index) {
+      const item = afData[index];
+      afStepsEl.querySelectorAll(".af-btn").forEach((btn, idx) => {
+        btn.classList.toggle("active", idx === index);
+      });
+      afDetailEl.innerHTML = `
+        <div>
+          <h3>Bước ${item.step}: ${item.code} — ${item.vi}</h3>
+          <p style="color: var(--text-muted);">${item.summary}</p>
+        </div>
+        <div class="af-deliverable">
+          <span>Đầu ra trọng tâm (Key Deliverable)</span>
+          <strong>${item.deliverable}</strong>
+        </div>
+      `;
+    }
+
+    afData.forEach((item, index) => {
+      const btn = document.createElement("button");
+      btn.className = "af-btn" + (index === 2 ? " active" : "");
+      btn.innerHTML = `
+        ${item.parallel ? '<span class="parallel-pill">Song song</span>' : ""}
+        <span class="af-num">BƯỚC ${item.step}</span>
+        <span class="af-code">${item.code}</span>
+        <span class="af-vi">${item.vi}</span>
+      `;
+      btn.addEventListener("click", () => renderAfStep(index));
+      afStepsEl.appendChild(btn);
+    });
+    renderAfStep(2);
+
+    // Ecosystem Mobile Tabs
+    const ecoTabs = document.querySelectorAll(".eco-tab");
+    const colCommittees = document.getElementById("col-committees");
+    const colExcom = document.getElementById("col-excom");
+    ecoTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        ecoTabs.forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        const isCommittees = tab.dataset.target === "committees";
+        colCommittees.classList.toggle("mobile-hidden", !isCommittees);
+        colExcom.classList.toggle("mobile-hidden", isCommittees);
+      });
+    });
+
+    // Interactive ED Checklist with LocalStorage
+    const checklistData = [
+      "Đã xác định cấp độ sự kiện (Light / Standard / Advanced) và gắn với Plan of Action của Chapter",
+      "Đã hoàn thành bản thảo Proposal (PMG Phase 1) và Master Plan có cột mốc Milestone rõ ràng",
+      "Đã chọn 1 mảng ưu tiên số 1 và mời được người giỏi mảng đó làm VED đồng hành",
+      "Đã phối hợp Excom & LBOD kiện toàn 5 Ban chức năng và chốt đầu mối LP / LEVP / LSG / LT / LGLC",
+      "Đã yêu cầu các ban ưu tiên xây dựng Đề xuất chi tiết (6 Rõ) cho các hạng mục trọng yếu",
+      "Đã thiết lập lịch họp phân cấp hàng tuần (Phòng ban & Liên ban) và báo cáo đèn Xanh/Vàng/Đỏ",
+      "Đã rà soát JCI Protocol, nhận diện JCI Brand và phương án dự phòng rủi ro",
+      "Đã có kế hoạch đánh giá 3 tầng tác động, tri ân BTC và bàn giao hồ sơ PMG/CPG sau sự kiện"
+    ];
+
+    const STORAGE_KEY = "jci_ed_checklist_v1";
+    let savedState = [];
+    try {
+      savedState = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    } catch (e) {
+      savedState = [];
+    }
+
+    const checklistContainer = document.getElementById("checklistContainer");
+    const progressText = document.getElementById("progressText");
+    const progressFill = document.getElementById("progressFill");
+
+    function updateProgress() {
+      const checkedCount = savedState.filter(Boolean).length;
+      const pct = Math.round((checkedCount / checklistData.length) * 100);
+      progressText.textContent = `${checkedCount} / ${checklistData.length} (${pct}%)`;
+      progressFill.style.width = `${pct}%`;
+    }
+
+    checklistData.forEach((text, i) => {
+      const isChecked = Boolean(savedState[i]);
+      const label = document.createElement("label");
+      label.className = "check-row" + (isChecked ? " checked" : "");
+      label.innerHTML = `
+        <input type="checkbox" ${isChecked ? "checked" : ""} />
+        <span>${text}</span>
+      `;
+      const input = label.querySelector("input");
+      input.addEventListener("change", () => {
+        savedState[i] = input.checked;
+        label.classList.toggle("checked", input.checked);
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(savedState));
+        } catch (e) {}
+        updateProgress();
+      });
+      checklistContainer.appendChild(label);
+    });
+    updateProgress();
+  </script>
+</body>
+</html>

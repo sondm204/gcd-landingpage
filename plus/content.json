@@ -1,0 +1,316 @@
+{
+  "meta": {
+    "title": "ED Không Cô Đơn | Khung điều phối sự kiện chuẩn JCI Toàn cầu",
+    "subtitle": "Nghệ thuật điều phối, lập kế hoạch và kích hoạt hệ sinh thái Chapter dành cho Event Director",
+    "language": "vi",
+    "frameworks": [
+      "JCI Action Framework 2.0",
+      "JCI Project Management Guide (PMG / CPG)",
+      "JCI Effective Meetings",
+      "COC Governance & Local Officers Protocol"
+    ],
+    "targetAudience": [
+      "Event Director (ED)",
+      "Vice Event Director (VED)",
+      "Trưởng ban sự kiện",
+      "Excom & LBOD Chapter"
+    ],
+    "recommendedDuration": "45–60 phút"
+  },
+  "hero": {
+    "badge": "JCI ED Academy • Chuẩn hóa theo khung JCI Toàn cầu",
+    "headline": "ED Không Cô Đơn",
+    "description": "Bạn nhận trách nhiệm là Event Director, nhưng bạn không bao giờ phải bước đi một mình. Khám phá lộ trình vận hành sự kiện chuẩn JCI từ định vị cấp độ, chọn đúng VED, kích hoạt Excom/LBOD đến kiểm soát tiến độ hàng tuần.",
+    "stats": [
+      { "value": "6 Bước", "label": "JCI Action Framework 2.0" },
+      { "value": "3 Cấp độ", "label": "Light • Standard • Advanced" },
+      { "value": "5 Ban", "label": "Cấu trúc vận hành sự kiện" },
+      { "value": "5 Vị trí", "label": "Phối hợp Excom Chapter" }
+    ]
+  },
+  "mindset": {
+    "sectionTitle": "Leading Without a Gavel",
+    "sectionSubtitle": "Vì sao ED thường cảm thấy cô đơn và cách chuyển đổi sang tư duy nhạc trưởng trong tổ chức tình nguyện JCI",
+    "traps": [
+      {
+        "title": "Tâm lý \"siêu nhân\"",
+        "description": "Ôm đồm mọi đầu việc vì sợ giao cho đồng đội làm không đúng ý hoặc ngại làm phiền người khác."
+      },
+      {
+        "title": "Chờ hoàn hảo mới chia sẻ",
+        "description": "Im lặng tự xử lý trong thời gian dài, đến sát ngày G mới báo khó khăn cho LBOD thì đã quá muộn."
+      },
+      {
+        "title": "Không hiểu hệ sinh thái Chapter",
+        "description": "Tự xoay xở tài chính, hợp đồng, văn thư mà không biết gõ cửa đúng vai trò của LP, LEVP, LSG, LT, LGLC."
+      }
+    ],
+    "shift": {
+      "from": "ED gánh team (1 người chịu mọi áp lực)",
+      "to": "ED kết nối (Nhạc trưởng kích hoạt hệ sinh thái Chapter)",
+      "principle": "Trong JCI, chúng ta dẫn dắt đồng đội bằng tầm nhìn, sự rõ ràng và cơ hội phát triển — không phải bằng quyền lực hành chính hay lương thưởng."
+    }
+  },
+  "actionFramework": {
+    "title": "Lộ trình ED theo JCI Action Framework 2.0",
+    "note": "Điểm đột phá của Action Framework 2.0: Bước Design (Thiết kế) và Engage (Huy động đội ngũ & Excom) chạy song song — không đợi hoàn hảo mới gọi đồng đội.",
+    "steps": [
+      {
+        "step": 1,
+        "code": "Validate",
+        "viName": "Kiểm chứng nhu cầu",
+        "summary": "Xác nhận sự kiện giải quyết đúng nhu cầu hội viên/cộng đồng và bám sát Plan of Action (PoA) & 4 Lĩnh vực Cơ hội của JCI.",
+        "deliverable": "Cấp độ sự kiện (Light / Standard / Advanced)"
+      },
+      {
+        "step": 2,
+        "code": "Analyze",
+        "viName": "Phân tích điều kiện",
+        "summary": "Đánh giá quy mô, nguồn lực Chapter, đối tượng mục tiêu, rủi ro tiềm ẩn và xác định nút thắt lớn nhất cần ưu tiên xử lý.",
+        "deliverable": "Bản phân tích nguồn lực & Mảng ưu tiên số 1"
+      },
+      {
+        "step": 3,
+        "code": "Design",
+        "viName": "Thiết kế chương trình",
+        "parallel": true,
+        "summary": "Xây dựng Proposal (Phase 1 PMG/CPG), Master Plan (WBS & Milestones) và ưu tiên hoàn thiện Đề xuất chi tiết cho từng hạng mục.",
+        "deliverable": "Proposal • Master Plan • Đề xuất chi tiết (6 Rõ)"
+      },
+      {
+        "step": 4,
+        "code": "Engage",
+        "viName": "Huy động đồng hành",
+        "parallel": true,
+        "summary": "Mời người có năng lực đúng mảng ưu tiên làm VED; phối hợp Excom & LBOD xây dựng 5 Ban chức năng và kích hoạt trục bảo trợ Chapter.",
+        "deliverable": "Sơ đồ BTC 2 trục (5 Ban + 5 Vị trí Excom)"
+      },
+      {
+        "step": 5,
+        "code": "Execute",
+        "viName": "Triển khai & Kiểm soát",
+        "summary": "Duy trì nhịp họp phân cấp hàng tuần (Phòng ban & Liên ban), báo cáo trạng thái Xanh/Vàng/Đỏ, tuân thủ JCI Protocol, Brand và quản trị rủi ro.",
+        "deliverable": "Weekly Progress Update • MoM • Run-of-Show"
+      },
+      {
+        "step": 6,
+        "code": "Evaluate",
+        "viName": "Đánh giá & Di sản",
+        "summary": "Đo lường 3 tầng tác động (Individual – Chapter – Community), tri ân BTC và hoàn tất hồ sơ PMG/CPG Phase 2 bàn giao cho Chapter.",
+        "deliverable": "Báo cáo PMG/CPG • Quyết toán • Hồ sơ JCI Awards"
+      }
+    ]
+  },
+  "step1_scopeAndPlan": {
+    "areasOfOpportunity": [
+      "Individual Development (Phát triển cá nhân)",
+      "Business & Entrepreneurship (Kinh doanh & Khởi nghiệp)",
+      "Community Action (Hành động cộng đồng)",
+      "International Cooperation (Hợp tác quốc tế)"
+    ],
+    "levels": [
+      {
+        "name": "Light",
+        "viLabel": "Nhẹ / Nhanh",
+        "scale": "Sự kiện nội bộ, workshop quy mô nhỏ, thời gian chuẩn bị ngắn.",
+        "coordination": "ED + VED + nhóm nòng cốt gọn nhẹ; cập nhật nhanh cho LEVP/LP.",
+        "recommended": false
+      },
+      {
+        "name": "Standard",
+        "viLabel": "Tiêu chuẩn Chapter",
+        "scale": "Sự kiện trọng điểm Chapter, có đối tác/nhà tài trợ và khách mời bên ngoài.",
+        "coordination": "Đầy đủ 5 Ban chức năng phối hợp chặt với 5 vị trí Excom (LP/LEVP/LSG/LT/LGLC).",
+        "recommended": true
+      },
+      {
+        "name": "Advanced",
+        "viLabel": "Nâng cao / Quy mô lớn",
+        "scale": "Sự kiện đa bên, Liên Chapter, National Convention hoặc Area Conference.",
+        "coordination": "Vận hành theo cấu trúc COC (Conference Organizing Committee), LBOD/NBOD bảo trợ trực tiếp.",
+        "recommended": false
+      }
+    ],
+    "documents": {
+      "proposal": {
+        "title": "Proposal (Bản đề xuất tổng thể — PMG Phase 1)",
+        "question": "TẠI SAO & CÁI GÌ?",
+        "items": [
+          "Primary Purpose: Lý do tổ chức gắn với Sứ mệnh JCI & Plan of Action",
+          "SMART Goals: Mục tiêu đo lường được (khách tham dự, ngân sách, tác động)",
+          "3 tầng giá trị: Lợi ích cho Hội viên (Individual) – Chapter – Cộng đồng",
+          "Đối tượng mục tiêu, thông điệp chủ đạo & dự toán ngân sách tổng (Proposed Budget)"
+        ]
+      },
+      "masterPlan": {
+        "title": "Master Plan (Kế hoạch tổng thể — WBS & Timeline)",
+        "question": "KHI NÀO & NHƯ THẾ NÀO?",
+        "items": [
+          "Chia rõ 3 giai đoạn: Pre-event • Event Day • Post-event",
+          "Xác định Critical Path, các mốc Milestone cứng và sự phụ thuộc chéo giữa các ban",
+          "Phân bổ nguồn lực & vật tư (Materials & Resources)",
+          "Ma trận rủi ro sớm & phương án dự phòng (Potential Problems & Solutions)"
+        ]
+      }
+    }
+  },
+  "step2_vedStrategy": {
+    "title": "Chiến lược chọn \"Cánh tay phải\": VED từ mảng ưu tiên số 1",
+    "rule": "Nguyên tắc tập trung (Rule of One): Không dàn trải tuyển đủ 20 người cùng lúc. Chọn 1 mảng công việc ưu tiên/nút thắt lớn nhất để xử lý ngay.",
+    "criteria": [
+      "Có năng lực thực chiến mạnh đúng mảng công việc ED đang ưu tiên xử lý",
+      "Bổ khuyết trực tiếp cho điểm yếu chuyên môn hoặc quỹ thời gian của ED",
+      "Đề cử chính thức vào vai trò VED (Vice Event Director) để tạo cam kết đồng sở hữu (Co-ownership)"
+    ],
+    "benefits": [
+      "Tháo gỡ ngay nút thắt lớn nhất trong giai đoạn khởi động",
+      "Xóa bỏ tâm lý đơn độc ngay từ ngày đầu nhận dự án",
+      "Tạo bộ đôi lãnh đạo (ED bao quát – VED chuyên sâu) cùng nhau xây dựng 5 ban còn lại"
+    ]
+  },
+  "step3_ecosystem": {
+    "title": "Phối hợp Excom & LBOD: Governance vs. Operations",
+    "subtitle": "ED không tự tuyển quân một mình — phối hợp cùng Excom & LBOD để xây dựng bộ máy 2 trục hiệp lực",
+    "committees": [
+      {
+        "id": "external",
+        "name": "Ban Đối ngoại",
+        "enName": "External Relations",
+        "tasks": "Tìm kiếm tài trợ, kết nối đối tác chiến lược, chăm sóc khách mời VIP và đảm bảo quyền lợi nhà tài trợ."
+      },
+      {
+        "id": "program",
+        "name": "Ban Nội dung",
+        "enName": "Program & Protocol",
+        "tasks": "Xây dựng kịch bản tổng thể, làm việc với diễn giả/trainer, thiết kế trải nghiệm người tham dự (CX) và nghi thức."
+      },
+      {
+        "id": "logistics",
+        "name": "Ban Hậu cần",
+        "enName": "Logistics & Venue",
+        "tasks": "Khảo sát & vận hành địa điểm, âm thanh ánh sáng, ăn uống/di chuyển, sơ đồ luồng khách và xử lý hiện trường."
+      },
+      {
+        "id": "marketing",
+        "name": "Ban Truyền thông",
+        "enName": "Marketing & PR",
+        "tasks": "Thiết kế nhận diện đúng chuẩn JCI Brand, chạy chiến dịch truyền thông, quản lý đăng ký vé và quan hệ báo chí."
+      },
+      {
+        "id": "hr",
+        "name": "Ban Nhân sự",
+        "enName": "HR & Secretariat",
+        "tasks": "Tuyển dụng tình nguyện viên, phân công ca trực, điều phối nội bộ, chăm sóc và giữ lửa tinh thần BTC."
+      }
+    ],
+    "excomRoles": [
+      {
+        "code": "LP",
+        "title": "Local President (Chủ tịch Chapter)",
+        "support": "Đại diện hình ảnh cao nhất, định hướng bám sát Plan of Action, mở cửa đối ngoại/tài trợ cấp cao và chủ trì phê duyệt chủ trương."
+      },
+      {
+        "code": "LEVP",
+        "title": "Local Executive Vice President (Phó Chủ tịch Thường trực)",
+        "support": "Bảo trợ vận hành nội bộ, kết nối các LVP/Directors, hỗ trợ điều phối nhân lực Chapter và tháo gỡ điểm nghẽn liên ban."
+      },
+      {
+        "code": "LSG",
+        "title": "Local Secretary General (Tổng Thư ký)",
+        "support": "Hỗ trợ văn thư, thư mời/công văn chuẩn, dữ liệu hội viên, biên bản, lưu trữ hồ sơ dự án và báo cáo lên JCI Quốc gia (NOM)."
+      },
+      {
+        "code": "LT",
+        "title": "Local Treasurer (Thủ quỹ)",
+        "support": "Thẩm định dự toán ngân sách, kiểm soát dòng tiền thu/chi, hướng dẫn quy trình tạm ứng và quyết toán minh bạch với LBOD."
+      },
+      {
+        "code": "LGLC",
+        "title": "Local General Legal Counsel (Cố vấn Pháp lý)",
+        "support": "Rà soát hợp đồng (tài trợ/địa điểm), đảm bảo tuân thủ Điều lệ (By-Laws), JCI Protocol, Code of Conduct và quản trị rủi ro."
+      }
+    ]
+  },
+  "step4_itemProposals": {
+    "title": "Ưu tiên xây dựng Đề xuất chi tiết cho từng hạng mục",
+    "why": "Chuyển từ trao đổi miệng sang quản trị bằng văn bản rõ chuẩn đầu ra — giúp LT thẩm định nhanh, LGLC soát rủi ro sớm và các ban phối hợp không chồng chéo.",
+    "sixClarities": [
+      { "no": "01", "label": "Rõ Mục tiêu & Phạm vi", "detail": "Hạng mục phục vụ mốc nào trong Master Plan và giới hạn phạm vi công việc." },
+      { "no": "02", "label": "Rõ Phương án (A/B)", "detail": "Đề xuất tối thiểu 2 phương án kèm tiêu chuẩn đầu ra để cấp duyệt dễ ra quyết định." },
+      { "no": "03", "label": "Rõ Ngân sách & Nguồn lực", "detail": "Dự toán chi tiết, báo giá so sánh và nguồn lực Chapter cần huy động." },
+      { "no": "04", "label": "Rõ Người phụ trách (PIC)", "detail": "1 đầu mối chịu trách nhiệm chính và các ban/vị trí Excom phối hợp liên quan." },
+      { "no": "05", "label": "Rõ Deadline phê duyệt", "detail": "Thời hạn chốt duyệt để không gây trễ dây chuyền sang các ban khác." },
+      { "no": "06", "label": "Rõ Rủi ro & Dự phòng", "detail": "Nhận diện tình huống xấu nhất và kịch bản ứng phó cụ thể." }
+    ]
+  },
+  "step5_weeklyMeetings": {
+    "title": "Nhịp đập vận hành: Họp phân cấp & Update tiến độ theo tuần",
+    "framework": "Chuẩn hóa theo khóa học JCI Effective Meetings",
+    "tiers": [
+      {
+        "tier": "Tầng 1: Họp cấp Phòng ban (Team Sync)",
+        "duration": "30–45 phút / tuần",
+        "participants": "Trưởng ban + Thành viên trong ban",
+        "focus": "Triển khai sâu đầu việc chuyên môn, tháo gỡ chi tiết kỹ thuật và hoàn thiện đề xuất chi tiết hạng mục."
+      },
+      {
+        "tier": "Tầng 2: Họp cấp Liên ban (Core Team Sync)",
+        "duration": "45–60 phút / tuần",
+        "participants": "ED + VED + 5 Trưởng ban + Đại diện Excom bảo trợ",
+        "focus": "Chỉ tập trung đồng bộ chéo giữa các ban, chốt quyết định quan trọng và xử lý điểm nghẽn vượt cấp."
+      }
+    ],
+    "cadence": [
+      { "day": "Thứ 2 – Thứ 3", "action": "Họp cấp Phòng ban (Team Sync)" },
+      { "day": "Thứ 4", "action": "Các ban cập nhật file Weekly Progress Update & gửi Đề xuất hạng mục" },
+      { "day": "Thứ 5", "action": "Họp cấp Liên ban (Core Team) — Chốt đồng bộ & gỡ vướng" },
+      { "day": "Thứ 6", "action": "Phát hành MoM (<24h) & báo cáo mốc quan trọng lên LBOD/Excom" }
+    ],
+    "trafficLight": [
+      { "status": "Xanh (On Track)", "meaning": "Đúng tiến độ Master Plan, không có trở ngại." },
+      { "status": "Vàng (At Risk)", "meaning": "Có nguy cơ trễ hạn hoặc cần ban khác phối hợp sớm." },
+      { "status": "Đỏ (Blocked)", "meaning": "Đang tắc nghẽn, cần ED / VED / Excom can thiệp tháo gỡ ngay." }
+    ]
+  },
+  "jciStandardsAndLegacy": {
+    "pillars": [
+      {
+        "title": "JCI Protocol",
+        "detail": "Tuân thủ nghi thức JCI (JCI Creed, Sứ mệnh – Tầm nhìn, thứ tự giới thiệu VIP/Senators/National Officers) với sự đồng hành của LSG & LGLC."
+      },
+      {
+        "title": "JCI Brand Compliance",
+        "detail": "Đảm bảo toàn bộ ấn phẩm truyền thông, backdrop, tài liệu đúng quy chuẩn nhận diện thương hiệu JCI và quy định đặt logo nhà tài trợ."
+      },
+      {
+        "title": "Risk & Code of Conduct",
+        "detail": "Sẵn sàng phương án dự phòng sự cố hiện trường (AV, thời tiết, y tế, diễn giả) và thực thi JCI Event Code of Conduct."
+      }
+    ],
+    "impacts": [
+      { "level": "Individual Impact", "detail": "Kỹ năng lãnh đạo, kết nối và sự trưởng thành của từng hội viên BTC & người tham dự." },
+      { "level": "Chapter Impact", "detail": "Tuyển mới hội viên, gia tăng uy tín thương hiệu và sức khỏe tài chính cho Chapter." },
+      { "level": "Community Impact", "detail": "Giá trị thực tế đo lường được đối chiếu trực tiếp với SMART Goals ban đầu." }
+    ]
+  },
+  "workshop": {
+    "scenario": "Chapter chuẩn bị tổ chức sự kiện quy mô 200 khách (cấp độ Standard theo JCI Action Framework 2.0), gồm hội thảo kết nối doanh nhân và kêu gọi tài trợ cộng đồng, thời gian chuẩn bị 8 tuần.",
+    "questions": [
+      "Chọn 1 mảng công việc ưu tiên số 1 cần xử lý ngay trong tuần đầu và phác họa chân dung VED bạn muốn mời.",
+      "Liệt kê 3 đề xuất chi tiết hạng mục quan trọng nhất phải trình duyệt sớm.",
+      "Xác định đầu việc cụ thể cần nhờ LP, LEVP, LSG, LT, LGLC hỗ trợ trong 3 tuần đầu.",
+      "Thiết kế lịch họp phân cấp hàng tuần giữa 5 ban và Core Team."
+    ]
+  },
+  "checklist": [
+    "Đã xác định cấp độ sự kiện (Light / Standard / Advanced) và gắn với Plan of Action của Chapter",
+    "Đã hoàn thành bản thảo Proposal (PMG Phase 1) và Master Plan có mốc Milestone rõ ràng",
+    "Đã chọn 1 mảng ưu tiên số 1 và mời được người giỏi mảng đó làm VED đồng hành",
+    "Đã làm việc với Excom & LBOD để kiện toàn 5 Ban chức năng và chốt đầu mối phối hợp LP/LEVP/LSG/LT/LGLC",
+    "Đã yêu cầu các ban ưu tiên xây dựng Đề xuất chi tiết (6 Rõ) cho các hạng mục trọng yếu",
+    "Đã thiết lập lịch họp phân cấp hàng tuần (Phòng ban & Liên ban) và bảng Update đèn Xanh/Vàng/Đỏ",
+    "Đã rà soát JCI Protocol, nhận diện thương hiệu và phương án dự phòng rủi ro",
+    "Đã có kế hoạch đánh giá 3 tầng tác động, tri ân BTC và bàn giao hồ sơ PMG/CPG sau sự kiện"
+  ],
+  "closingQuote": "Bạn nhận trách nhiệm là Event Director, nhưng bạn không bao giờ phải bước đi một mình — bởi phía sau bạn là một hệ thống JCI toàn cầu và cả một Chapter sẵn sàng đồng hành."
+}
